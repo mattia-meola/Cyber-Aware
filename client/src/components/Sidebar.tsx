@@ -60,37 +60,37 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
           <ul className="space-y-4">
             <li>
               <Link href="/login" onClick={onClose}>
-                <a className="flex items-center text-gray-700 hover:text-blue-600 transition-colors">
+                <div className="flex items-center text-gray-700 hover:text-blue-600 transition-colors cursor-pointer">
                   <LogIn className="mr-3 h-5 w-5" />
                   <span>Login</span>
-                </a>
+                </div>
               </Link>
             </li>
             
             <li>
               <Link href="/signup" onClick={onClose}>
-                <a className="flex items-center text-gray-700 hover:text-blue-600 transition-colors">
+                <div className="flex items-center text-gray-700 hover:text-blue-600 transition-colors cursor-pointer">
                   <UserPlus className="mr-3 h-5 w-5" />
                   <span>Signup</span>
-                </a>
+                </div>
               </Link>
             </li>
             
             <li>
               <Link href="/profilo" onClick={onClose}>
-                <a className="flex items-center text-gray-700 hover:text-blue-600 transition-colors">
+                <div className="flex items-center text-gray-700 hover:text-blue-600 transition-colors cursor-pointer">
                   <User className="mr-3 h-5 w-5" />
                   <span>Profilo</span>
-                </a>
+                </div>
               </Link>
             </li>
             
             <li>
               <Link href="/contatti" onClick={onClose}>
-                <a className="flex items-center text-gray-700 hover:text-blue-600 transition-colors">
+                <div className="flex items-center text-gray-700 hover:text-blue-600 transition-colors cursor-pointer">
                   <Mail className="mr-3 h-5 w-5" />
                   <span>Contatti</span>
-                </a>
+                </div>
               </Link>
             </li>
           </ul>

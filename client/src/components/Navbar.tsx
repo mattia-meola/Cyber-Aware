@@ -17,12 +17,14 @@ const Navbar = () => {
         <div className="flex justify-between items-center py-3">
           {/* Logo e nome sito */}
           <div className="flex items-center">
-            <Link href="/" className="flex items-center">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-r from-blue-600 to-blue-900 flex items-center justify-center text-white">
-                {/* Qui andrà il logo caricato */}
-                <span className="sr-only">Logo</span>
+            <Link href="/">
+              <div className="flex items-center cursor-pointer">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-r from-blue-600 to-blue-900 flex items-center justify-center text-white">
+                  {/* Qui andrà il logo caricato */}
+                  <span className="sr-only">Logo</span>
+                </div>
+                <span className="ml-3 text-xl font-bold text-blue-700">Cyber Aware</span>
               </div>
-              <span className="ml-3 text-xl font-bold text-blue-700">Cyber Aware</span>
             </Link>
           </div>
           
@@ -31,20 +33,24 @@ const Navbar = () => {
             {/* Se non siamo sulla home page, mostra il link Home */}
             {!isHomePage && (
               <Link href="/">
-                <a className="text-gray-700 hover:text-blue-600 transition-colors font-medium">Home</a>
+                <span className="text-gray-700 hover:text-blue-600 transition-colors font-medium cursor-pointer">Home</span>
               </Link>
             )}
             
             <Link href="/minacce">
-              <a className="text-gray-700 hover:text-blue-600 transition-colors font-medium">Minacce</a>
+              <span className="text-gray-700 hover:text-blue-600 transition-colors font-medium cursor-pointer">Minacce</span>
             </Link>
             
             <Link href="/sicurezza">
-              <a className="text-gray-700 hover:text-blue-600 transition-colors font-medium">Sicurezza</a>
+              <span className="text-gray-700 hover:text-blue-600 transition-colors font-medium cursor-pointer">Sicurezza</span>
             </Link>
             
             <Link href="/risorse">
-              <a className="text-gray-700 hover:text-blue-600 transition-colors font-medium">Risorse Educative</a>
+              <span className="text-gray-700 hover:text-blue-600 transition-colors font-medium cursor-pointer">Risorse Educative</span>
+            </Link>
+            
+            <Link href="/notizie">
+              <span className="text-gray-700 hover:text-blue-600 transition-colors font-medium cursor-pointer">Notizie</span>
             </Link>
           </div>
           
@@ -68,54 +74,60 @@ const Navbar = () => {
             <div className="flex flex-col space-y-3">
               {!isHomePage && (
                 <Link href="/" onClick={closeMenu}>
-                  <a className="block py-2 text-gray-700 hover:text-blue-600 transition-colors font-medium">
+                  <span className="block py-2 text-gray-700 hover:text-blue-600 transition-colors font-medium cursor-pointer">
                     Home
-                  </a>
+                  </span>
                 </Link>
               )}
               
               <Link href="/minacce" onClick={closeMenu}>
-                <a className="block py-2 text-gray-700 hover:text-blue-600 transition-colors font-medium">
+                <span className="block py-2 text-gray-700 hover:text-blue-600 transition-colors font-medium cursor-pointer">
                   Minacce
-                </a>
+                </span>
               </Link>
               
               <Link href="/sicurezza" onClick={closeMenu}>
-                <a className="block py-2 text-gray-700 hover:text-blue-600 transition-colors font-medium">
+                <span className="block py-2 text-gray-700 hover:text-blue-600 transition-colors font-medium cursor-pointer">
                   Sicurezza
-                </a>
+                </span>
               </Link>
               
               <Link href="/risorse" onClick={closeMenu}>
-                <a className="block py-2 text-gray-700 hover:text-blue-600 transition-colors font-medium">
+                <span className="block py-2 text-gray-700 hover:text-blue-600 transition-colors font-medium cursor-pointer">
                   Risorse Educative
-                </a>
+                </span>
+              </Link>
+              
+              <Link href="/notizie" onClick={closeMenu}>
+                <span className="block py-2 text-gray-700 hover:text-blue-600 transition-colors font-medium cursor-pointer">
+                  Notizie
+                </span>
               </Link>
               
               <hr className="my-2" />
               
               <Link href="/login" onClick={closeMenu}>
-                <a className="block py-2 text-blue-600 hover:text-blue-800 transition-colors font-medium">
+                <span className="block py-2 text-blue-600 hover:text-blue-800 transition-colors font-medium cursor-pointer">
                   Login
-                </a>
+                </span>
               </Link>
               
               <Link href="/signup" onClick={closeMenu}>
-                <a className="block py-2 text-blue-600 hover:text-blue-800 transition-colors font-medium">
+                <span className="block py-2 text-blue-600 hover:text-blue-800 transition-colors font-medium cursor-pointer">
                   Signup
-                </a>
+                </span>
               </Link>
               
               <Link href="/profilo" onClick={closeMenu}>
-                <a className="block py-2 text-blue-600 hover:text-blue-800 transition-colors font-medium">
+                <span className="block py-2 text-blue-600 hover:text-blue-800 transition-colors font-medium cursor-pointer">
                   Profilo
-                </a>
+                </span>
               </Link>
               
               <Link href="/contatti" onClick={closeMenu}>
-                <a className="block py-2 text-blue-600 hover:text-blue-800 transition-colors font-medium">
+                <span className="block py-2 text-blue-600 hover:text-blue-800 transition-colors font-medium cursor-pointer">
                   Contatti
-                </a>
+                </span>
               </Link>
             </div>
           </div>

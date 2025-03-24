@@ -20,26 +20,26 @@ export default function Footer() {
               Informazioni, risorse e strumenti per proteggerti online dalle minacce informatiche e migliorare la tua sicurezza digitale.
             </p>
             <div className="flex space-x-4 mt-6">
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+              <button className="text-gray-400 hover:text-white transition-colors">
                 <Facebook size={20} />
                 <span className="sr-only">Facebook</span>
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+              </button>
+              <button className="text-gray-400 hover:text-white transition-colors">
                 <Twitter size={20} />
                 <span className="sr-only">Twitter</span>
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+              </button>
+              <button className="text-gray-400 hover:text-white transition-colors">
                 <Instagram size={20} />
                 <span className="sr-only">Instagram</span>
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+              </button>
+              <button className="text-gray-400 hover:text-white transition-colors">
                 <Linkedin size={20} />
                 <span className="sr-only">LinkedIn</span>
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+              </button>
+              <button className="text-gray-400 hover:text-white transition-colors">
                 <Github size={20} />
                 <span className="sr-only">GitHub</span>
-              </a>
+              </button>
             </div>
           </div>
 
@@ -49,27 +49,27 @@ export default function Footer() {
             <ul className="space-y-2">
               <li>
                 <Link href="/">
-                  <a className="text-gray-400 hover:text-white transition-colors">Home</a>
+                  <span className="text-gray-400 hover:text-white transition-colors cursor-pointer">Home</span>
                 </Link>
               </li>
               <li>
                 <Link href="/minacce">
-                  <a className="text-gray-400 hover:text-white transition-colors">Minacce</a>
+                  <span className="text-gray-400 hover:text-white transition-colors cursor-pointer">Minacce</span>
                 </Link>
               </li>
               <li>
                 <Link href="/sicurezza">
-                  <a className="text-gray-400 hover:text-white transition-colors">Sicurezza</a>
+                  <span className="text-gray-400 hover:text-white transition-colors cursor-pointer">Sicurezza</span>
                 </Link>
               </li>
               <li>
                 <Link href="/risorse">
-                  <a className="text-gray-400 hover:text-white transition-colors">Risorse Educative</a>
+                  <span className="text-gray-400 hover:text-white transition-colors cursor-pointer">Risorse Educative</span>
                 </Link>
               </li>
               <li>
                 <Link href="/contatti">
-                  <a className="text-gray-400 hover:text-white transition-colors">Contatti</a>
+                  <span className="text-gray-400 hover:text-white transition-colors cursor-pointer">Contatti</span>
                 </Link>
               </li>
             </ul>
@@ -80,29 +80,29 @@ export default function Footer() {
             <h3 className="text-lg font-semibold mb-4 border-b border-gray-700 pb-2">Risorse</h3>
             <ul className="space-y-2">
               <li>
-                <a href="#" className="text-gray-400 hover:text-white transition-colors">
+                <button className="text-gray-400 hover:text-white transition-colors text-left">
                   Guide alla sicurezza
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#" className="text-gray-400 hover:text-white transition-colors">
+                <button className="text-gray-400 hover:text-white transition-colors text-left">
                   Blog
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#" className="text-gray-400 hover:text-white transition-colors">
+                <button className="text-gray-400 hover:text-white transition-colors text-left">
                   FAQ
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#" className="text-gray-400 hover:text-white transition-colors">
+                <button className="text-gray-400 hover:text-white transition-colors text-left">
                   Glossario
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#" className="text-gray-400 hover:text-white transition-colors">
+                <button className="text-gray-400 hover:text-white transition-colors text-left">
                   Download
-                </a>
+                </button>
               </li>
             </ul>
           </div>
@@ -120,15 +120,15 @@ export default function Footer() {
               </li>
               <li className="flex items-center">
                 <Phone className="h-5 w-5 text-blue-500 mr-3" />
-                <a href="tel:+390123456789" className="text-gray-400 hover:text-white transition-colors">
+                <button onClick={() => window.location.href = 'tel:+390123456789'} className="text-gray-400 hover:text-white transition-colors text-left">
                   +39 01 2345 6789
-                </a>
+                </button>
               </li>
               <li className="flex items-center">
                 <Mail className="h-5 w-5 text-blue-500 mr-3" />
-                <a href="mailto:info@cyberaware.example" className="text-gray-400 hover:text-white transition-colors">
+                <button onClick={() => window.location.href = 'mailto:info@cyberaware.example'} className="text-gray-400 hover:text-white transition-colors text-left">
                   info@cyberaware.example
-                </a>
+                </button>
               </li>
             </ul>
           </div>
@@ -138,15 +138,15 @@ export default function Footer() {
         <div className="border-t border-gray-800 mt-12 pt-8 text-sm text-gray-500 text-center md:flex md:justify-between">
           <p>&copy; {currentYear} Cyber Aware. Tutti i diritti riservati.</p>
           <div className="mt-4 md:mt-0 space-x-4">
-            <a href="#" className="text-gray-500 hover:text-gray-400 transition-colors">
+            <button className="text-gray-500 hover:text-gray-400 transition-colors">
               Privacy Policy
-            </a>
-            <a href="#" className="text-gray-500 hover:text-gray-400 transition-colors">
+            </button>
+            <button className="text-gray-500 hover:text-gray-400 transition-colors">
               Termini di Servizio
-            </a>
-            <a href="#" className="text-gray-500 hover:text-gray-400 transition-colors">
+            </button>
+            <button className="text-gray-500 hover:text-gray-400 transition-colors">
               Cookie Policy
-            </a>
+            </button>
           </div>
         </div>
       </div>
