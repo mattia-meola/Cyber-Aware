@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'wouter';
-import { Menu, X, Home, Shield, BookOpen, AlertTriangle, Newspaper, LogIn, UserPlus, User, Mail } from 'lucide-react';
+import { Menu, X, Home, Shield, BookOpen, AlertTriangle, Newspaper, LogIn, UserPlus, User, Mail, Globe } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
+import LanguageSelector from './LanguageSelector';
 
 const Navbar = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [location] = useLocation();
+  const { t } = useLanguage();
   
   // Controlla se siamo sulla home page
   const isHomePage = location === '/';
@@ -52,12 +55,16 @@ const Navbar = () => {
               </Link>
             </div>
             
-            {/* Icona hamburger per menu */}
-            <div>
+            {/* Area destra con selettore lingua e menu */}
+            <div className="flex items-center space-x-4">
+              {/* Selettore della lingua */}
+              <LanguageSelector />
+              
+              {/* Icona hamburger per menu */}
               <button 
                 onClick={() => setIsSidebarOpen(true)} 
                 className="text-gray-700 focus:outline-none"
-                aria-label="Menu"
+                aria-label={t('menu')}
               >
                 <Menu size={24} />
               </button>
@@ -78,11 +85,11 @@ const Navbar = () => {
           {/* Sidebar */}
           <div className="fixed inset-y-0 right-0 w-64 bg-white shadow-lg z-50 transform transition-transform">
             <div className="p-4 border-b flex justify-between items-center">
-              <h2 className="text-lg font-semibold text-blue-700">Menu</h2>
+              <h2 className="text-lg font-semibold text-blue-700">{t('menu')}</h2>
               <button 
                 onClick={closeSidebar}
                 className="text-gray-500 hover:text-gray-700 focus:outline-none"
-                aria-label="Chiudi"
+                aria-label={t('close')}
               >
                 <X size={20} />
               </button>
@@ -91,77 +98,87 @@ const Navbar = () => {
             <div className="py-4">
               <div className="space-y-1">
                 <h3 className="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
-                  Navigazione
+                  {t('navigation')}
                 </h3>
                 
                 <Link href="/" onClick={closeSidebar}>
                   <div className="flex items-center px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer">
                     <Home className="mr-3 h-5 w-5" />
-                    <span>Home</span>
+                    <span>{t('home')}</span>
                   </div>
                 </Link>
                 
                 <Link href="/minacce" onClick={closeSidebar}>
                   <div className="flex items-center px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer">
                     <AlertTriangle className="mr-3 h-5 w-5" />
-                    <span>Minacce</span>
+                    <span>{t('threats')}</span>
                   </div>
                 </Link>
                 
                 <Link href="/sicurezza" onClick={closeSidebar}>
                   <div className="flex items-center px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer">
                     <Shield className="mr-3 h-5 w-5" />
-                    <span>Sicurezza</span>
+                    <span>{t('security')}</span>
                   </div>
                 </Link>
                 
                 <Link href="/risorse" onClick={closeSidebar}>
                   <div className="flex items-center px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer">
                     <BookOpen className="mr-3 h-5 w-5" />
-                    <span>Risorse Educative</span>
+                    <span>{t('resources')}</span>
                   </div>
                 </Link>
                 
                 <Link href="/notizie" onClick={closeSidebar}>
                   <div className="flex items-center px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer">
                     <Newspaper className="mr-3 h-5 w-5" />
-                    <span>Notizie</span>
+                    <span>{t('news')}</span>
                   </div>
                 </Link>
                 
                 <div className="my-3 border-t border-gray-200"></div>
                 
                 <h3 className="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1 mt-2">
-                  Account
+                  {t('account')}
                 </h3>
                 
                 <Link href="/login" onClick={closeSidebar}>
                   <div className="flex items-center px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer">
                     <LogIn className="mr-3 h-5 w-5" />
-                    <span>Login</span>
+                    <span>{t('login')}</span>
                   </div>
                 </Link>
                 
                 <Link href="/signup" onClick={closeSidebar}>
                   <div className="flex items-center px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer">
                     <UserPlus className="mr-3 h-5 w-5" />
-                    <span>Signup</span>
+                    <span>{t('signup')}</span>
                   </div>
                 </Link>
                 
                 <Link href="/profilo" onClick={closeSidebar}>
                   <div className="flex items-center px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer">
                     <User className="mr-3 h-5 w-5" />
-                    <span>Profilo</span>
+                    <span>{t('profile')}</span>
                   </div>
                 </Link>
                 
                 <Link href="/contatti" onClick={closeSidebar}>
                   <div className="flex items-center px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer">
                     <Mail className="mr-3 h-5 w-5" />
-                    <span>Contatti</span>
+                    <span>{t('contacts')}</span>
                   </div>
                 </Link>
+              </div>
+              
+              {/* Selezione lingua nel menu */}
+              <div className="mt-6 px-4">
+                <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
+                  {t('language')}
+                </h3>
+                <div className="grid grid-cols-2 gap-2">
+                  <LanguageSelector />
+                </div>
               </div>
             </div>
           </div>

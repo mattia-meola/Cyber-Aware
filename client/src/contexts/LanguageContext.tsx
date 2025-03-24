@@ -1,5 +1,11 @@
 import { createContext, useState, useContext, useEffect, ReactNode } from 'react';
 
+// Dizionari di traduzioni
+import itTranslations from '../translations/it';
+import enTranslations from '../translations/en';
+import frTranslations from '../translations/fr';
+import deTranslations from '../translations/de';
+
 // Tipi di lingue supportate
 export type LanguageCode = 'it' | 'en' | 'fr' | 'de';
 
@@ -23,6 +29,14 @@ export const LanguageContext = createContext<LanguageContextType>(defaultLanguag
 // Hook personalizzato per usare il contesto della lingua
 export const useLanguage = () => useContext(LanguageContext);
 
+// Mappa delle traduzioni per ogni lingua
+const translationMap = {
+  it: itTranslations,
+  en: enTranslations,
+  fr: frTranslations,
+  de: deTranslations
+};
+
 // Props per il provider
 interface LanguageProviderProps {
   children: ReactNode;
@@ -33,26 +47,11 @@ export const LanguageProvider = ({ children }: LanguageProviderProps) => {
   // Stato per la lingua corrente (default: italiano)
   const [language, setLanguage] = useState<LanguageCode>('it');
   // Stato per le traduzioni
-  const [translations, setTranslations] = useState<Record<string, string>>({});
+  const [translations, setTranslations] = useState<Record<string, string>>(translationMap.it);
 
-  // Carica le traduzioni quando cambia la lingua
+  // Aggiorna le traduzioni quando cambia la lingua
   useEffect(() => {
-    const loadTranslations = async () => {
-      try {
-        // Importa il file di traduzione in base alla lingua selezionata
-        const translationModule = await import(`../translations/${language}.ts`);
-        setTranslations(translationModule.default);
-      } catch (error) {
-        console.error(`Failed to load translations for ${language}:`, error);
-        // Fallback alle traduzioni italiane se quelle richieste non sono disponibili
-        if (language !== 'it') {
-          const fallbackModule = await import('../translations/it.ts');
-          setTranslations(fallbackModule.default);
-        }
-      }
-    };
-
-    loadTranslations();
+    setTranslations(translationMap[language] || translationMap.it);
   }, [language]);
 
   // Funzione per ottenere la traduzione di una chiave
