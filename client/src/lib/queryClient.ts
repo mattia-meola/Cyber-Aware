@@ -7,23 +7,66 @@ async function throwIfResNotOk(res: Response) {
   }
 }
 
-export async function apiRequest(
-  method: string,
-  url: string,
-  data?: unknown | undefined,
-): Promise<Response> {
-  const res = await fetch(url, {
-    method,
-    headers: data ? { "Content-Type": "application/json" } : {},
-    body: data ? JSON.stringify(data) : undefined,
-    credentials: "include",
-  });
+// Tipo per le opzioni della richiesta API
+interface ApiRequestOptions {
+  method: string;
+  body?: string;
+  headers?: Record<string, string>;
+  credentials?: RequestCredentials;
+}
 
+/**
+ * Funzione per fare richieste API
+ * 
+ * @param endpoint - L'URL dell'endpoint o oggetto con opzioni
+ * @param options - Opzioni della richiesta (optional se endpoint è un oggetto)
+ * @returns Promise con la risposta
+ */
+export async function apiRequest(
+  endpoint: string | ApiRequestOptions,
+  options?: ApiRequestOptions
+): Promise<Response> {
+  let url: string;
+  let requestOptions: RequestInit;
+
+  if (typeof endpoint === 'string') {
+    url = endpoint;
+    requestOptions = {
+      method: options?.method || 'GET',
+      headers: {
+        ...(options?.body ? { 'Content-Type': 'application/json' } : {}),
+        ...(options?.headers || {})
+      },
+      body: options?.body,
+      credentials: options?.credentials || 'include'
+    };
+  } else {
+    url = endpoint.method;
+    requestOptions = {
+      method: 'GET',
+      headers: {
+        ...(endpoint.body ? { 'Content-Type': 'application/json' } : {}),
+        ...(endpoint.headers || {})
+      },
+      body: endpoint.body,
+      credentials: endpoint.credentials || 'include'
+    };
+  }
+
+  const res = await fetch(url, requestOptions);
   await throwIfResNotOk(res);
   return res;
 }
 
+// Definisci un tipo per il comportamento su errore 401
 type UnauthorizedBehavior = "returnNull" | "throw";
+
+// Estendi le opzioni di query per includere il comportamento su 401
+export interface ExtendedQueryOptions {
+  on401?: UnauthorizedBehavior;
+}
+
+// Funzione per ottenere una funzione di query con gestione personalizzata degli errori 401
 export const getQueryFn: <T>(options: {
   on401: UnauthorizedBehavior;
 }) => QueryFunction<T> =
@@ -41,6 +84,7 @@ export const getQueryFn: <T>(options: {
     return await res.json();
   };
 
+// Client di query con opzioni predefinite
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {

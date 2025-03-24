@@ -1,5 +1,6 @@
 import { users, type User, type InsertUser, resources, type Resource, type InsertResource, contacts, type Contact, type InsertContact } from "@shared/schema";
 
+// Tipi per il layer di memorizzazione
 export interface IStorage {
   // Utenti
   getUser(id: number): Promise<User | undefined>;
@@ -64,12 +65,16 @@ export class MemStorage implements IStorage {
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = this.currentUserId++;
     const createdAt = new Date();
+    
+    // Crea l'utente con valori null espliciti dove richiesto
     const user: User = { 
       ...insertUser, 
       id, 
       role: 'user', 
-      createdAt 
+      createdAt,
+      fullName: insertUser.fullName || null,  // Gestione esplicita di null
     };
+    
     this.users.set(id, user);
     return user;
   }
@@ -79,7 +84,16 @@ export class MemStorage implements IStorage {
     const id = this.currentResourceId++;
     const createdAt = new Date();
     const updatedAt = new Date();
-    const newResource: Resource = { ...resource, id, createdAt, updatedAt };
+    
+    // Crea la risorsa con valori null espliciti dove richiesto
+    const newResource: Resource = { 
+      ...resource, 
+      id, 
+      createdAt, 
+      updatedAt,
+      author: resource.author || null,  // Gestione esplicita di null
+    };
+    
     this.resources.set(id, newResource);
     return newResource;
   }
@@ -104,10 +118,13 @@ export class MemStorage implements IStorage {
       return undefined;
     }
     
+    // Aggiorna la risorsa mantenendo i valori null dove necessario
     const updatedResource: Resource = {
       ...existingResource,
       ...resource,
       updatedAt: new Date(),
+      // Mantieni il valore author esistente se non specificato
+      author: resource.author !== undefined ? (resource.author || null) : existingResource.author,
     };
     
     this.resources.set(id, updatedResource);
@@ -187,8 +204,26 @@ export class MemStorage implements IStorage {
       }
     ];
     
+    // Notizie
+    const newsSamples = [
+      {
+        title: "Nuova vulnerabilità scoperta nel browser XYZ",
+        description: "Gli esperti di sicurezza hanno identificato una grave falla di sicurezza nel browser XYZ.",
+        content: "La vulnerabilità, identificata come CVE-2023-XXXXX, potrebbe permettere a malintenzionati di eseguire codice da remoto...",
+        category: "notizie",
+        author: "Team Cyber Aware"
+      },
+      {
+        title: "Aumentano gli attacchi di phishing durante lo shopping online",
+        description: "Una nuova ondata di attacchi di phishing prende di mira gli acquirenti online.",
+        content: "Con l'avvicinarsi delle festività, i criminali informatici intensificano le campagne di phishing...",
+        category: "notizie",
+        author: "Team Cyber Aware"
+      }
+    ];
+    
     // Aggiungiamo tutti i dati di esempio
-    [...threatsSamples, ...securitySamples, ...educationalSamples].forEach(sample => {
+    [...threatsSamples, ...securitySamples, ...educationalSamples, ...newsSamples].forEach(sample => {
       this.createResource(sample as InsertResource);
     });
   }

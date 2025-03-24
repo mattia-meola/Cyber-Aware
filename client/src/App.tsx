@@ -9,26 +9,28 @@ import Navbar from "@/components/Navbar";
 import Sidebar from "@/components/Sidebar";
 import { User } from "lucide-react";
 
-// Importeremo questi componenti quando li creeremo
-// import Threats from "@/pages/threats";
-// import Security from "@/pages/security";
-// import Resources from "@/pages/resources";
-// import Login from "@/pages/login";
-// import Signup from "@/pages/signup";
-// import Profile from "@/pages/profile";
-// import Contacts from "@/pages/contacts";
+// Importo tutti i componenti delle pagine
+import Threats from "@/pages/threats";
+import Security from "@/pages/security";
+import Resources from "@/pages/resources";
+import Login from "@/pages/login";
+import Signup from "@/pages/signup";
+import Profilo from "@/pages/profilo";
+import Contatti from "@/pages/contatti";
+import Notizie from "@/pages/notizie";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
-      {/* <Route path="/minacce" component={Threats} />
+      <Route path="/minacce" component={Threats} />
       <Route path="/sicurezza" component={Security} />
       <Route path="/risorse" component={Resources} />
+      <Route path="/notizie" component={Notizie} />
       <Route path="/login" component={Login} />
       <Route path="/signup" component={Signup} />
-      <Route path="/profilo" component={Profile} />
-      <Route path="/contatti" component={Contacts} /> */}
+      <Route path="/profilo" component={Profilo} />
+      <Route path="/contatti" component={Contatti} />
       <Route component={NotFound} />
     </Switch>
   );

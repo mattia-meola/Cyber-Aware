@@ -1,0 +1,522 @@
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { motion } from 'framer-motion';
+import { User, Mail, Lock, Shield, Bell, LogOut, Save, AlertTriangle, CheckCircle, EyeOff, Eye } from 'lucide-react';
+import { z } from 'zod';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { apiRequest } from '@/lib/queryClient';
+import { useToast } from '@/hooks/use-toast';
+import { fadeIn } from '@/lib/animations';
+import { useLocation } from 'wouter';
+import Footer from '@/components/footer';
+
+// Schema per l'aggiornamento del profilo
+const profileSchema = z.object({
+  fullName: z.string().min(1, "Il nome completo è obbligatorio"),
+  email: z.string().email("Email non valida"),
+});
+
+// Schema per il cambio password
+const passwordSchema = z.object({
+  currentPassword: z.string().min(1, "La password attuale è obbligatoria"),
+  newPassword: z.string().min(8, "La nuova password deve essere di almeno 8 caratteri"),
+  confirmPassword: z.string().min(1, "La conferma della password è obbligatoria"),
+}).refine((data) => data.newPassword === data.confirmPassword, {
+  message: "Le password non corrispondono",
+  path: ["confirmPassword"],
+});
+
+type ProfileFormValues = z.infer<typeof profileSchema>;
+type PasswordFormValues = z.infer<typeof passwordSchema>;
+
+export default function Profilo() {
+  const [, setLocation] = useLocation();
+  const { toast } = useToast();
+  const [activeTab, setActiveTab] = useState('profile');
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  
+  // Recupera i dati dell'utente
+  const { data: userData, isLoading: userLoading, error: userError } = useQuery({
+    queryKey: ['/api/users/current'],
+    retry: 1,
+    // Se riceve 401 (non autorizzato), reindirizza al login
+    on401: "throw",
+  });
+  
+  // Form per il profilo
+  const profileForm = useForm<ProfileFormValues>({
+    resolver: zodResolver(profileSchema),
+    defaultValues: {
+      fullName: '',
+      email: '',
+    },
+  });
+  
+  // Form per la password
+  const passwordForm = useForm<PasswordFormValues>({
+    resolver: zodResolver(passwordSchema),
+    defaultValues: {
+      currentPassword: '',
+      newPassword: '',
+      confirmPassword: '',
+    },
+  });
+  
+  // Aggiorna i valori del form quando i dati dell'utente sono caricati
+  useState(() => {
+    if (userData?.data) {
+      profileForm.reset({
+        fullName: userData.data.fullName || '',
+        email: userData.data.email || '',
+      });
+    }
+  });
+  
+  // Mutation per aggiornare il profilo
+  const updateProfileMutation = useMutation({
+    mutationFn: async (values: ProfileFormValues) => {
+      return await apiRequest(`/api/users/profile`, {
+        method: 'PATCH',
+        body: JSON.stringify(values),
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Profilo aggiornato",
+        description: "Le tue informazioni sono state aggiornate con successo.",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Errore",
+        description: error.message || "Si è verificato un errore durante l'aggiornamento del profilo.",
+        variant: "destructive",
+      });
+    },
+  });
+  
+  // Mutation per cambiare la password
+  const changePasswordMutation = useMutation({
+    mutationFn: async (values: PasswordFormValues) => {
+      return await apiRequest(`/api/users/password`, {
+        method: 'PATCH',
+        body: JSON.stringify(values),
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Password aggiornata",
+        description: "La tua password è stata cambiata con successo.",
+      });
+      passwordForm.reset();
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Errore",
+        description: error.message || "Si è verificato un errore durante il cambio della password.",
+        variant: "destructive",
+      });
+    },
+  });
+  
+  // Mutation per il logout
+  const logoutMutation = useMutation({
+    mutationFn: async () => {
+      return await apiRequest(`/api/logout`, {
+        method: 'POST',
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Logout effettuato",
+        description: "Hai effettuato il logout con successo.",
+      });
+      setLocation('/login');
+    },
+    onError: () => {
+      toast({
+        title: "Errore",
+        description: "Si è verificato un errore durante il logout.",
+        variant: "destructive",
+      });
+    },
+  });
+  
+  // Gestori di invio per i form
+  const onProfileSubmit = (values: ProfileFormValues) => {
+    updateProfileMutation.mutate(values);
+  };
+  
+  const onPasswordSubmit = (values: PasswordFormValues) => {
+    changePasswordMutation.mutate(values);
+  };
+  
+  const handleLogout = () => {
+    logoutMutation.mutate();
+  };
+  
+  // Se l'utente non è autenticato, reindirizza al login
+  if (userError && (userError as any).status === 401) {
+    setLocation('/login');
+    return null;
+  }
+  
+  return (
+    <div className="min-h-screen bg-gray-50 font-sans">
+      <div className="bg-gradient-to-b from-blue-900 to-blue-700 text-white py-10">
+        <div className="container mx-auto px-4">
+          <div className="max-w-6xl mx-auto">
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              variants={fadeIn}
+              className="flex flex-col md:flex-row items-center md:items-start"
+            >
+              <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center text-blue-700 mr-0 md:mr-6 mb-4 md:mb-0">
+                <User size={48} />
+              </div>
+              <div>
+                <h1 className="text-3xl font-bold mb-2 text-center md:text-left">
+                  {userLoading ? 'Caricamento...' : userData?.data?.fullName || userData?.data?.username || 'Utente'}
+                </h1>
+                <p className="text-blue-200 text-center md:text-left">
+                  {userLoading ? 'Caricamento...' : userData?.data?.email || 'Email non disponibile'}
+                </p>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+
+      {/* Contenuto principale */}
+      <div className="container mx-auto px-4 py-10">
+        <div className="max-w-6xl mx-auto">
+          <div className="bg-white rounded-lg shadow-md overflow-hidden">
+            <div className="flex flex-col md:flex-row">
+              {/* Sidebar */}
+              <div className="md:w-64 bg-gray-50 md:border-r border-gray-200">
+                <div className="p-4 border-b border-gray-200 md:border-b-0">
+                  <h2 className="text-lg font-semibold text-gray-800">Impostazioni</h2>
+                </div>
+                <div className="p-0">
+                  <button
+                    onClick={() => setActiveTab('profile')}
+                    className={`w-full text-left px-4 py-3 flex items-center space-x-3 ${activeTab === 'profile' ? 'bg-blue-50 text-blue-700 border-l-4 border-blue-500' : 'text-gray-700 hover:bg-gray-100'}`}
+                  >
+                    <User size={18} />
+                    <span>Profilo</span>
+                  </button>
+                  
+                  <button
+                    onClick={() => setActiveTab('security')}
+                    className={`w-full text-left px-4 py-3 flex items-center space-x-3 ${activeTab === 'security' ? 'bg-blue-50 text-blue-700 border-l-4 border-blue-500' : 'text-gray-700 hover:bg-gray-100'}`}
+                  >
+                    <Shield size={18} />
+                    <span>Sicurezza</span>
+                  </button>
+                  
+                  <button
+                    onClick={() => setActiveTab('notifications')}
+                    className={`w-full text-left px-4 py-3 flex items-center space-x-3 ${activeTab === 'notifications' ? 'bg-blue-50 text-blue-700 border-l-4 border-blue-500' : 'text-gray-700 hover:bg-gray-100'}`}
+                  >
+                    <Bell size={18} />
+                    <span>Notifiche</span>
+                  </button>
+                  
+                  <button
+                    onClick={handleLogout}
+                    className="w-full text-left px-4 py-3 flex items-center space-x-3 text-red-600 hover:bg-red-50"
+                  >
+                    <LogOut size={18} />
+                    <span>Logout</span>
+                  </button>
+                </div>
+              </div>
+              
+              {/* Contenuto del tab */}
+              <div className="flex-1 p-6">
+                {userLoading ? (
+                  <div className="flex justify-center items-center h-64">
+                    <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+                  </div>
+                ) : userError ? (
+                  <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-md flex items-center">
+                    <AlertTriangle className="mr-2" size={20} />
+                    <span>Errore nel caricamento dei dati dell'utente. Riprova più tardi.</span>
+                  </div>
+                ) : (
+                  <>
+                    {/* Tab Profilo */}
+                    {activeTab === 'profile' && (
+                      <div>
+                        <h3 className="text-xl font-semibold mb-6">Informazioni profilo</h3>
+                        
+                        <form onSubmit={profileForm.handleSubmit(onProfileSubmit)} className="space-y-6">
+                          <div>
+                            <label htmlFor="fullName" className="block text-sm font-medium text-gray-700 mb-1">
+                              Nome completo
+                            </label>
+                            <input
+                              id="fullName"
+                              type="text"
+                              {...profileForm.register('fullName')}
+                              className="block w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                            />
+                            {profileForm.formState.errors.fullName && (
+                              <p className="mt-1 text-sm text-red-600">{profileForm.formState.errors.fullName.message}</p>
+                            )}
+                          </div>
+                          
+                          <div>
+                            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                              Email
+                            </label>
+                            <input
+                              id="email"
+                              type="email"
+                              {...profileForm.register('email')}
+                              className="block w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                            />
+                            {profileForm.formState.errors.email && (
+                              <p className="mt-1 text-sm text-red-600">{profileForm.formState.errors.email.message}</p>
+                            )}
+                          </div>
+                          
+                          <div className="bg-gray-50 p-4 rounded-md">
+                            <div className="flex items-start">
+                              <div className="flex-shrink-0">
+                                <CheckCircle className="h-5 w-5 text-green-500" />
+                              </div>
+                              <div className="ml-3">
+                                <h3 className="text-sm font-medium text-gray-800">Informazioni aggiuntive</h3>
+                                <div className="mt-2 text-sm text-gray-600">
+                                  <p>Username: <span className="font-medium">{userData?.data?.username}</span></p>
+                                  <p>Membro dal: <span className="font-medium">{userData?.data?.createdAt ? new Date(userData.data.createdAt).toLocaleDateString('it-IT') : 'N/A'}</span></p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          
+                          <div>
+                            <button
+                              type="submit"
+                              disabled={profileForm.formState.isSubmitting || updateProfileMutation.isPending}
+                              className="inline-flex justify-center items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50"
+                            >
+                              {profileForm.formState.isSubmitting || updateProfileMutation.isPending ? (
+                                <>
+                                  <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                  </svg>
+                                  Salvataggio...
+                                </>
+                              ) : (
+                                <>
+                                  <Save className="h-5 w-5 mr-2" />
+                                  Salva modifiche
+                                </>
+                              )}
+                            </button>
+                          </div>
+                        </form>
+                      </div>
+                    )}
+                    
+                    {/* Tab Sicurezza */}
+                    {activeTab === 'security' && (
+                      <div>
+                        <h3 className="text-xl font-semibold mb-6">Modifica password</h3>
+                        
+                        <form onSubmit={passwordForm.handleSubmit(onPasswordSubmit)} className="space-y-6">
+                          <div>
+                            <label htmlFor="currentPassword" className="block text-sm font-medium text-gray-700 mb-1">
+                              Password attuale
+                            </label>
+                            <div className="relative">
+                              <input
+                                id="currentPassword"
+                                type={showCurrentPassword ? 'text' : 'password'}
+                                {...passwordForm.register('currentPassword')}
+                                className="block w-full px-4 py-2 pr-10 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => setShowCurrentPassword(!showCurrentPassword)}
+                                className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-500"
+                              >
+                                {showCurrentPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                              </button>
+                            </div>
+                            {passwordForm.formState.errors.currentPassword && (
+                              <p className="mt-1 text-sm text-red-600">{passwordForm.formState.errors.currentPassword.message}</p>
+                            )}
+                          </div>
+                          
+                          <div>
+                            <label htmlFor="newPassword" className="block text-sm font-medium text-gray-700 mb-1">
+                              Nuova password
+                            </label>
+                            <div className="relative">
+                              <input
+                                id="newPassword"
+                                type={showNewPassword ? 'text' : 'password'}
+                                {...passwordForm.register('newPassword')}
+                                className="block w-full px-4 py-2 pr-10 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => setShowNewPassword(!showNewPassword)}
+                                className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-500"
+                              >
+                                {showNewPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                              </button>
+                            </div>
+                            {passwordForm.formState.errors.newPassword && (
+                              <p className="mt-1 text-sm text-red-600">{passwordForm.formState.errors.newPassword.message}</p>
+                            )}
+                          </div>
+                          
+                          <div>
+                            <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-1">
+                              Conferma nuova password
+                            </label>
+                            <div className="relative">
+                              <input
+                                id="confirmPassword"
+                                type={showConfirmPassword ? 'text' : 'password'}
+                                {...passwordForm.register('confirmPassword')}
+                                className="block w-full px-4 py-2 pr-10 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-500"
+                              >
+                                {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                              </button>
+                            </div>
+                            {passwordForm.formState.errors.confirmPassword && (
+                              <p className="mt-1 text-sm text-red-600">{passwordForm.formState.errors.confirmPassword.message}</p>
+                            )}
+                          </div>
+                          
+                          <div>
+                            <button
+                              type="submit"
+                              disabled={passwordForm.formState.isSubmitting || changePasswordMutation.isPending}
+                              className="inline-flex justify-center items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50"
+                            >
+                              {passwordForm.formState.isSubmitting || changePasswordMutation.isPending ? (
+                                <>
+                                  <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                  </svg>
+                                  Cambio in corso...
+                                </>
+                              ) : (
+                                'Cambia password'
+                              )}
+                            </button>
+                          </div>
+                        </form>
+                      </div>
+                    )}
+                    
+                    {/* Tab Notifiche */}
+                    {activeTab === 'notifications' && (
+                      <div>
+                        <h3 className="text-xl font-semibold mb-6">Preferenze di notifica</h3>
+                        
+                        <div className="space-y-6">
+                          <div className="flex items-start">
+                            <div className="flex-shrink-0">
+                              <input
+                                id="email_notifications"
+                                name="email_notifications"
+                                type="checkbox"
+                                className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                                defaultChecked
+                              />
+                            </div>
+                            <div className="ml-3">
+                              <label htmlFor="email_notifications" className="font-medium text-gray-700">Notifiche email</label>
+                              <p className="text-gray-500 text-sm">Ricevi aggiornamenti importanti sulla sicurezza via email.</p>
+                            </div>
+                          </div>
+                          
+                          <div className="flex items-start">
+                            <div className="flex-shrink-0">
+                              <input
+                                id="security_alerts"
+                                name="security_alerts"
+                                type="checkbox"
+                                className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                                defaultChecked
+                              />
+                            </div>
+                            <div className="ml-3">
+                              <label htmlFor="security_alerts" className="font-medium text-gray-700">Alert di sicurezza</label>
+                              <p className="text-gray-500 text-sm">Ricevi notifiche immediate sugli incidenti di sicurezza.</p>
+                            </div>
+                          </div>
+                          
+                          <div className="flex items-start">
+                            <div className="flex-shrink-0">
+                              <input
+                                id="newsletter"
+                                name="newsletter"
+                                type="checkbox"
+                                className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                                defaultChecked
+                              />
+                            </div>
+                            <div className="ml-3">
+                              <label htmlFor="newsletter" className="font-medium text-gray-700">Newsletter</label>
+                              <p className="text-gray-500 text-sm">Ricevi la nostra newsletter settimanale con consigli sulla sicurezza.</p>
+                            </div>
+                          </div>
+                          
+                          <div className="flex items-start">
+                            <div className="flex-shrink-0">
+                              <input
+                                id="product_updates"
+                                name="product_updates"
+                                type="checkbox"
+                                className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                              />
+                            </div>
+                            <div className="ml-3">
+                              <label htmlFor="product_updates" className="font-medium text-gray-700">Aggiornamenti prodotto</label>
+                              <p className="text-gray-500 text-sm">Ricevi informazioni su nuovi prodotti e funzionalità.</p>
+                            </div>
+                          </div>
+                          
+                          <div>
+                            <button
+                              type="button"
+                              className="inline-flex justify-center items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                            >
+                              <Save className="h-5 w-5 mr-2" />
+                              Salva preferenze
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <Footer />
+    </div>
+  );
+}
