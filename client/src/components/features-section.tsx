@@ -1,87 +1,87 @@
-import { motion } from "framer-motion";
-import { 
-  Zap, 
-  Lock, 
-  Settings, 
-  Cloud, 
-  BarChart, 
-  Clock 
-} from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { slideUp } from "@/lib/animations";
+import { Shield, Users, BookOpen, Bell, Lock, Zap } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { fadeIn, staggerChildren } from '@/lib/animations';
 
-const features = [
-  {
-    icon: <Zap className="h-10 w-10 text-blue-500" />,
-    title: "Lightning Fast",
-    description: "Our optimized platform ensures you never have to wait, with response times measured in milliseconds.",
-    delay: 0.1
-  },
-  {
-    icon: <Lock className="h-10 w-10 text-blue-500" />,
-    title: "Secure by Design",
-    description: "Enterprise-grade security built into every layer to protect your sensitive information.",
-    delay: 0.2
-  },
-  {
-    icon: <Settings className="h-10 w-10 text-blue-500" />,
-    title: "Highly Customizable",
-    description: "Adapt the platform to your needs with extensive customization options and integrations.",
-    delay: 0.3
-  },
-  {
-    icon: <Cloud className="h-10 w-10 text-blue-500" />,
-    title: "Cloud-Native",
-    description: "Access your work from anywhere with our reliable cloud infrastructure and syncing.",
-    delay: 0.4
-  },
-  {
-    icon: <BarChart className="h-10 w-10 text-blue-500" />,
-    title: "Advanced Analytics",
-    description: "Gain insights with comprehensive analytics and reporting tools that help you make informed decisions.",
-    delay: 0.5
-  },
-  {
-    icon: <Clock className="h-10 w-10 text-blue-500" />,
-    title: "Time-Saving Automation",
-    description: "Automate repetitive tasks and workflows to focus on what matters most to your business.",
-    delay: 0.6
-  }
-];
+// Componente per singola feature card
+const FeatureCard = ({ icon: Icon, title, description }: { 
+  icon: React.ElementType, 
+  title: string, 
+  description: string 
+}) => {
+  return (
+    <motion.div 
+      className="bg-white p-6 rounded-lg shadow-md border border-gray-100"
+      variants={fadeIn}
+    >
+      <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 mb-4">
+        <Icon size={24} />
+      </div>
+      <h3 className="text-xl font-semibold mb-2 text-gray-800">{title}</h3>
+      <p className="text-gray-600">{description}</p>
+    </motion.div>
+  );
+};
 
 export default function FeaturesSection() {
+  const features = [
+    {
+      icon: Shield,
+      title: "Protezione dalle Minacce",
+      description: "Scopri le più recenti minacce informatiche e come proteggerti efficacemente."
+    },
+    {
+      icon: Users,
+      title: "Community Attiva",
+      description: "Unisciti alla nostra community per condividere esperienze e consigli sulla sicurezza."
+    },
+    {
+      icon: BookOpen,
+      title: "Risorse Educative",
+      description: "Accedi a guide, tutorial e corsi per migliorare le tue competenze di cybersecurity."
+    },
+    {
+      icon: Bell,
+      title: "Avvisi di Sicurezza",
+      description: "Ricevi notifiche tempestive su nuove vulnerabilità e minacce emergenti."
+    },
+    {
+      icon: Lock,
+      title: "Privacy Garantita",
+      description: "Impara a proteggere la tua privacy online con strumenti e pratiche efficaci."
+    },
+    {
+      icon: Zap,
+      title: "Strumenti Interattivi",
+      description: "Utilizza i nostri strumenti interattivi per valutare e migliorare la tua sicurezza."
+    }
+  ];
+
   return (
-    <section id="features" className="py-20 bg-white">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4">Powerful Features</h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Our product helps you achieve more with less effort, providing tools that adapt to your workflow.
+    <section className="py-16 bg-gray-50">
+      <div className="container mx-auto px-4">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <h2 className="text-3xl font-bold mb-4 text-gray-900">Caratteristiche Principali</h2>
+          <p className="text-lg text-gray-600">
+            Cyber Aware offre strumenti e risorse complete per migliorare la tua sicurezza digitale
           </p>
         </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <motion.div 
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          variants={staggerChildren}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+        >
           {features.map((feature, index) => (
-            <motion.div 
+            <FeatureCard 
               key={index}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-50px" }}
-              variants={slideUp}
-              custom={feature.delay}
-            >
-              <Card className="h-full hover:shadow-lg transition-shadow duration-300">
-                <CardContent className="pt-6">
-                  <div className="mb-4">
-                    {feature.icon}
-                  </div>
-                  <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
-                  <p className="text-muted-foreground">{feature.description}</p>
-                </CardContent>
-              </Card>
-            </motion.div>
+              icon={feature.icon}
+              title={feature.title}
+              description={feature.description}
+            />
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

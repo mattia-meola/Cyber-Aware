@@ -1,75 +1,84 @@
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { ChevronRight } from "lucide-react";
-import { fadeIn } from "@/lib/animations";
-
-const steps = [
-  {
-    number: "1",
-    title: "Sign Up",
-    description: "Join our waitlist to be among the first to access our platform when it launches.",
-    delay: 0.2
-  },
-  {
-    number: "2",
-    title: "Get Early Access",
-    description: "Receive your invitation and set up your account with personalized onboarding.",
-    delay: 0.4
-  },
-  {
-    number: "3",
-    title: "Transform Your Workflow",
-    description: "Experience the full capabilities of our platform and see the difference it makes.",
-    delay: 0.6
-  }
-];
+import { Check } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { fadeIn, slideUp } from '@/lib/animations';
 
 export default function HowItWorksSection() {
+  const steps = [
+    {
+      number: "01",
+      title: "Informati sulle minacce",
+      description: "Scopri le più recenti minacce informatiche e come riconoscerle prima di caderne vittima.",
+      points: [
+        "Phishing e attacchi social engineering",
+        "Malware e ransomware",
+        "Violazioni di dati e furto d'identità"
+      ]
+    },
+    {
+      number: "02",
+      title: "Impara a proteggerti",
+      description: "Accedi alle nostre guide dettagliate su come implementare efficaci misure di sicurezza.",
+      points: [
+        "Password sicure e autenticazione a due fattori",
+        "Protezione dei dispositivi personali",
+        "Navigazione sicura e privacy online"
+      ]
+    },
+    {
+      number: "03",
+      title: "Migliora continuamente",
+      description: "Utilizza i nostri strumenti e resta aggiornato sulle nuove best practice di sicurezza.",
+      points: [
+        "Test di vulnerabilità interattivi",
+        "Aggiornamenti regolari sulle nuove minacce",
+        "Consigli personalizzati in base al tuo profilo"
+      ]
+    }
+  ];
+
   return (
-    <section id="how-it-works" className="py-20 bg-primary-50">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4">How It Works</h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Getting started is simple. Our intuitive platform guides you every step of the way.
+    <section className="py-16 bg-white">
+      <div className="container mx-auto px-4">
+        <motion.div 
+          className="text-center max-w-2xl mx-auto mb-12"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeIn}
+        >
+          <h2 className="text-3xl font-bold mb-4 text-gray-900">Come Funziona</h2>
+          <p className="text-lg text-gray-600">
+            Cyber Aware ti accompagna in un percorso di consapevolezza e protezione digitale
           </p>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
           {steps.map((step, index) => (
             <motion.div 
-              key={index} 
-              className="text-center"
+              key={index}
+              className="relative"
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-50px" }}
-              variants={fadeIn}
-              custom={step.delay}
+              variants={slideUp}
+              custom={index * 0.2}
             >
-              <div className="relative w-24 h-24 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-md">
-                <span className="text-blue-500 text-3xl font-bold">{step.number}</span>
+              <div className="bg-blue-50 rounded-lg p-8 h-full border-t-4 border-blue-600">
+                <div className="text-4xl font-bold text-blue-200 mb-4">{step.number}</div>
+                <h3 className="text-xl font-semibold mb-3 text-gray-800">{step.title}</h3>
+                <p className="text-gray-600 mb-6">{step.description}</p>
                 
-                {index < steps.length - 1 && (
-                  <div className="absolute -right-4 top-1/2 hidden md:block">
-                    <ChevronRight className="w-8 h-8 text-blue-500" />
-                  </div>
-                )}
+                <ul className="space-y-2">
+                  {step.points.map((point, pointIndex) => (
+                    <li key={pointIndex} className="flex items-start">
+                      <Check className="text-green-500 h-5 w-5 mt-0.5 mr-2" />
+                      <span className="text-gray-700">{point}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <h3 className="text-xl font-semibold mb-2">{step.title}</h3>
-              <p className="text-muted-foreground">{step.description}</p>
             </motion.div>
           ))}
-        </div>
-        
-        <div className="mt-16 text-center">
-          <a href="#waitlist">
-            <Button 
-              className="bg-blue-500 hover:bg-blue-600 text-white transform transition-transform hover:scale-105"
-              size="lg"
-            >
-              Join the Waitlist Now
-            </Button>
-          </a>
         </div>
       </div>
     </section>

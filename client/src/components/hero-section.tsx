@@ -1,60 +1,99 @@
-import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
-import { fadeIn, slideRight } from "@/lib/animations";
+import { Link } from 'wouter';
+import { Shield, Lock, AlertTriangle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { fadeIn, slideUp } from '@/lib/animations';
+import { motion } from 'framer-motion';
 
 export default function HeroSection() {
   return (
-    <section className="pt-20 pb-24 bg-gradient-to-b from-white to-primary-50">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center">
+    <div className="bg-gradient-to-b from-blue-50 to-white py-16 md:py-24">
+      <div className="container mx-auto px-4">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+          {/* Contenuto testuale */}
           <motion.div 
-            className="md:w-1/2 md:pr-8 mb-10 md:mb-0"
-            initial="hidden"
-            animate="visible"
-            variants={slideRight}
-          >
-            <h1 className="text-4xl sm:text-5xl font-bold mb-4 leading-tight">
-              The Next Generation <span className="text-blue-500">Product</span> You've Been Waiting For
-            </h1>
-            <p className="text-xl text-muted-foreground mb-8">
-              Transform the way you work with our innovative solution. Be among the first to experience it.
-            </p>
-            <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
-              <a href="#waitlist">
-                <Button 
-                  className="w-full sm:w-auto bg-blue-500 hover:bg-blue-600 text-white transform transition-transform hover:scale-105"
-                  size="lg"
-                >
-                  Join the Waitlist
-                </Button>
-              </a>
-              <a href="#how-it-works">
-                <Button 
-                  className="w-full sm:w-auto bg-violet-500 hover:bg-violet-600 text-white transform transition-transform hover:scale-105"
-                  size="lg"
-                >
-                  Learn More
-                </Button>
-              </a>
-            </div>
-          </motion.div>
-          
-          <motion.div 
-            className="md:w-1/2"
+            className="max-w-2xl"
             initial="hidden"
             animate="visible"
             variants={fadeIn}
           >
-            <img 
-              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-              alt="Product visualization" 
-              className="rounded-xl shadow-xl max-w-full h-auto" 
-              width="600" 
-              height="400"
-            />
+            <motion.h1 
+              className="text-3xl md:text-5xl font-bold mb-4 text-blue-900 leading-tight"
+              variants={slideUp}
+            >
+              Proteggi la tua <span className="relative">
+                identità digitale
+                <span className="absolute bottom-0 left-0 w-full h-1 bg-blue-600"></span>
+              </span> dalle minacce informatiche
+            </motion.h1>
+            
+            <motion.p 
+              className="text-lg text-gray-700 mb-8"
+              variants={slideUp}
+            >
+              Cyber Aware ti offre le risorse, gli strumenti e le conoscenze necessarie per navigare in sicurezza nel mondo digitale e proteggere i tuoi dati da attacchi informatici.
+            </motion.p>
+            
+            <motion.div 
+              className="flex flex-wrap gap-4"
+              variants={slideUp}
+            >
+              <Button size="lg" className="bg-blue-600 hover:bg-blue-700">
+                Scopri le minacce
+              </Button>
+              <Button size="lg" variant="outline" className="border-blue-600 text-blue-600 hover:bg-blue-50">
+                Guide alla sicurezza
+              </Button>
+            </motion.div>
+          </motion.div>
+          
+          {/* Icone di sicurezza */}
+          <motion.div 
+            className="flex gap-4 mt-8 md:mt-0"
+            initial="hidden"
+            animate="visible"
+            variants={fadeIn}
+          >
+            <div className="flex flex-col items-center gap-4">
+              <div className="w-16 h-16 bg-blue-600 rounded-lg flex items-center justify-center text-white">
+                <Shield size={32} />
+              </div>
+              <div className="w-16 h-16 bg-blue-500 rounded-lg flex items-center justify-center text-white">
+                <Lock size={32} />
+              </div>
+              <div className="w-16 h-16 bg-blue-400 rounded-lg flex items-center justify-center text-white">
+                <AlertTriangle size={32} />
+              </div>
+            </div>
+            <div className="flex flex-col items-center gap-4 mt-8">
+              <div className="w-16 h-16 bg-blue-400 rounded-lg flex items-center justify-center text-white">
+                <Shield size={32} />
+              </div>
+              <div className="w-16 h-16 bg-blue-500 rounded-lg flex items-center justify-center text-white">
+                <AlertTriangle size={32} />
+              </div>
+              <div className="w-16 h-16 bg-blue-600 rounded-lg flex items-center justify-center text-white">
+                <Lock size={32} />
+              </div>
+            </div>
           </motion.div>
         </div>
+        
+        {/* Statistiche */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 text-center">
+          <div className="bg-white p-6 rounded-lg shadow-md">
+            <h3 className="text-3xl font-bold text-blue-600 mb-2">85%</h3>
+            <p className="text-gray-600">degli attacchi informatici sfruttano l'errore umano</p>
+          </div>
+          <div className="bg-white p-6 rounded-lg shadow-md">
+            <h3 className="text-3xl font-bold text-blue-600 mb-2">43%</h3>
+            <p className="text-gray-600">delle violazioni colpiscono le piccole imprese</p>
+          </div>
+          <div className="bg-white p-6 rounded-lg shadow-md">
+            <h3 className="text-3xl font-bold text-blue-600 mb-2">300%</h3>
+            <p className="text-gray-600">aumento degli attacchi ransomware negli ultimi anni</p>
+          </div>
+        </div>
       </div>
-    </section>
+    </div>
   );
 }
