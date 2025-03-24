@@ -3,8 +3,11 @@ import { Shield, Lock, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { fadeIn, slideUp } from '@/lib/animations';
 import { motion } from 'framer-motion';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export default function HeroSection() {
+  const { t } = useLanguage();
+  
   return (
     <div className="bg-gradient-to-b from-blue-50 to-white py-16 md:py-24">
       <div className="container mx-auto px-4">
@@ -20,17 +23,17 @@ export default function HeroSection() {
               className="text-3xl md:text-5xl font-bold mb-4 text-blue-900 leading-tight"
               variants={slideUp}
             >
-              Proteggi la tua <span className="relative">
-                identità digitale
+              {t('hero.title')} <span className="relative">
+                {t('hero.subtitle')}
                 <span className="absolute bottom-0 left-0 w-full h-1 bg-blue-600"></span>
-              </span> dalle minacce informatiche
+              </span>
             </motion.h1>
             
             <motion.p 
               className="text-lg text-gray-700 mb-8"
               variants={slideUp}
             >
-              Cyber Aware ti offre le risorse, gli strumenti e le conoscenze necessarie per navigare in sicurezza nel mondo digitale e proteggere i tuoi dati da attacchi informatici.
+              {t('welcome')}
             </motion.p>
             
             <motion.div 
@@ -38,10 +41,10 @@ export default function HeroSection() {
               variants={slideUp}
             >
               <Button size="lg" className="bg-blue-600 hover:bg-blue-700">
-                Scopri le minacce
+                {t('threats.title')}
               </Button>
               <Button size="lg" variant="outline" className="border-blue-600 text-blue-600 hover:bg-blue-50">
-                Guide alla sicurezza
+                {t('security.title')}
               </Button>
             </motion.div>
           </motion.div>
@@ -82,15 +85,15 @@ export default function HeroSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 text-center">
           <div className="bg-white p-6 rounded-lg shadow-md">
             <h3 className="text-3xl font-bold text-blue-600 mb-2">85%</h3>
-            <p className="text-gray-600">degli attacchi informatici sfruttano l'errore umano</p>
+            <p className="text-gray-600">{t('threats.phishing')}</p>
           </div>
           <div className="bg-white p-6 rounded-lg shadow-md">
             <h3 className="text-3xl font-bold text-blue-600 mb-2">43%</h3>
-            <p className="text-gray-600">delle violazioni colpiscono le piccole imprese</p>
+            <p className="text-gray-600">{t('threats.malware')}</p>
           </div>
           <div className="bg-white p-6 rounded-lg shadow-md">
             <h3 className="text-3xl font-bold text-blue-600 mb-2">300%</h3>
-            <p className="text-gray-600">aumento degli attacchi ransomware negli ultimi anni</p>
+            <p className="text-gray-600">{t('threats.ransomware')}</p>
           </div>
         </div>
       </div>

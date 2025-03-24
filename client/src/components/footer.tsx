@@ -1,8 +1,10 @@
 import { Link } from 'wouter';
 import { Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin, Github } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const { t } = useLanguage();
 
   return (
     <footer className="bg-gray-900 text-white pt-12 pb-8">
@@ -17,7 +19,7 @@ export default function Footer() {
               <span className="text-xl font-bold">Cyber Aware</span>
             </div>
             <p className="text-gray-400 mb-4">
-              Informazioni, risorse e strumenti per proteggerti online dalle minacce informatiche e migliorare la tua sicurezza digitale.
+              {t('welcome')}
             </p>
             <div className="flex space-x-4 mt-6">
               <button className="text-gray-400 hover:text-white transition-colors">
@@ -45,31 +47,31 @@ export default function Footer() {
 
           {/* Colonna 2: Link Rapidi */}
           <div>
-            <h3 className="text-lg font-semibold mb-4 border-b border-gray-700 pb-2">Link Rapidi</h3>
+            <h3 className="text-lg font-semibold mb-4 border-b border-gray-700 pb-2">{t('navigation')}</h3>
             <ul className="space-y-2">
               <li>
                 <Link href="/">
-                  <span className="text-gray-400 hover:text-white transition-colors cursor-pointer">Home</span>
+                  <span className="text-gray-400 hover:text-white transition-colors cursor-pointer">{t('home')}</span>
                 </Link>
               </li>
               <li>
                 <Link href="/minacce">
-                  <span className="text-gray-400 hover:text-white transition-colors cursor-pointer">Minacce</span>
+                  <span className="text-gray-400 hover:text-white transition-colors cursor-pointer">{t('threats')}</span>
                 </Link>
               </li>
               <li>
                 <Link href="/sicurezza">
-                  <span className="text-gray-400 hover:text-white transition-colors cursor-pointer">Sicurezza</span>
+                  <span className="text-gray-400 hover:text-white transition-colors cursor-pointer">{t('security')}</span>
                 </Link>
               </li>
               <li>
                 <Link href="/risorse">
-                  <span className="text-gray-400 hover:text-white transition-colors cursor-pointer">Risorse Educative</span>
+                  <span className="text-gray-400 hover:text-white transition-colors cursor-pointer">{t('resources')}</span>
                 </Link>
               </li>
               <li>
                 <Link href="/contatti">
-                  <span className="text-gray-400 hover:text-white transition-colors cursor-pointer">Contatti</span>
+                  <span className="text-gray-400 hover:text-white transition-colors cursor-pointer">{t('contacts')}</span>
                 </Link>
               </li>
             </ul>
@@ -77,11 +79,11 @@ export default function Footer() {
 
           {/* Colonna 3: Risorse */}
           <div>
-            <h3 className="text-lg font-semibold mb-4 border-b border-gray-700 pb-2">Risorse</h3>
+            <h3 className="text-lg font-semibold mb-4 border-b border-gray-700 pb-2">{t('resources.title')}</h3>
             <ul className="space-y-2">
               <li>
                 <button className="text-gray-400 hover:text-white transition-colors text-left">
-                  Guide alla sicurezza
+                  {t('security.title')}
                 </button>
               </li>
               <li>
@@ -96,7 +98,7 @@ export default function Footer() {
               </li>
               <li>
                 <button className="text-gray-400 hover:text-white transition-colors text-left">
-                  Glossario
+                  {t('resources.tools')}
                 </button>
               </li>
               <li>
@@ -109,7 +111,7 @@ export default function Footer() {
 
           {/* Colonna 4: Contatti */}
           <div>
-            <h3 className="text-lg font-semibold mb-4 border-b border-gray-700 pb-2">Contattaci</h3>
+            <h3 className="text-lg font-semibold mb-4 border-b border-gray-700 pb-2">{t('contact.title')}</h3>
             <ul className="space-y-4">
               <li className="flex items-start">
                 <MapPin className="h-5 w-5 text-blue-500 mr-3 mt-0.5" />
@@ -136,13 +138,13 @@ export default function Footer() {
 
         {/* Copyright */}
         <div className="border-t border-gray-800 mt-12 pt-8 text-sm text-gray-500 text-center md:flex md:justify-between">
-          <p>&copy; {currentYear} Cyber Aware. Tutti i diritti riservati.</p>
+          <p>&copy; {currentYear} Cyber Aware. {t('footer.rights')}</p>
           <div className="mt-4 md:mt-0 space-x-4">
             <button className="text-gray-500 hover:text-gray-400 transition-colors">
-              Privacy Policy
+              {t('footer.privacy')}
             </button>
             <button className="text-gray-500 hover:text-gray-400 transition-colors">
-              Termini di Servizio
+              {t('footer.terms')}
             </button>
             <button className="text-gray-500 hover:text-gray-400 transition-colors">
               Cookie Policy
