@@ -1,0 +1,126 @@
+// English translations
+const translations: Record<string, string> = {
+  // Navigation
+  'navigation': 'Navigation',
+  'home': 'Home',
+  'threats': 'Threats',
+  'security': 'Security',
+  'resources': 'Educational Resources',
+  'news': 'News',
+  
+  // Account
+  'account': 'Account',
+  'login': 'Login',
+  'signup': 'Sign Up',
+  'profile': 'Profile',
+  'contacts': 'Contacts',
+  'logout': 'Logout',
+  
+  // Home page
+  'welcome': 'Welcome to Cyber Aware',
+  'hero.title': 'Protect your digital presence',
+  'hero.subtitle': 'Learn to defend yourself from cyber threats and keep your data safe',
+  'hero.cta': 'Learn more',
+  
+  // Threats
+  'threats.title': 'Security Threats',
+  'threats.subtitle': 'Understanding threats is the first step to protection',
+  'threats.phishing': 'Phishing',
+  'threats.malware': 'Malware',
+  'threats.ransomware': 'Ransomware',
+  'threats.social': 'Social Engineering',
+  'threats.ddos': 'DDoS Attacks',
+  
+  // Security
+  'security.title': 'Security Measures',
+  'security.subtitle': 'Strategies and tools to protect yourself online',
+  'security.passwords': 'Password Management',
+  'security.2fa': 'Two-Factor Authentication',
+  'security.updates': 'Software Updates',
+  'security.backup': 'Regular Backups',
+  'security.vpn': 'Using VPNs',
+  
+  // Resources
+  'resources.title': 'Educational Resources',
+  'resources.subtitle': 'Learning materials to improve your cybersecurity',
+  'resources.articles': 'Articles',
+  'resources.videos': 'Video Tutorials',
+  'resources.courses': 'Online Courses',
+  'resources.tools': 'Recommended Tools',
+  'resources.read_more': 'Read More',
+  
+  // News
+  'news.title': 'Latest News',
+  'news.subtitle': 'Stay updated on the latest security developments',
+  'news.read_more': 'Read Full Story',
+  
+  // Contacts
+  'contact.title': 'Contact Us',
+  'contact.subtitle': 'Have questions or suggestions? Write to us!',
+  'contact.name': 'Name',
+  'contact.email': 'Email',
+  'contact.message': 'Message',
+  'contact.submit': 'Submit',
+  'contact.success': 'Message sent successfully!',
+  'contact.error': 'An error occurred. Please try again later.',
+  
+  // Form validation
+  'form.required': 'Required field',
+  'form.email': 'Enter a valid email address',
+  'form.min': 'Too short',
+  'form.max': 'Too long',
+  
+  // Login and Signup
+  'login.title': 'Log in to your account',
+  'login.email': 'Email',
+  'login.password': 'Password',
+  'login.remember': 'Remember me',
+  'login.forgot': 'Forgot password?',
+  'login.submit': 'Log in',
+  'login.signup': 'Don\'t have an account? Sign up',
+  
+  'signup.title': 'Create an account',
+  'signup.name': 'Full name',
+  'signup.email': 'Email',
+  'signup.password': 'Password',
+  'signup.confirm': 'Confirm password',
+  'signup.terms': 'I accept the terms and conditions',
+  'signup.submit': 'Sign up',
+  'signup.login': 'Already have an account? Log in',
+  
+  // Profile
+  'profile.title': 'Your Profile',
+  'profile.personal': 'Personal Information',
+  'profile.name': 'Name',
+  'profile.email': 'Email',
+  'profile.save': 'Save changes',
+  'profile.password': 'Change password',
+  'profile.old_password': 'Current password',
+  'profile.new_password': 'New password',
+  'profile.confirm_password': 'Confirm new password',
+  'profile.update_password': 'Update password',
+  
+  // Footer
+  'footer.rights': 'All rights reserved',
+  'footer.privacy': 'Privacy',
+  'footer.terms': 'Terms',
+  'footer.contact': 'Contact',
+  
+  // Language
+  'language': 'Language',
+  'language.italian': 'Italian',
+  'language.english': 'English',
+  'language.french': 'French',
+  'language.german': 'German',
+  
+  // Generic messages
+  'loading': 'Loading...',
+  'error': 'An error occurred',
+  'success': 'Operation completed successfully',
+  'save': 'Save',
+  'cancel': 'Cancel',
+  'close': 'Close',
+  'menu': 'Menu',
+};
+
+export default translations;

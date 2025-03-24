@@ -8,6 +8,7 @@ import Home from "@/pages/home";
 import Navbar from "@/components/Navbar";
 import Sidebar from "@/components/Sidebar";
 import { User } from "lucide-react";
+import { LanguageProvider } from "./contexts/LanguageContext";
 
 // Importo tutti i componenti delle pagine
 import Threats from "@/pages/threats";
@@ -44,26 +45,28 @@ function App() {
   
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="flex flex-col min-h-screen">
-        <header>
-          <Navbar />
-          {/* Icona utente per aprire la sidebar */}
-          <button 
-            onClick={openSidebar}
-            className="fixed top-4 right-4 z-40 bg-blue-600 text-white rounded-full p-2 shadow-md hover:bg-blue-700 transition-colors"
-            aria-label="Menu utente"
-          >
-            <User size={20} />
-          </button>
-        </header>
-        
-        <main className="flex-grow">
-          <Router />
-        </main>
-        
-        <Sidebar isOpen={isSidebarOpen} onClose={closeSidebar} />
-        <Toaster />
-      </div>
+      <LanguageProvider>
+        <div className="flex flex-col min-h-screen">
+          <header>
+            <Navbar />
+            {/* Icona utente per aprire la sidebar */}
+            <button 
+              onClick={openSidebar}
+              className="fixed top-4 right-4 z-40 bg-blue-600 text-white rounded-full p-2 shadow-md hover:bg-blue-700 transition-colors"
+              aria-label="Menu utente"
+            >
+              <User size={20} />
+            </button>
+          </header>
+          
+          <main className="flex-grow">
+            <Router />
+          </main>
+          
+          <Sidebar isOpen={isSidebarOpen} onClose={closeSidebar} />
+          <Toaster />
+        </div>
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }
