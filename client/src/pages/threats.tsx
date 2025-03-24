@@ -4,8 +4,11 @@ import { motion } from 'framer-motion';
 import { fadeIn, staggerChildren } from '@/lib/animations';
 import { Resource } from '@shared/schema';
 import Footer from '@/components/footer';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export default function Threats() {
+  const { t } = useLanguage();
+  
   // Ottieni tutte le risorse dalla categoria "minacce"
   const { data: threats, isLoading, error } = useQuery({
     queryKey: ['/api/resources/category/minacce'],
@@ -28,9 +31,9 @@ export default function Threats() {
                   <Shield size={32} />
                 </div>
               </div>
-              <h1 className="text-4xl font-bold mb-4">Minacce Informatiche</h1>
+              <h1 className="text-4xl font-bold mb-4">{t('threats.title')}</h1>
               <p className="text-xl opacity-90 mb-8">
-                Scopri le principali minacce digitali e come proteggerti efficacemente dagli attacchi informatici.
+                {t('threats.subtitle')}
               </p>
             </motion.div>
           </div>
@@ -41,11 +44,9 @@ export default function Threats() {
       <div className="bg-white py-12">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
-            <h2 className="text-2xl font-bold mb-4 text-gray-800">Conoscere le minacce per prevenirle</h2>
+            <h2 className="text-2xl font-bold mb-4 text-gray-800">{t('threats.title')}</h2>
             <p className="text-gray-600 mb-6">
-              Nel panorama digitale odierno, la conoscenza delle minacce informatiche rappresenta il primo passo verso una protezione efficace. 
-              Cyber Aware ti offre informazioni aggiornate e dettagliate sulle principali minacce online, 
-              aiutandoti a riconoscere i segnali di pericolo e ad adottare le migliori strategie difensive.
+              {t('welcome')}
             </p>
           </div>
         </div>
@@ -63,7 +64,7 @@ export default function Threats() {
             // Gestione errori
             <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-md flex items-center justify-center">
               <AlertTriangle className="mr-2" />
-              <span>Si è verificato un errore nel caricamento delle risorse.</span>
+              <span>{t('error')}</span>
             </div>
           ) : (
             // Visualizzazione delle minacce
@@ -88,7 +89,7 @@ export default function Threats() {
                   <p className="text-gray-600 mb-4">{threat.description}</p>
                   <div className="mt-4">
                     <button className="inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors">
-                      Leggi di più <Zap size={16} className="ml-2" />
+                      {t('resources.read_more')} <Zap size={16} className="ml-2" />
                     </button>
                   </div>
                 </motion.div>
@@ -103,43 +104,43 @@ export default function Threats() {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">
-              Come proteggersi dalle minacce
+              {t('security.title')}
             </h2>
             
             <div className="space-y-6">
               <div className="bg-white p-5 rounded-lg shadow-sm border border-gray-100">
                 <h3 className="font-semibold text-lg mb-2 text-gray-800">
-                  Mantieni aggiornati i tuoi dispositivi
+                  {t('security.updates')}
                 </h3>
                 <p className="text-gray-600">
-                  Assicurati che il sistema operativo e le applicazioni siano sempre aggiornate con le ultime patch di sicurezza.
+                  {t('security.subtitle')}
                 </p>
               </div>
               
               <div className="bg-white p-5 rounded-lg shadow-sm border border-gray-100">
                 <h3 className="font-semibold text-lg mb-2 text-gray-800">
-                  Utilizza password robuste e uniche
+                  {t('security.passwords')}
                 </h3>
                 <p className="text-gray-600">
-                  Crea password complesse e diverse per ogni servizio, utilizzando un password manager per gestirle in sicurezza.
+                  {t('security.subtitle')}
                 </p>
               </div>
               
               <div className="bg-white p-5 rounded-lg shadow-sm border border-gray-100">
                 <h3 className="font-semibold text-lg mb-2 text-gray-800">
-                  Attiva l'autenticazione a due fattori
+                  {t('security.2fa')}
                 </h3>
                 <p className="text-gray-600">
-                  Aggiungi un ulteriore livello di protezione ai tuoi account attivando la verifica in due passaggi.
+                  {t('security.subtitle')}
                 </p>
               </div>
               
               <div className="bg-white p-5 rounded-lg shadow-sm border border-gray-100">
                 <h3 className="font-semibold text-lg mb-2 text-gray-800">
-                  Fai attenzione al phishing
+                  {t('threats.phishing')}
                 </h3>
                 <p className="text-gray-600">
-                  Verifica sempre l'identità del mittente e non cliccare su link sospetti nelle email o nei messaggi.
+                  {t('threats.subtitle')}
                 </p>
               </div>
             </div>

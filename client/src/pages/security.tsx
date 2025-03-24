@@ -4,8 +4,11 @@ import { motion } from 'framer-motion';
 import { fadeIn, staggerChildren } from '@/lib/animations';
 import { Resource } from '@shared/schema';
 import Footer from '@/components/footer';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export default function Security() {
+  const { t } = useLanguage();
+  
   // Ottieni tutte le risorse dalla categoria "sicurezza"
   const { data: securityResources, isLoading, error } = useQuery({
     queryKey: ['/api/resources/category/sicurezza'],
@@ -28,9 +31,9 @@ export default function Security() {
                   <Lock size={32} />
                 </div>
               </div>
-              <h1 className="text-4xl font-bold mb-4">Sicurezza Informatica</h1>
+              <h1 className="text-4xl font-bold mb-4">{t('security.title')}</h1>
               <p className="text-xl opacity-90 mb-8">
-                Proteggi i tuoi dati e la tua privacy con le migliori pratiche e strumenti di sicurezza informatica.
+                {t('security.subtitle')}
               </p>
             </motion.div>
           </div>
@@ -41,11 +44,9 @@ export default function Security() {
       <div className="bg-white py-12">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
-            <h2 className="text-2xl font-bold mb-4 text-gray-800">La sicurezza è alla portata di tutti</h2>
+            <h2 className="text-2xl font-bold mb-4 text-gray-800">{t('security.title')}</h2>
             <p className="text-gray-600 mb-6">
-              Proteggere i propri dati e la propria privacy online non richiede necessariamente competenze tecniche avanzate.
-              In questa sezione, ti forniamo guide e strumenti accessibili che ti aiuteranno a implementare 
-              misure di sicurezza efficaci nella tua vita digitale quotidiana.
+              {t('welcome')}
             </p>
           </div>
         </div>
@@ -63,7 +64,7 @@ export default function Security() {
             // Gestione errori
             <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-md flex items-center justify-center">
               <AlertTriangle className="mr-2" />
-              <span>Si è verificato un errore nel caricamento delle risorse.</span>
+              <span>{t('error')}</span>
             </div>
           ) : (
             // Visualizzazione delle risorse di sicurezza
@@ -88,7 +89,7 @@ export default function Security() {
                   <p className="text-gray-600 mb-4">{resource.description}</p>
                   <div className="mt-4">
                     <button className="inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors">
-                      Leggi la guida <ExternalLink size={16} className="ml-2" />
+                      {t('resources.read_more')} <ExternalLink size={16} className="ml-2" />
                     </button>
                   </div>
                 </motion.div>
@@ -103,16 +104,16 @@ export default function Security() {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">
-              Strumenti consigliati per la sicurezza
+              {t('resources.tools')}
             </h2>
             
             <div className="space-y-6">
               <div className="bg-white p-5 rounded-lg shadow-sm border border-gray-100">
                 <h3 className="font-semibold text-lg mb-2 text-gray-800">
-                  Password Manager
+                  {t('security.passwords')}
                 </h3>
                 <p className="text-gray-600 mb-3">
-                  Strumenti per generare, memorizzare e gestire password complesse in modo sicuro.
+                  {t('security.subtitle')}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">Bitwarden</span>
@@ -123,10 +124,10 @@ export default function Security() {
               
               <div className="bg-white p-5 rounded-lg shadow-sm border border-gray-100">
                 <h3 className="font-semibold text-lg mb-2 text-gray-800">
-                  Autenticazione a due fattori
+                  {t('security.2fa')}
                 </h3>
                 <p className="text-gray-600 mb-3">
-                  Applicazioni per aggiungere un secondo livello di protezione ai tuoi account.
+                  {t('security.subtitle')}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">Google Authenticator</span>
@@ -137,10 +138,10 @@ export default function Security() {
               
               <div className="bg-white p-5 rounded-lg shadow-sm border border-gray-100">
                 <h3 className="font-semibold text-lg mb-2 text-gray-800">
-                  VPN (Virtual Private Network)
+                  {t('security.vpn')}
                 </h3>
                 <p className="text-gray-600 mb-3">
-                  Servizi che proteggono la tua privacy e criptano la tua connessione internet.
+                  {t('security.subtitle')}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">NordVPN</span>
@@ -151,10 +152,10 @@ export default function Security() {
               
               <div className="bg-white p-5 rounded-lg shadow-sm border border-gray-100">
                 <h3 className="font-semibold text-lg mb-2 text-gray-800">
-                  Antivirus e sicurezza endpoint
+                  {t('security.updates')}
                 </h3>
                 <p className="text-gray-600 mb-3">
-                  Software per proteggere i tuoi dispositivi da malware e altre minacce.
+                  {t('security.subtitle')}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">Bitdefender</span>
