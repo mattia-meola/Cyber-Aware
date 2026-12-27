@@ -121,6 +121,18 @@ const translations: Record<string, string> = {
   'cancel': 'Cancel',
   'close': 'Close',
   'menu': 'Menu',
+
+  // Institutional interface
+  'nav.project': 'The project', 'nav.divisions': 'Divisions', 'nav.press': 'Press Center',
+  'nav.all_divisions': 'All divisions', 'nav.home': 'Home',
+  'footer.explore': 'Explore', 'footer.learn_more': 'Learn more',
+  'footer.divisions': 'Our divisions', 'footer.homepage': 'Homepage',
+  'footer.project': 'The project', 'footer.accessibility': 'Accessibility',
+  'footer.description': 'A group of projects with different identities and audiences, united by a shared vision.',
+  'footer.privacy_policy': 'Privacy Policy', 'footer.cookie_policy': 'Cookie Policy',
+  'footer.legal_notes': 'Legal notices', 'footer.copyright': 'All rights reserved.',
+  'language.label': 'Select language',
+
 };
 
 export default translations;
