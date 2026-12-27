@@ -3,6 +3,7 @@ import { Link, useLocation } from 'wouter';
 import { Menu, X, Home, Shield, BookOpen, AlertTriangle, Newspaper, LogIn, UserPlus, User, Mail, Globe } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import LanguageSelector from './LanguageSelector';
+import BrandMark from './brand-mark';
 
 const Navbar = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -46,11 +47,8 @@ const Navbar = () => {
             <div className="flex items-center">
               <Link href="/">
                 <div className="flex items-center cursor-pointer">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-r from-blue-600 to-blue-900 flex items-center justify-center text-white">
-                    {/* Qui andrà il logo caricato */}
-                    <span className="sr-only">Logo</span>
-                  </div>
-                  <span className="ml-3 text-xl font-bold text-blue-700">Cyber Aware</span>
+                  <BrandMark />
+                  <span className="ml-3 text-xl font-bold tracking-tight text-slate-900">Cyber<span className="text-teal-700">Aware</span></span>
                 </div>
               </Link>
             </div>
