@@ -1,7 +1,5 @@
 import { Link } from "wouter";
 import { ArrowRight, Compass, HeartHandshake, Lightbulb, Users } from "lucide-react";
-import Footer from "@/components/footer";
-
 const values = [
   { title: "Chiarezza", text: "Comunicare obiettivi, limiti e stato dei progetti in modo comprensibile." },
   { title: "Accessibilità", text: "Progettare esperienze inclusive, leggibili e semplici da esplorare." },
@@ -91,7 +89,6 @@ export default function Progetto() {
           <Link href="/divisioni" className="mt-5 inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#38D6C0] px-5 py-3 font-semibold text-[#10243A] hover:bg-teal-200 md:mt-0">Scopri le divisioni <ArrowRight size={18}/></Link>
         </section>
       </main>
-      <Footer/>
     </div>
   );
 }
