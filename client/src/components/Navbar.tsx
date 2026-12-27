@@ -47,10 +47,10 @@ const Navbar = () => {
       <div className="flex items-center gap-3">
         <div className="hidden sm:block"><LanguageSelector/></div>
         <Link href="/contatti" className="hidden rounded-xl bg-[#10243a] px-4 py-2.5 font-semibold text-white xl:inline-flex">{t("contacts")}</Link>
-        <button className="ca-navlink" aria-label={open === "mobile" ? t("close") : t("menu")} aria-expanded={open === "mobile"} onClick={() => setOpen(open === "mobile" ? null : "mobile")}>{open === "mobile" ? <X size={22}/> : <Menu size={22}/>}</button>
+        <button className="ca-navlink lg:hidden" aria-label={open === "mobile" ? t("close") : t("menu")} aria-expanded={open === "mobile"} onClick={() => setOpen(open === "mobile" ? null : "mobile")}>{open === "mobile" ? <X size={22}/> : <Menu size={22}/>}</button>
       </div>
     </div>
-    {open === "mobile" && <div className="absolute right-0 top-full max-h-[75vh] w-full overflow-y-auto border-t bg-white p-4 shadow-xl sm:w-80">
+    {open === "mobile" && <div className="absolute right-0 top-full max-h-[75vh] w-full overflow-y-auto border-t bg-white p-4 shadow-xl sm:w-80 lg:hidden">
       <Link href="/" className="ca-navlink w-full" onClick={() => setOpen(null)}>Home</Link>
       {links.map(([href,label]) => <Link key={href} href={href} className="ca-navlink w-full" aria-current={active(href) ? "page" : undefined} onClick={() => setOpen(null)}>{label}</Link>)}
       <div className="mt-3 border-t pt-3 sm:hidden"><LanguageSelector/></div>
