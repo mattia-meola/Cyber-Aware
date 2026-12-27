@@ -1,6 +1,59 @@
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 
+const nodes = [
+  [34, 190], [100, 82], [120, 264], [185, 164],
+  [244, 60], [252, 280], [326, 162], [395, 76], [447, 144], [410, 258]
+];
+const connections = [
+  "M34 190 L100 82 L185 164 L244 60 L326 162 L395 76 L447 144 L326 162 L410 258",
+  "M34 190 L120 264 L185 164 L252 280 L326 162",
+  "M100 82 L120 264", "M244 60 L252 280", "M395 76 L410 258"
+];
+
+function NetworkGraphic() {
+  return (
+    <div aria-hidden="true" className="relative w-full overflow-hidden rounded-2xl border border-sky-300/20 bg-[#10243A]">
+      <style>{`
+        @keyframes network-pulse { 0%, 100% { opacity: .18; } 50% { opacity: .55; } }
+        @keyframes network-flow { to { stroke-dashoffset: -120; } }
+        .network-pulse { animation: network-pulse 4s ease-in-out infinite; }
+        .network-flow { stroke-dasharray: 4 116; animation: network-flow 9s linear infinite; }
+        @media (prefers-reduced-motion: reduce) {
+          .network-pulse, .network-flow { animation: none; }
+          .network-flow { display: none; }
+        }
+      `}</style>
+      <svg viewBox="0 0 480 340" className="block h-auto w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="network-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+            <path d="M32 0 H0 V32" fill="none" stroke="#78b8e9" strokeOpacity=".13" />
+          </pattern>
+          <radialGradient id="network-halo">
+            <stop stopColor="#38D6C0" stopOpacity=".16" />
+            <stop offset="1" stopColor="#38D6C0" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="480" height="340" fill="url(#network-grid)" />
+        <ellipse cx="240" cy="170" rx="230" ry="160" fill="url(#network-halo)" />
+        <g stroke="#70baff" strokeWidth="1.6" strokeOpacity=".65" strokeLinejoin="round">
+          {connections.map((d, i) => <path key={i} d={d} />)}
+        </g>
+        <g stroke="#b5f9ff" strokeWidth="2.8" strokeLinecap="round">
+          {connections.map((d, i) => <path key={i} d={d} className="network-flow" style={{animationDelay: `-${i * 1.7}s`}} />)}
+        </g>
+        {nodes.map(([x, y], i) => (
+          <g key={i}>
+            <circle cx={x} cy={y} r={i === 3 || i === 6 ? 20 : 13} fill="#55adff" className="network-pulse" style={{animationDelay: `-${i * .45}s`}} />
+            <circle cx={x} cy={y} r={i === 3 || i === 6 ? 8 : 5} fill={i === 3 || i === 6 ? "#38D6C0" : "#91d2ff"} />
+            <circle cx={x} cy={y} r="2" fill="#e0fbff" />
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
 export default function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-[#10243A] px-4 py-16 text-white md:py-24">
@@ -15,25 +68,8 @@ export default function HeroSection() {
             <Link href="/progetto" className="inline-flex items-center rounded-xl border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Il progetto</Link>
           </div>
         </div>
-        <div aria-hidden="true" className="relative w-full overflow-hidden rounded-2xl border border-sky-300/20 bg-[#10243A]">
-          <style>{`
-            @keyframes hero-node-glow { 0%, 100% { opacity: .16; } 50% { opacity: .38; } }
-            .hero-node-glow { animation: hero-node-glow 4s ease-in-out infinite; }
-            @media (prefers-reduced-motion: reduce) { .hero-node-glow { animation: none; } }
-          `}</style>
-          <svg viewBox="0 0 480 340" className="block h-auto w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="hero-grid" width="48" height="48" patternUnits="userSpaceOnUse">
-                <path d="M 48 0 H 0 V 48" fill="none" stroke="#78b8e9" strokeOpacity=".18" strokeWidth="1.5"/>
-              </pattern>
-            </defs>
-            <rect width="480" height="340" fill="url(#hero-grid)"/>
-            <g stroke="#70baff" strokeWidth="2" strokeOpacity=".8">
-              <path d="M 30 205 L 100 90 L 180 170 L 245 75 L 325 170 L 400 80 L 455 145 L 325 170 L 405 260 M 30 205 L 115 270 L 180 170 L 245 280 L 325 170 M 100 90 L 115 270 M 245 75 L 245 280"/>
-            </g>
-            {[[30,205],[100,90],[180,170],[245,75],[325,170],[400,80],[455,145],[115,270],[245,280],[405,260]].map(([x,y]) => <g key={x}>
-              <circle className="hero-node-glow" style={{animationDelay: `${-(x % 5)}s`}} cx={x} cy={y} r="15" fill="#55adff" opacity=".19"/>
-              <circle cx={x} cy={y} r="6" fill="#91d2ff"/>
-            </g>)}
-          </svg>
-        </div>
+        <NetworkGraphic />
+      </div>
+    </section>
+  );
+}
