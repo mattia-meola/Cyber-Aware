@@ -18,7 +18,7 @@ export default function Ecosystem() {
           <Link href={current ? "/divisioni" : "/"} className="inline-flex items-center gap-2 text-slate-200 mb-6 hover:underline"><ArrowLeft size={18}/>{current ? "Tutte le divisioni" : "Home"}</Link>
           <p className="uppercase tracking-widest text-sm font-semibold text-teal-300 mb-3">CyberAware · Ecosistema</p>
           <h1 className="text-4xl md:text-6xl font-bold mb-4">{current?.name ?? (matched ? "Divisione non trovata" : "Le divisioni CyberAware")}</h1>
-          <p className="text-lg md:text-xl max-w-3xl text-slate-200">{current?.description ?? (matched ? "La divisione richiesta non è disponibile." : "Quattro divisioni, un'unica identità: intelligence, assistenza documentale e formazione.")}</p>
+          <p className="text-lg md:text-xl max-w-3xl text-slate-200">{current?.description ?? (matched ? "La divisione richiesta non è disponibile." : "Quattro progetti, quattro pubblici, un ecosistema che mette al centro conoscenza, accessibilità e crescita.")}</p>
         </div>
       </section>
       <main className="max-w-6xl mx-auto px-4 py-12">
@@ -188,7 +188,24 @@ export default function Ecosystem() {
             <Link href="/divisioni" className="inline-flex gap-2 items-center text-blue-700 mt-6 hover:underline"><ArrowLeft size={18}/> Torna alle divisioni</Link>
           </section>
         ) : !matched ? (
-          <div className="grid gap-6 md:grid-cols-2">
+          <>
+            <section className="mb-10 rounded-3xl border border-slate-200 bg-white p-7 md:p-9 shadow-sm">
+              <p className="text-sm font-bold uppercase tracking-widest text-teal-700">Un ecosistema, quattro percorsi</p>
+              <h2 className="text-2xl md:text-3xl font-bold mt-2">Soluzioni con identità diverse, unite da una visione comune.</h2>
+              <p className="text-slate-600 mt-3 max-w-3xl">CyberAware riunisce progetti rivolti a organizzazioni, cittadini, professionisti, bambini e famiglie. Ogni divisione ha un proprio ambito e un diverso stato di sviluppo: esplora le schede per conoscerne obiettivi e destinatari.</p>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 mt-7">
+                {[
+                  {label:"MOSAIC",sub:"Organizzazioni",color:"#007d78"},
+                  {label:"CIVIS",sub:"Cittadini",color:"#2563eb"},
+                  {label:"ACADEMY",sub:"Professionisti",color:"#7c3aed"},
+                  {label:"KIDS",sub:"Bambini e famiglie",color:"#b45309"}
+                ].map(item => <div key={item.label} className="rounded-xl bg-slate-50 p-4 border-l-4" style={{borderColor:item.color}}>
+                  <p className="font-bold" style={{color:item.color}}>{item.label}</p>
+                  <p className="text-sm text-slate-600 mt-1">{item.sub}</p>
+                </div>)}
+              </div>
+            </section>
+            <div className="grid gap-6 md:grid-cols-2">
             {divisions.map(d => <Link key={d.slug} href={`/divisioni/${d.slug}`} className="bg-white rounded-3xl border border-slate-200 p-7 shadow-sm hover:shadow-lg transition-shadow focus-visible:outline focus-visible:outline-2" style={{borderTop: `4px solid ${d.color}`}}>
               <div className="flex items-center justify-between gap-2"><d.icon size={32} color={d.color}/><span className="text-xs font-semibold rounded-full bg-slate-100 px-3 py-1 text-slate-700">{d.status}</span></div>
               <p className="mt-4 text-sm font-semibold" style={{color:d.color}}>{d.label}</p>
@@ -197,7 +214,8 @@ export default function Ecosystem() {
               <p className="text-sm text-slate-600">Destinatari: {d.audience}</p>
               <span className="inline-flex items-center gap-2 mt-4 font-semibold" style={{color:d.color}}>Scopri la divisione <ArrowRight size={18}/></span>
             </Link>)}
-          </div>
+            </div>
+          </>
         ) : <Link href="/divisioni" className="text-blue-700 underline">Torna alle divisioni</Link>}
       </main>
     </div>
