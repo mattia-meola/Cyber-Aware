@@ -13,7 +13,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#10243A] text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Link href="/" className="inline-flex items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38D6C0]">
             <BrandMark className="h-10 w-10" />
@@ -30,6 +30,16 @@ export default function Footer() {
             <li><Link href="/progetto" className="hover:text-white focus-visible:underline">Il progetto</Link></li>
             <li><Link href="/contatti" className="hover:text-white focus-visible:underline">Contatti</Link></li>
             <li><Link href="/press" className="hover:text-white focus-visible:underline">Press Center</Link></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Altre pagine">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-[#38D6C0]">Approfondisci</h2>
+          <ul className="mt-4 space-y-3 text-sm text-slate-300">
+            <li><Link href="/risorse" className="hover:text-white focus-visible:underline">Risorse</Link></li>
+            <li><Link href="/notizie" className="hover:text-white focus-visible:underline">Notizie</Link></li>
+            <li><Link href="/press" className="hover:text-white focus-visible:underline">Press Center</Link></li>
+            <li><Link href="/accessibilita" className="hover:text-white focus-visible:underline">Accessibilità</Link></li>
           </ul>
         </nav>
 
