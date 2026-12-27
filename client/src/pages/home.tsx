@@ -79,6 +79,21 @@ export default function Home() {
           {audiences.map(({icon: Icon,title,description}) => <article key={title} className="border-t border-slate-200 pt-5"><Icon size={26} className="text-teal-700" aria-hidden="true"/><h3 className="mt-3 text-xl font-bold">{title}</h3><p className="mt-2 leading-7 text-slate-600">{description}</p></article>)}
         </div>
       </div></section>
+      <section className="bg-[#f0f6f7] px-4 py-16 md:py-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-sm font-semibold uppercase tracking-widest text-teal-700">Centro risorse</p>
+          <h2 className="mt-3 text-3xl font-bold md:text-4xl">Conoscenza da esplorare</h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {[
+              {href:"/risorse", title:"Biblioteca delle risorse", description:"Consulta i contenuti di approfondimento del progetto."},
+              {href:"/progetto", title:"Identità e metodologia", description:"Scopri la visione e gli ambiti di Cyber Aware."}
+            ].map(item => <Link key={item.href} href={item.href} className="ca-panel group flex items-center justify-between gap-4 bg-white p-6 transition-shadow hover:shadow-lg">
+              <div><h3 className="text-xl font-bold">{item.title}</h3><p className="mt-2 text-slate-600">{item.description}</p></div>
+              <ArrowRight className="shrink-0 text-teal-700" aria-hidden="true"/>
+            </Link>)}
+          </div>
+        </div>
+      </section>
       <section className="bg-white px-4 py-14">
         <div className="mx-auto flex max-w-6xl flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <div><p className="text-sm font-semibold uppercase tracking-widest text-teal-700">Approfondimenti</p><h2 className="mt-2 text-2xl font-bold">Notizie e aggiornamenti</h2><p className="mt-2 text-slate-600">Consulta lo spazio dedicato agli aggiornamenti del progetto.</p></div>
