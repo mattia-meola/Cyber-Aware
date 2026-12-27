@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { ArrowRight, Newspaper, Layers, BookOpen } from "lucide-react";
 
 const updates = [
-  { title: "L’ecosistema CyberAware", category: "Istituzionale", description: "Una panoramica delle quattro divisioni e dei rispettivi ambiti di attività.", href: "/divisioni", icon: Layers },
+  { title: "Identità e metodo di lavoro", category: "Istituzionale", description: "I principi editoriali e organizzativi che orientano la presentazione del progetto.", href: "/progetto", icon: Layers },
   { title: "Progetti e percorsi educativi", category: "Progetti", description: "Scopri le iniziative dedicate alla formazione professionale e all’apprendimento per le famiglie.", href: "/divisioni/academy", icon: BookOpen }
 ];
 
