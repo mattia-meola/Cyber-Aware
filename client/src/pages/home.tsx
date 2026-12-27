@@ -61,6 +61,9 @@ export default function Home() {
             <Link href={d.path} className="inline-flex items-center gap-2 self-start font-semibold text-teal-800 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Esplora {d.name} <ArrowRight size={18}/></Link>
           </article>)}
         </div>
+        <div className="mt-8 flex justify-center">
+          <Link href="/divisioni" className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-5 py-3 font-semibold text-slate-800 transition-colors hover:border-teal-700 hover:bg-teal-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">Scopri tutte le divisioni <ArrowRight size={18}/></Link>
+        </div>
       </div></section>
       <section className="relative overflow-hidden bg-gradient-to-br from-[#10243A] to-[#194456] px-4 py-16 text-white md:py-20">
         <div className="hidden text-[#38D6C0] md:block"><NetworkAccent /></div>
@@ -86,7 +89,8 @@ export default function Home() {
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {[
               {href:"/risorse", title:"Biblioteca delle risorse", description:"Consulta i contenuti di approfondimento del progetto."},
-              {href:"/progetto", title:"Identità e metodologia", description:"Scopri la visione e gli ambiti di Cyber Aware."}
+              {href:"/progetto", title:"Identità e metodologia", description:"Scopri la visione e gli ambiti di Cyber Aware."},
+              {href:"/press", title:"Press Center", description:"Consulta la pagina informativa dedicata alla stampa e alla presentazione del progetto."}
             ].map(item => <Link key={item.href} href={item.href} className="ca-panel group flex items-center justify-between gap-4 bg-white p-6 transition-shadow hover:shadow-lg">
               <div><h3 className="text-xl font-bold">{item.title}</h3><p className="mt-2 text-slate-600">{item.description}</p></div>
               <ArrowRight className="shrink-0 text-teal-700" aria-hidden="true"/>
