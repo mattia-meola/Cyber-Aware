@@ -29,6 +29,7 @@ export default function Footer() {
             <li><Link href="/divisioni" className="hover:text-white focus-visible:underline">Tutte le divisioni</Link></li>
             <li><Link href="/progetto" className="hover:text-white focus-visible:underline">Il progetto</Link></li>
             <li><Link href="/contatti" className="hover:text-white focus-visible:underline">Contatti</Link></li>
+            <li><Link href="/press" className="hover:text-white focus-visible:underline">Press Center</Link></li>
           </ul>
         </nav>
 
