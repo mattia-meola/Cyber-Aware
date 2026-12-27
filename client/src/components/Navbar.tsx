@@ -63,6 +63,8 @@ const Navbar = () => {
                 onClick={() => setIsSidebarOpen(true)} 
                 className="rounded-lg p-2 text-gray-700 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-700"
                 aria-label={t('menu')}
+                aria-expanded={isSidebarOpen}
+                aria-controls="primary-navigation"
               >
                 <Menu size={24} />
               </button>
@@ -81,7 +83,7 @@ const Navbar = () => {
           />
           
           {/* Sidebar */}
-          <div className="fixed inset-y-0 right-0 w-64 bg-white shadow-lg z-50 transform transition-transform">
+          <div id="primary-navigation" role="dialog" aria-modal="true" aria-label={t('navigation')} className="fixed inset-y-0 right-0 w-[min(20rem,90vw)] overflow-y-auto bg-white shadow-lg z-50 transform transition-transform">
             <div className="p-4 border-b flex justify-between items-center">
               <h2 className="text-lg font-semibold text-blue-700">{t('menu')}</h2>
               <button 
