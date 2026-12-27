@@ -44,7 +44,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>© {currentYear} CyberAware. Tutti i diritti riservati.</p>
-          <nav aria-label="Informazioni legali" className="flex flex-wrap gap-4"><Link href="/privacy" className="hover:text-white underline">Privacy Policy</Link><Link href="/cookie" className="hover:text-white underline">Cookie Policy</Link><Link href="/note-legali" className="hover:text-white underline">Note legali</Link></nav>
+          <nav aria-label="Informazioni legali" className="flex flex-wrap gap-4"><Link href="/privacy" className="hover:text-white underline">Privacy Policy</Link><Link href="/cookie" className="hover:text-white underline">Cookie Policy</Link><Link href="/note-legali" className="hover:text-white underline">Note legali</Link><Link href="/accessibilita" className="hover:text-white underline">Accessibilità</Link></nav>
         </div>
       </div>
     </footer>
