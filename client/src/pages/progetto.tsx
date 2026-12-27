@@ -47,6 +47,17 @@ export default function Progetto() {
           </div>
         </section>
 
+        <section className="rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-9">
+          <p className="text-sm font-bold uppercase tracking-widest text-teal-700">Il nostro approccio</p>
+          <h2 className="mt-2 text-3xl font-bold">Crescere con metodo e trasparenza</h2>
+          <p className="mt-4 max-w-3xl leading-7 text-slate-600">Un ecosistema composto da iniziative diverse richiede una direzione riconoscibile e informazioni aggiornate. Per questo CyberAware presenta ogni percorso attraverso obiettivi, destinatari e stato di avanzamento, evitando di confondere una proposta con un servizio già disponibile.</p>
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            <div><h3 className="font-bold">Ascolto</h3><p className="mt-2 text-sm leading-6 text-slate-600">Raccogliere esigenze e punti di vista aiuta a definire priorità comprensibili e pertinenti.</p></div>
+            <div><h3 className="font-bold">Progettazione</h3><p className="mt-2 text-sm leading-6 text-slate-600">Ogni iniziativa viene descritta a partire dal proprio pubblico e dalla funzione che intende svolgere.</p></div>
+            <div><h3 className="font-bold">Condivisione</h3><p className="mt-2 text-sm leading-6 text-slate-600">Le informazioni sullo stato dei percorsi accompagnano la loro evoluzione e aiutano a mantenere aspettative corrette.</p></div>
+          </div>
+        </section>
+
         <section>
           <p className="text-sm font-bold uppercase tracking-widest text-teal-700">L’ecosistema</p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight">Quattro divisioni, quattro destinatari</h2>
