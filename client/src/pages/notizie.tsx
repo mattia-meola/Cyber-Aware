@@ -3,7 +3,7 @@ import { ArrowRight, Newspaper, Layers, BookOpen } from "lucide-react";
 
 const updates = [
   { title: "Identità e metodo di lavoro", category: "Istituzionale", description: "I principi editoriali e organizzativi che orientano la presentazione del progetto.", href: "/progetto", icon: Layers },
-  { title: "Progetti e percorsi educativi", category: "Progetti", description: "Scopri le iniziative dedicate alla formazione professionale e all’apprendimento per le famiglie.", href: "/divisioni/academy", icon: BookOpen }
+  { title: "Progetti e percorsi educativi", category: "Progetti", description: "Una presentazione del percorso dedicato alla formazione e allo sviluppo delle competenze professionali.", href: "/divisioni/academy", icon: BookOpen }
 ];
 
 export default function Notizie() {
@@ -12,7 +12,7 @@ export default function Notizie() {
       <div className="max-w-6xl mx-auto">
         <p className="uppercase tracking-widest text-sm font-semibold text-teal-300 mb-3">CyberAware · Editoriale</p>
         <h1 className="text-4xl md:text-6xl font-bold mb-4">Notizie e aggiornamenti</h1>
-        <p className="text-lg md:text-xl text-slate-200 max-w-3xl">Uno spazio per le comunicazioni istituzionali e le novità dell’ecosistema.</p>
+        <p className="text-lg md:text-xl text-slate-200 max-w-3xl">Uno spazio per comunicazioni istituzionali e approfondimenti. Gli aggiornamenti con data di pubblicazione saranno riconoscibili come tali.</p>
       </div>
     </section>
     <section className="max-w-6xl mx-auto px-4 py-12 md:py-16">
@@ -28,7 +28,7 @@ export default function Notizie() {
       <section className="mt-12 rounded-3xl bg-white p-7 md:p-9">
         <p className="text-sm font-semibold uppercase tracking-widest text-teal-700">Dalla redazione</p>
         <h2 className="mt-2 text-2xl font-bold">Uno spazio per seguire l’evoluzione del progetto</h2>
-        <p className="mt-4 max-w-3xl leading-7 text-slate-600">Questa sezione raccoglie comunicazioni e approfondimenti relativi all’identità dell’ecosistema, alle iniziative in corso e ai nuovi contenuti pubblicati. Le schede prive di una data o di un riferimento temporale sono presentazioni tematiche, non comunicati relativi a eventi appena avvenuti.</p>
+        <p className="mt-4 max-w-3xl leading-7 text-slate-600">Questa sezione raccoglie comunicazioni e approfondimenti sul progetto. Le schede prive di una data o di un riferimento temporale sono presentazioni tematiche, non notizie relative a eventi appena avvenuti.</p>
         <p className="mt-3 max-w-3xl leading-7 text-slate-600">Quando saranno disponibili aggiornamenti datati, ciascun contenuto potrà riportare il momento della pubblicazione, l’argomento e un collegamento alla pagina di approfondimento. In questo modo sarà più semplice distinguere le novità dalle informazioni generali.</p>
       </section>
       <div className="mt-12 grid gap-5 md:grid-cols-2"><div className="rounded-2xl border border-slate-200 bg-white p-6"><h2 className="text-xl font-bold mb-2">Risorse e approfondimenti</h2><p className="text-slate-600 mb-3">Esplora la biblioteca istituzionale.</p><Link href="/risorse" className="inline-flex items-center gap-2 font-semibold text-teal-800 hover:underline">Vai alle risorse <ArrowRight size={18}/></Link></div><div className="rounded-2xl border border-slate-200 bg-white p-6"><h2 className="text-xl font-bold mb-2">Sei della stampa?</h2><p className="text-slate-600 mb-3">Consulta il punto di riferimento per richieste editoriali e informazioni istituzionali.</p><Link href="/press" className="inline-flex items-center gap-2 font-semibold text-teal-800 hover:underline">Apri il Press Center <ArrowRight size={18}/></Link></div></div>
