@@ -86,6 +86,55 @@ export default function Ecosystem() {
                 <p className="text-slate-700">Contatto provvisorio: civis@example.com (segnaposto non operativo).</p>
               </section>
             </div>}
+            {current.slug === "academy" && <div className="mt-8 space-y-8">
+              <section className="rounded-2xl bg-violet-50 border border-violet-100 p-6 md:p-8">
+                <p className="text-xs font-bold uppercase tracking-widest text-violet-700">CyberAware Academy · Formazione</p>
+                <h3 className="text-2xl font-bold mt-2 mb-3">Imparare oggi. Essere pronti domani.</h3>
+                <p className="text-slate-700 max-w-3xl">Uno spazio dedicato alla crescita professionale, con percorsi didattici organizzati per livello, obiettivi e destinatari. Il catalogo qui sotto è una proposta dimostrativa: i corsi non sono ancora disponibili.</p>
+              </section>
+              <section>
+                <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
+                  <div><p className="text-xs font-bold uppercase tracking-widest text-violet-700">Catalogo dimostrativo</p><h3 className="text-xl font-bold mt-1">Percorsi formativi</h3></div>
+                  <span className="rounded-full bg-amber-100 text-amber-900 px-3 py-1 text-xs font-semibold">Demo · contenuti simulati</span>
+                </div>
+                <div className="grid gap-4 md:grid-cols-2">
+                  {[
+                    {name:"Digital Foundations",level:"Base",duration:"4 moduli · durata indicativa 4 ore",desc:"Un percorso introduttivo per consolidare le competenze digitali essenziali."},
+                    {name:"Professional Growth",level:"Intermedio",duration:"6 moduli · durata indicativa 8 ore",desc:"Attività e contenuti pensati per accompagnare la crescita professionale."},
+                    {name:"Leadership & Innovation",level:"Avanzato",duration:"5 moduli · durata indicativa 6 ore",desc:"Un itinerario dimostrativo su organizzazione, collaborazione e innovazione."},
+                    {name:"Digital Skills for Teams",level:"Aziendale",duration:"Percorso personalizzabile · esempio",desc:"Una proposta formativa per gruppi di lavoro e organizzazioni."}
+                  ].map(course => <article key={course.name} className="rounded-2xl border border-slate-200 bg-white p-5">
+                    <div className="flex items-center justify-between gap-2"><span className="text-xs font-semibold uppercase tracking-wide text-violet-700">{course.level}</span><GraduationCap size={20} className="text-violet-600"/></div>
+                    <h4 className="font-bold text-lg mt-3">{course.name}</h4>
+                    <p className="text-slate-600 mt-2">{course.desc}</p>
+                    <p className="text-sm text-slate-500 mt-4">{course.duration}</p>
+                  </article>)}
+                </div>
+                <p className="text-sm text-slate-500 mt-3">Titoli, livelli, moduli e durate sono inventati a scopo di presentazione e saranno aggiornati durante lo sviluppo dell'offerta formativa.</p>
+              </section>
+              <section>
+                <h3 className="text-xl font-bold mb-4">Come immaginiamo l'esperienza</h3>
+                <div className="grid gap-4 md:grid-cols-3">
+                  {[
+                    ["01","Scegli il percorso","Individua il percorso più adatto ai tuoi obiettivi."],
+                    ["02","Segui le attività","Accedi a moduli, materiali e attività didattiche."],
+                    ["03","Monitora i progressi","Tieni traccia delle attività completate e dei traguardi raggiunti."]
+                  ].map(([number,title,desc]) => <div key={number} className="rounded-xl bg-slate-50 p-5"><span className="text-sm font-bold text-violet-700">{number}</span><h4 className="font-semibold mt-2 mb-1">{title}</h4><p className="text-slate-600 text-sm">{desc}</p></div>)}
+                </div>
+                <p className="text-sm text-slate-500 mt-3">Questa sezione descrive un'esperienza prevista e non rappresenta funzionalità già operative.</p>
+              </section>
+              <section className="rounded-2xl border border-slate-200 p-6">
+                <h3 className="text-xl font-bold mb-2">Un progetto in evoluzione</h3>
+                <p className="text-slate-700">CyberAware Academy è in fase di sviluppo. Programmi, docenti, calendario e modalità di iscrizione saranno definiti in una fase successiva.</p>
+                <p className="text-sm text-slate-500 mt-3">Profili docenti, testimonianze e risultati non sono pubblicati finché non saranno disponibili informazioni verificate.</p>
+              </section>
+              <section className="rounded-2xl bg-slate-950 text-white p-6 md:p-8">
+                <p className="text-xs uppercase tracking-widest text-violet-300 font-bold">CyberAware Academy</p>
+                <h3 className="text-2xl font-bold mt-2">La formazione prende forma.</h3>
+                <p className="text-slate-300 mt-2 max-w-2xl">Stiamo progettando un'offerta formativa pensata per persone, professionisti e organizzazioni.</p>
+                <span className="inline-flex mt-5 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold">Progetto in sviluppo</span>
+              </section>
+            </div>}
             <p className="mt-6 font-semibold" style={{color: current.color}}>Stato: {current.status}</p>
             <h3 className="text-xl font-bold mt-8 mb-3">Esplora anche</h3>
             <div className="flex flex-wrap gap-3">
