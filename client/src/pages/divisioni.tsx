@@ -32,6 +32,27 @@ export default function Ecosystem() {
               <div className="rounded-xl bg-slate-50 p-5"><h3 className="font-semibold mb-2">A chi si rivolge</h3><p className="text-slate-700">{current.audience}</p></div>
               <div className="rounded-xl bg-slate-50 p-5"><h3 className="font-semibold mb-2">Ambito di attività</h3><p className="text-slate-700">{current.focus}</p></div>
             </div>
+            {current.slug === "mosaic" && <div className="mt-8 space-y-8">
+              <section>
+                <h3 className="text-xl font-bold mb-3">MOSAIC per le organizzazioni</h3>
+                <p className="text-slate-700 max-w-3xl">Una presentazione B2B per chi vuole organizzare informazioni e costruire un quadro di riferimento condiviso. MOSAIC è la divisione di intelligence dell’ecosistema CyberAware.</p>
+              </section>
+              <section>
+                <h3 className="text-xl font-bold mb-3">Esempi di utilizzo</h3>
+                <div className="grid gap-4 md:grid-cols-3">
+                  {[
+                    ["Lettura delle informazioni", "Organizzare materiali e informazioni rilevanti per un’analisi."],
+                    ["Condivisione interna", "Preparare un quadro sintetico da discutere con i referenti aziendali."],
+                    ["Approfondimento", "Individuare temi e domande da approfondire nel lavoro del team."]
+                  ].map(([title, desc]) => <div key={title} className="rounded-xl border border-slate-200 p-5"><h4 className="font-semibold mb-2">{title}</h4><p className="text-slate-600">{desc}</p></div>)}
+                </div>
+                <p className="text-sm text-slate-500 mt-3">Scenari illustrativi, non un elenco di funzionalità certificate.</p>
+              </section>
+              <section className="rounded-xl bg-slate-50 p-5">
+                <h3 className="text-xl font-bold mb-2">Panoramica del prodotto</h3>
+                <p className="text-slate-700">Ambito: intelligence B2B. Destinatari: aziende e organizzazioni. Stato: piattaforma esistente.</p>
+              </section>
+            </div>}
             <p className="mt-6 font-semibold" style={{color: current.color}}>Stato: {current.status}</p>
             <h3 className="text-xl font-bold mt-8 mb-3">Esplora anche</h3>
             <div className="flex flex-wrap gap-3">
