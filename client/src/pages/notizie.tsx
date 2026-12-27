@@ -3,8 +3,6 @@ import { Newspaper, Calendar, User, AlertTriangle, Clock, Tag } from 'lucide-rea
 import { motion } from 'framer-motion';
 import { fadeIn, staggerChildren } from '@/lib/animations';
 import { Resource } from '@shared/schema';
-import Footer from '@/components/footer';
-
 export default function Notizie() {
   // Ottieni tutte le risorse dalla categoria "notizie"
   const { data: newsResources, isLoading, error } = useQuery({
@@ -209,7 +207,6 @@ export default function Notizie() {
         </div>
       </div>
 
-      <Footer />
     </div>
   );
 }
