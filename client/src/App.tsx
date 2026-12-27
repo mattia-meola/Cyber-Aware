@@ -1,4 +1,5 @@
 import Ecosystem from "@/pages/divisioni";
+import Progetto from "@/pages/progetto";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { useHashLocation } from "wouter/use-hash-location";
 import { queryClient } from "./lib/queryClient";
@@ -25,6 +26,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/divisioni" component={Ecosystem} />
       <Route path="/divisioni/:slug" component={Ecosystem} />
+      <Route path="/progetto" component={Progetto} />
       <Route path="/minacce" component={Threats} />
       <Route path="/sicurezza" component={Security} />
       <Route path="/risorse" component={Resources} />
