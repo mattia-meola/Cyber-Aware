@@ -108,6 +108,9 @@ const Navbar = () => {
                   </div>
                 </Link>
                 
+                <Link href="/divisioni" onClick={closeSidebar}>
+                  <div className="flex items-center px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer"><BookOpen className="mr-3 h-5 w-5"/><span>Divisioni CyberAware</span></div>
+                </Link>
                 <Link href="/minacce" onClick={closeSidebar}>
                   <div className="flex items-center px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer">
                     <AlertTriangle className="mr-3 h-5 w-5" />
