@@ -17,22 +17,26 @@ export default function Ecosystem() {
       <section className="relative overflow-hidden bg-gradient-to-br from-[#10243a] to-[#194456] text-white py-16 md:py-24 px-4">
         <div className="max-w-6xl mx-auto grid items-center gap-8 md:grid-cols-[1.4fr_1fr]">
           <div><Link href={current ? "/divisioni" : "/"} className="inline-flex items-center gap-2 text-slate-200 mb-6 hover:underline"><ArrowLeft size={18}/>{current ? "Tutte le divisioni" : "Home"}</Link>
-          <p className="uppercase tracking-widest text-sm font-semibold text-teal-300 mb-3">CyberAware · Ecosistema</p>
-          <h1 className="text-4xl md:text-6xl font-bold mb-4">{current?.name ?? (matched ? "Divisione non trovata" : "Le divisioni CyberAware")}</h1>
-          <p className="text-lg md:text-xl max-w-3xl text-slate-200">{current?.description ?? (matched ? "La divisione richiesta non è disponibile." : "Quattro progetti, quattro pubblici, un ecosistema che mette al centro conoscenza, accessibilità e crescita.")}</p></div>
+          <p className="uppercase tracking-[0.2em] text-xs md:text-sm font-semibold text-teal-300 mb-4">CyberAware · Ecosistema</p>
+          {current && <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-slate-100 mb-4"><span className="h-2 w-2 rounded-full" style={{backgroundColor: current.color}} aria-hidden="true"/>{current.label}</div>}
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-5">{current?.name ?? (matched ? "Divisione non trovata" : "Le divisioni CyberAware")}</h1>
+          <p className="text-lg md:text-xl leading-relaxed max-w-3xl text-slate-200">{current?.description ?? (matched ? "La divisione richiesta non è disponibile." : "Quattro progetti, quattro pubblici, un ecosistema che mette al centro conoscenza, accessibilità e crescita.")}</p>
+          {current && <div className="mt-7 flex flex-wrap gap-2"><span className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-slate-100">Destinatari: {current.audience}</span><span className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-slate-100">Stato: {current.status}</span></div>}</div>
           {current && <div className="flex justify-center"><DivisionArtwork slug={current.slug as "mosaic" | "civis" | "academy" | "kids"}/></div>}
         </div>
       </section>
       <div className="max-w-6xl mx-auto px-4 py-12">
         {current ? (
-          <section className="bg-white rounded-3xl border border-slate-200 shadow-sm p-8 md:p-12">
-            <current.icon size={36} color={current.color}/>
-            <p className="mt-4 font-semibold" style={{color: current.color}}>{current.label}</p>
-            <h2 className="text-2xl font-bold my-3">Il progetto</h2>
-            <p className="text-slate-700 max-w-3xl">{current.description}</p>
-            <div className="grid gap-4 md:grid-cols-2 mt-6">
-              <div className="rounded-xl bg-slate-50 p-5"><h3 className="font-semibold mb-2">A chi si rivolge</h3><p className="text-slate-700">{current.audience}</p></div>
-              <div className="rounded-xl bg-slate-50 p-5"><h3 className="font-semibold mb-2">Ambito di attività</h3><p className="text-slate-700">{current.focus}</p></div>
+          <section className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 md:p-10 lg:p-12">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-6">
+              <div className="flex items-center gap-3"><span className="flex h-12 w-12 items-center justify-center rounded-2xl" style={{backgroundColor: current.color + "14"}}><current.icon size={26} color={current.color}/></span><div><p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Scheda divisione</p><p className="font-semibold" style={{color: current.color}}>{current.label}</p></div></div>
+              <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700">{current.status}</span>
+            </div>
+            <h2 className="text-2xl font-bold mt-7 mb-3">Il progetto</h2>
+            <p className="text-slate-700 leading-relaxed max-w-3xl">{current.description}</p>
+            <div className="grid gap-4 md:grid-cols-2 mt-7">
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5"><p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">A chi si rivolge</p><p className="font-semibold text-slate-800">{current.audience}</p></div>
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5"><p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Ambito di attività</p><p className="font-semibold text-slate-800">{current.focus}</p></div>
             </div>
             {current.slug === "mosaic" && <div className="mt-8 space-y-8">
               <section>
