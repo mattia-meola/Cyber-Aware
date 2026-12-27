@@ -61,7 +61,7 @@ const Navbar = () => {
               {/* Icona hamburger per menu */}
               <button 
                 onClick={() => setIsSidebarOpen(true)} 
-                className="text-gray-700 focus:outline-none"
+                className="rounded-lg p-2 text-gray-700 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-700"
                 aria-label={t('menu')}
               >
                 <Menu size={24} />
@@ -106,9 +106,21 @@ const Navbar = () => {
                   </div>
                 </Link>
                 
-                <Link href="/divisioni" onClick={closeSidebar}>
-                  <div className="flex items-center px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer"><BookOpen className="mr-3 h-5 w-5"/><span>Divisioni CyberAware</span></div>
+                <Link href="/divisioni" onClick={closeSidebar} aria-current={location === '/divisioni' ? 'page' : undefined}>
+                  <div className={`flex items-center px-4 py-2 rounded-lg cursor-pointer ${location === '/divisioni' ? 'bg-teal-50 text-teal-800 font-semibold' : 'text-gray-700 hover:bg-blue-50 hover:text-blue-700'}`}><BookOpen className="mr-3 h-5 w-5"/><span>Divisioni CyberAware</span></div>
                 </Link>
+                <div className="ml-8 mb-2 border-l border-slate-200 pl-3 space-y-1">
+                  {[
+                    { href: '/divisioni/mosaic', label: 'MOSAIC' },
+                    { href: '/divisioni/civis', label: 'CIVIS' },
+                    { href: '/divisioni/academy', label: 'CyberAware Academy' },
+                    { href: '/divisioni/kids', label: 'CyberAware Kids' },
+                  ].map((item) => (
+                    <Link key={item.href} href={item.href} onClick={closeSidebar} aria-current={location === item.href ? 'page' : undefined}>
+                      <div className={`rounded-md px-3 py-2 text-sm cursor-pointer ${location === item.href ? 'bg-teal-50 text-teal-800 font-semibold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}`}>{item.label}</div>
+                    </Link>
+                  ))}
+                </div>
                 <Link href="/minacce" onClick={closeSidebar}>
                   <div className="flex items-center px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer">
                     <AlertTriangle className="mr-3 h-5 w-5" />
