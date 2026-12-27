@@ -16,6 +16,11 @@ export default function HeroSection() {
           </div>
         </div>
         <div aria-hidden="true" className="relative w-full overflow-hidden rounded-2xl border border-sky-300/20 bg-[#10243A]">
+          <style>{`
+            @keyframes hero-node-glow { 0%, 100% { opacity: .16; } 50% { opacity: .38; } }
+            .hero-node-glow { animation: hero-node-glow 4s ease-in-out infinite; }
+            @media (prefers-reduced-motion: reduce) { .hero-node-glow { animation: none; } }
+          `}</style>
           <svg viewBox="0 0 480 340" className="block h-auto w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <pattern id="hero-grid" width="48" height="48" patternUnits="userSpaceOnUse">
@@ -27,7 +32,7 @@ export default function HeroSection() {
               <path d="M 30 205 L 100 90 L 180 170 L 245 75 L 325 170 L 400 80 L 455 145 L 325 170 L 405 260 M 30 205 L 115 270 L 180 170 L 245 280 L 325 170 M 100 90 L 115 270 M 245 75 L 245 280"/>
             </g>
             {[[30,205],[100,90],[180,170],[245,75],[325,170],[400,80],[455,145],[115,270],[245,280],[405,260]].map(([x,y]) => <g key={x}>
-              <circle cx={x} cy={y} r="15" fill="#55adff" opacity=".19"/>
+              <circle className="hero-node-glow" style={{animationDelay: `${-(x % 5)}s`}} cx={x} cy={y} r="15" fill="#55adff" opacity=".19"/>
               <circle cx={x} cy={y} r="6" fill="#91d2ff"/>
             </g>)}
           </svg>
