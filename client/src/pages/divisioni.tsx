@@ -2,10 +2,10 @@ import { Link, useRoute } from "wouter";
 import { ArrowRight, ArrowLeft, Layers, FileText, GraduationCap, Sparkles } from "lucide-react";
 
 const divisions = [
-  { slug: "mosaic", name: "MOSAIC", label: "Intelligence B2B", status: "Piattaforma esistente", color: "#007d78", icon: Layers, description: "La piattaforma B2B dell'ecosistema CyberAware, rivolta alle organizzazioni interessate all'intelligence e alla lettura strutturata delle informazioni." },
-  { slug: "civis", name: "CIVIS", label: "Assistenza documentale", status: "Progetto in fase di proposta", color: "#2563eb", icon: FileText, description: "Un progetto di assistenza documentale per aiutare i cittadini a comprendere e organizzare i documenti di uso quotidiano." },
-  { slug: "academy", name: "CyberAware Academy", label: "Formazione professionale", status: "In sviluppo", color: "#7c3aed", icon: GraduationCap, description: "La divisione dedicata alla formazione e allo sviluppo delle competenze professionali, con percorsi e contenuti da sviluppare." },
-  { slug: "kids", name: "CyberAware Kids", label: "Educazione e gioco", status: "In sviluppo", color: "#b45309", icon: Sparkles, description: "Un progetto educativo che promuove apprendimento, curiosità e consapevolezza attraverso attività ludiche e creative." }
+  { slug: "mosaic", audience: "Aziende e organizzazioni", focus: "Intelligence B2B e lettura strutturata delle informazioni.", related: ["academy","civis"], name: "MOSAIC", label: "Intelligence B2B", status: "Piattaforma esistente", color: "#007d78", icon: Layers, description: "La piattaforma B2B dell'ecosistema CyberAware, rivolta alle organizzazioni interessate all'intelligence e alla lettura strutturata delle informazioni." },
+  { slug: "civis", audience: "Cittadini", focus: "Comprensione e organizzazione dei documenti di uso quotidiano.", related: ["mosaic","kids"], name: "CIVIS", label: "Assistenza documentale", status: "Progetto in fase di proposta", color: "#2563eb", icon: FileText, description: "Un progetto di assistenza documentale per aiutare i cittadini a comprendere e organizzare i documenti di uso quotidiano." },
+  { slug: "academy", audience: "Professionisti e organizzazioni", focus: "Percorsi formativi e sviluppo delle competenze professionali.", related: ["mosaic","kids"], name: "CyberAware Academy", label: "Formazione professionale", status: "In sviluppo", color: "#7c3aed", icon: GraduationCap, description: "La divisione dedicata alla formazione e allo sviluppo delle competenze professionali, con percorsi e contenuti da sviluppare." },
+  { slug: "kids", audience: "Bambini e famiglie", focus: "Apprendimento attraverso attività ludiche e creative.", related: ["academy","civis"], name: "CyberAware Kids", label: "Educazione e gioco", status: "In sviluppo", color: "#b45309", icon: Sparkles, description: "Un progetto educativo che promuove apprendimento, curiosità e consapevolezza attraverso attività ludiche e creative." }
 ];
 
 export default function Ecosystem() {
@@ -28,17 +28,25 @@ export default function Ecosystem() {
             <p className="mt-4 font-semibold" style={{color: current.color}}>{current.label}</p>
             <h2 className="text-2xl font-bold my-3">Il progetto</h2>
             <p className="text-slate-700 max-w-3xl">{current.description}</p>
-            <p className="mt-4 text-slate-600">Stato: {current.status}</p>
+            <div className="grid gap-4 md:grid-cols-2 mt-6">
+              <div className="rounded-xl bg-slate-50 p-5"><h3 className="font-semibold mb-2">A chi si rivolge</h3><p className="text-slate-700">{current.audience}</p></div>
+              <div className="rounded-xl bg-slate-50 p-5"><h3 className="font-semibold mb-2">Ambito di attività</h3><p className="text-slate-700">{current.focus}</p></div>
+            </div>
+            <p className="mt-6 font-semibold" style={{color: current.color}}>Stato: {current.status}</p>
+            <h3 className="text-xl font-bold mt-8 mb-3">Esplora anche</h3>
+            <div className="flex flex-wrap gap-3">
+              {divisions.filter(d => current.related.includes(d.slug)).map(d => <Link key={d.slug} href={`/divisioni/${d.slug}`} className="rounded-xl border border-slate-200 px-4 py-2 font-semibold hover:bg-slate-50" style={{color:d.color}}>{d.name} →</Link>)}
+            </div>
             <Link href="/divisioni" className="inline-flex gap-2 items-center text-blue-700 mt-6 hover:underline"><ArrowLeft size={18}/> Torna alle divisioni</Link>
           </section>
         ) : !matched ? (
           <div className="grid gap-6 md:grid-cols-2">
             {divisions.map(d => <Link key={d.slug} href={`/divisioni/${d.slug}`} className="bg-white rounded-3xl border border-slate-200 p-7 shadow-sm hover:shadow-lg transition-shadow focus-visible:outline focus-visible:outline-2" style={{borderTop: `4px solid ${d.color}`}}>
-              <d.icon size={32} color={d.color}/>
+              <div className="flex items-center justify-between gap-2"><d.icon size={32} color={d.color}/><span className="text-xs font-semibold rounded-full bg-slate-100 px-3 py-1 text-slate-700">{d.status}</span></div>
               <p className="mt-4 text-sm font-semibold" style={{color:d.color}}>{d.label}</p>
               <h2 className="text-2xl font-bold mt-1">{d.name}</h2>
               <p className="text-slate-600 my-3">{d.description}</p>
-              <p className="text-sm text-slate-500">{d.status}</p>
+              <p className="text-sm text-slate-600">Destinatari: {d.audience}</p>
               <span className="inline-flex items-center gap-2 mt-4 font-semibold" style={{color:d.color}}>Scopri la divisione <ArrowRight size={18}/></span>
             </Link>)}
           </div>
