@@ -23,6 +23,7 @@ import Contatti from "@/pages/contatti";
 import Notizie from "@/pages/notizie";
 import Legale from "@/pages/legale";
 import Accessibilita from "@/pages/accessibilita";
+import PressCenter from "@/pages/press";
 
 function Router() {
   return (
@@ -35,6 +36,7 @@ function Router() {
       <Route path="/sicurezza" component={Security} />
       <Route path="/risorse" component={Resources} />
       <Route path="/notizie" component={Notizie} />
+      <Route path="/press" component={PressCenter} />
       <Route path="/login" component={Login} />
       <Route path="/signup" component={Signup} />
       <Route path="/profilo" component={Profilo} />
@@ -51,7 +53,7 @@ function Router() {
 const pageNames: Record<string, string> = {
   "/progetto": "Il progetto", "/divisioni": "Divisioni", "/minacce": "Minacce",
   "/sicurezza": "Sicurezza", "/risorse": "Risorse", "/notizie": "Notizie",
-  "/contatti": "Contatti", "/profilo": "Profilo", "/accessibilita": "Accessibilità",
+  "/contatti": "Contatti", "/press": "Press Center", "/profilo": "Profilo", "/accessibilita": "Accessibilità",
   "/privacy": "Privacy", "/cookie": "Cookie", "/note-legali": "Note legali",
   "/login": "Login", "/signup": "Registrazione"
 };
