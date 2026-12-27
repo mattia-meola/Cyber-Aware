@@ -1,6 +1,7 @@
+import * as React from "react";
 import Ecosystem from "@/pages/divisioni";
 import Progetto from "@/pages/progetto";
-import { Switch, Route, useLocation, Router as WouterRouter } from "wouter";
+import { Link, Switch, Route, useLocation, Router as WouterRouter } from "wouter";
 import { useHashLocation } from "wouter/use-hash-location";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -47,6 +48,37 @@ function Router() {
   );
 }
 
+const pageNames: Record<string, string> = {
+  "/progetto": "Il progetto", "/divisioni": "Divisioni", "/minacce": "Minacce",
+  "/sicurezza": "Sicurezza", "/risorse": "Risorse", "/notizie": "Notizie",
+  "/contatti": "Contatti", "/profilo": "Profilo", "/accessibilita": "Accessibilità",
+  "/privacy": "Privacy", "/cookie": "Cookie", "/note-legali": "Note legali",
+  "/login": "Login", "/signup": "Registrazione"
+};
+const divisionNames: Record<string, string> = {
+  mosaic: "MOSAIC", civis: "CIVIS", academy: "CyberAware Academy", kids: "CyberAware Kids"
+};
+
+function PageContext() {
+  const [location] = useLocation();
+  const path = location.replace(/\\/$/, "") || "/";
+  const division = path.startsWith("/divisioni/") ? divisionNames[path.split("/")[2]] : undefined;
+  const name = division || pageNames[path] || (path === "/" ? "Home" : "Pagina non trovata");
+  React.useEffect(() => {
+    document.title = name === "Home" ? "Cyber Aware — Consapevolezza digitale" : name + " | Cyber Aware";
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute("content", name === "Home" ? "Cyber Aware: progetti, formazione e consapevolezza digitale." : name + " — Cyber Aware.");
+  }, [name]);
+  if (path === "/" || path === "/login" || path === "/signup") return null;
+  return <nav aria-label="Percorso di navigazione" className="border-b border-slate-200 bg-white">
+    <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-3 text-sm text-slate-600">
+      <Link href="/" className="hover:underline">Home</Link><span aria-hidden="true">/</span>
+      {division && <><Link href="/divisioni" className="hover:underline">Divisioni</Link><span aria-hidden="true">/</span></>}
+      <span aria-current="page" className="font-semibold text-[#10243a]">{name}</span>
+    </div>
+  </nav>;
+}
+
 function App() {
   const [location] = useLocation();
   const showFooter = !["/login", "/signup"].includes(location.replace(/\/$/, "") || "/");
@@ -58,7 +90,8 @@ function App() {
             <Navbar />
           </header>
           
-          <main className="flex-grow">
+          <PageContext />
+          <main className="flex-grow ca-page" key={location}>
             <Router />
           </main>
           
