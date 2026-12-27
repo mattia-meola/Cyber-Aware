@@ -56,11 +56,11 @@ export default function Home() {
         <h2 className="mt-3 text-3xl font-bold md:text-4xl">Quattro divisioni, un’unica visione</h2>
         <p className="mt-3 max-w-2xl text-slate-600">Esplora i progetti e scopri i rispettivi ambiti di riferimento.</p>
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
-          {divisions.map(d => <article key={d.path} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
-            <div className="mb-5 flex items-center justify-between"><span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#10243A] text-[#38D6C0]"><d.icon size={26} aria-hidden="true"/></span><span className="text-sm font-semibold uppercase tracking-wider text-teal-700">{d.label}</span></div>
+          {divisions.map(d => <article key={d.path} className="flex flex-col group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-lg md:p-8">
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#267d82] via-[#38D6C0] to-transparent"/><div className="mb-5 flex items-center justify-between"><span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#10243A] text-[#38D6C0]"><d.icon size={26} aria-hidden="true"/></span><span className="text-sm font-semibold uppercase tracking-wider text-teal-700">{d.label}</span></div>
             <h3 className="mt-2 text-2xl font-bold">{d.name}</h3>
             <p className="mb-5 mt-3 flex-1 leading-7 text-slate-600">{d.description}</p>
-            <Link href={d.path} className="inline-flex items-center gap-2 self-start font-semibold text-teal-800 underline">Esplora {d.name} <ArrowRight size={18}/></Link>
+            <Link href={d.path} className="inline-flex items-center gap-2 self-start font-semibold text-teal-800 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Esplora {d.name} <ArrowRight size={18}/></Link>
           </article>)}
         </div>
       </div></section>
