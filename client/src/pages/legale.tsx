@@ -1,6 +1,4 @@
 import { Link } from "wouter";
-import Footer from "@/components/footer";
-
 const dati = {
   ragioneSociale: "Cyber Aware S.r.l. (società fittizia)",
   sede: "Via Esempio 123, 00000 Città Esempio, Italia",
@@ -57,7 +55,6 @@ export default function Legale({ tipo }: { tipo: string }) {
           <Link href="/privacy">Privacy</Link><Link href="/cookie">Cookie</Link><Link href="/note-legali">Note legali</Link><Link href="/">Homepage</Link>
         </nav>
       </article>
-      <Footer />
     </div>
   );
 }
