@@ -1,3 +1,4 @@
+import DivisionArtwork from "@/components/division-artwork";
 import { Link, useRoute } from "wouter";
 import { ArrowRight, ArrowLeft, Layers, FileText, GraduationCap, Sparkles } from "lucide-react";
 
@@ -13,15 +14,16 @@ export default function Ecosystem() {
   const current = matched ? divisions.find(d => d.slug === params?.slug) : undefined;
   return (
     <div className="bg-slate-50 text-slate-900 min-h-screen">
-      <section className="bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950 text-white py-16 px-4">
-        <div className="max-w-6xl mx-auto">
-          <Link href={current ? "/divisioni" : "/"} className="inline-flex items-center gap-2 text-slate-200 mb-6 hover:underline"><ArrowLeft size={18}/>{current ? "Tutte le divisioni" : "Home"}</Link>
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#10243a] to-[#194456] text-white py-16 md:py-24 px-4">
+        <div className="max-w-6xl mx-auto grid items-center gap-8 md:grid-cols-[1.4fr_1fr]">
+          <div><Link href={current ? "/divisioni" : "/"} className="inline-flex items-center gap-2 text-slate-200 mb-6 hover:underline"><ArrowLeft size={18}/>{current ? "Tutte le divisioni" : "Home"}</Link>
           <p className="uppercase tracking-widest text-sm font-semibold text-teal-300 mb-3">CyberAware · Ecosistema</p>
           <h1 className="text-4xl md:text-6xl font-bold mb-4">{current?.name ?? (matched ? "Divisione non trovata" : "Le divisioni CyberAware")}</h1>
-          <p className="text-lg md:text-xl max-w-3xl text-slate-200">{current?.description ?? (matched ? "La divisione richiesta non è disponibile." : "Quattro progetti, quattro pubblici, un ecosistema che mette al centro conoscenza, accessibilità e crescita.")}</p>
+          <p className="text-lg md:text-xl max-w-3xl text-slate-200">{current?.description ?? (matched ? "La divisione richiesta non è disponibile." : "Quattro progetti, quattro pubblici, un ecosistema che mette al centro conoscenza, accessibilità e crescita.")}</p></div>
+          {current && <div className="flex justify-center"><DivisionArtwork slug={current.slug as "mosaic" | "civis" | "academy" | "kids"}/></div>}
         </div>
       </section>
-      <main className="max-w-6xl mx-auto px-4 py-12">
+      <div className="max-w-6xl mx-auto px-4 py-12">
         {current ? (
           <section className="bg-white rounded-3xl border border-slate-200 shadow-sm p-8 md:p-12">
             <current.icon size={36} color={current.color}/>
@@ -207,7 +209,7 @@ export default function Ecosystem() {
             </section>
             <div className="grid gap-6 md:grid-cols-2">
             {divisions.map(d => <Link key={d.slug} href={`/divisioni/${d.slug}`} className="bg-white rounded-3xl border border-slate-200 p-7 shadow-sm hover:shadow-lg transition-shadow focus-visible:outline focus-visible:outline-2" style={{borderTop: `4px solid ${d.color}`}}>
-              <div className="flex items-center justify-between gap-2"><d.icon size={32} color={d.color}/><span className="text-xs font-semibold rounded-full bg-slate-100 px-3 py-1 text-slate-700">{d.status}</span></div>
+              <div className="mb-4 flex justify-center rounded-2xl bg-[#10243a] p-3"><DivisionArtwork slug={d.slug as "mosaic" | "civis" | "academy" | "kids"}/></div><div className="flex items-center justify-between gap-2"><d.icon size={32} color={d.color}/><span className="text-xs font-semibold rounded-full bg-slate-100 px-3 py-1 text-slate-700">{d.status}</span></div>
               <p className="mt-4 text-sm font-semibold" style={{color:d.color}}>{d.label}</p>
               <h2 className="text-2xl font-bold mt-1">{d.name}</h2>
               <p className="text-slate-600 my-3">{d.description}</p>
@@ -217,7 +219,7 @@ export default function Ecosystem() {
             </div>
           </>
         ) : <Link href="/divisioni" className="text-blue-700 underline">Torna alle divisioni</Link>}
-      </main>
+      </div>
     </div>
   );
 }
