@@ -1,12 +1,13 @@
 import Ecosystem from "@/pages/divisioni";
 import Progetto from "@/pages/progetto";
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Switch, Route, useLocation, Router as WouterRouter } from "wouter";
 import { useHashLocation } from "wouter/use-hash-location";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
+import Footer from "@/components/footer";
 import Navbar from "@/components/Navbar";
 import { LanguageProvider } from "./contexts/LanguageContext";
 
@@ -47,6 +48,8 @@ function Router() {
 }
 
 function App() {
+  const [location] = useLocation();
+  const showFooter = !["/login", "/signup"].includes(location.replace(/\/$/, "") || "/");
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
@@ -59,6 +62,7 @@ function App() {
             <Router />
           </main>
           
+          {showFooter && <Footer />}
           <Toaster />
         </div>
       </LanguageProvider>
