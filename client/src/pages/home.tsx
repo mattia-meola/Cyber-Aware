@@ -1,31 +1,84 @@
-import HeroSection from "@/components/hero-section";
-import FeaturesSection from "@/components/features-section";
-import HowItWorksSection from "@/components/how-it-works-section";
 import { Link } from "wouter";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Layers, BookOpen, FileText, Users, Building2, GraduationCap } from "lucide-react";
+import HeroSection from "@/components/hero-section";
 import Footer from "@/components/footer";
+
+const divisions = [
+  { name: "MOSAIC", path: "/divisioni/mosaic", label: "Intelligence", description: "Un progetto dedicato alla conoscenza e all’interpretazione delle informazioni." },
+  { name: "CIVIS", path: "/divisioni/civis", label: "Assistenza documentale", description: "Un punto di riferimento per orientarsi tra informazioni e documentazione." },
+  { name: "CyberAware Academy", path: "/divisioni/academy", label: "Formazione", description: "Un percorso di apprendimento per sviluppare conoscenze e competenze digitali." },
+  { name: "CyberAware Kids", path: "/divisioni/kids", label: "Educazione", description: "Contenuti educativi pensati per i più giovani e per chi li accompagna." },
+];
+const areas = [
+  { icon: Layers, title: "Intelligence", description: "Organizzare informazioni e contesto per favorire una lettura consapevole." },
+  { icon: FileText, title: "Assistenza documentale", description: "Rendere più accessibili i percorsi informativi e documentali." },
+  { icon: BookOpen, title: "Formazione", description: "Promuovere conoscenza e apprendimento lungo diverse fasce di età." },
+];
+const audiences = [
+  { icon: Users, title: "Cittadini", description: "Orientamento e conoscenza per affrontare le sfide digitali." },
+  { icon: Building2, title: "Organizzazioni", description: "Approfondimenti e progetti rivolti alle esigenze organizzative." },
+  { icon: GraduationCap, title: "Giovani ed educatori", description: "Percorsi educativi per costruire consapevolezza fin dall’inizio." },
+];
+const primary = "inline-flex items-center gap-2 rounded-xl bg-[#10243A] px-5 py-3 font-semibold text-white hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background font-sans text-foreground">
+    <div className="bg-white font-sans text-slate-900">
       <HeroSection />
-      <FeaturesSection />
-      <HowItWorksSection />
-      <section className="bg-slate-50 text-slate-900 py-16 px-4">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-sm font-semibold uppercase tracking-widest text-teal-700 mb-3">La nostra missione</p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Rendere la conoscenza digitale più accessibile.</h2>
-          <p className="max-w-3xl text-lg text-slate-600">CyberAware nasce per collegare intelligence, assistenza documentale e formazione in un unico ecosistema. Ogni divisione si rivolge a esigenze diverse, con un approccio comune alla conoscenza e alla consapevolezza.</p>
+      <section className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+        <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-teal-700">Chi siamo</p>
+        <h2 className="max-w-3xl text-3xl font-bold md:text-5xl">Una visione comune per la consapevolezza digitale.</h2>
+        <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">Cyber Aware è un ecosistema di progetti che collega intelligence, assistenza documentale e formazione. Le divisioni hanno identità differenti, ma condividono l’obiettivo di rendere la conoscenza digitale più accessibile.</p>
+        <Link href="/progetto" className="mt-5 inline-flex items-center gap-2 font-semibold text-teal-800 underline">Scopri il progetto <ArrowRight size={18}/></Link>
+      </section>
+      <section className="bg-slate-50 px-4 py-16 md:py-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-sm font-semibold uppercase tracking-widest text-teal-700">La nostra missione</p>
+          <h2 className="mt-3 text-3xl font-bold md:text-4xl">Tre ambiti complementari</h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {areas.map(({icon: Icon, title, description}) => <article key={title} className="rounded-2xl border border-slate-200 bg-white p-6"><Icon size={28} className="text-teal-700" aria-hidden="true"/><h3 className="mt-5 text-xl font-bold">{title}</h3><p className="mt-2 leading-7 text-slate-600">{description}</p></article>)}
+          </div>
         </div>
       </section>
-      <section className="bg-[#10243A] text-white py-14 px-4">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <div>
-            <h2 className="text-3xl font-bold mb-2">Trova la divisione che fa per te</h2>
-            <p className="text-slate-200">Consulta i progetti e il loro stato di sviluppo.</p>
-          </div>
-          <Link href="/divisioni" className="inline-flex items-center gap-2 rounded-xl bg-[#38D6C0] text-[#10243A] px-6 py-3 font-semibold hover:bg-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Scopri le divisioni <ArrowRight size={20}/></Link>
+      <section className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+        <p className="text-sm font-semibold uppercase tracking-widest text-teal-700">Ecosistema</p>
+        <h2 className="mt-3 text-3xl font-bold md:text-4xl">Quattro divisioni, un’unica visione</h2>
+        <p className="mt-3 max-w-2xl text-slate-600">Esplora i progetti e scopri i rispettivi ambiti di riferimento.</p>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2">
+          {divisions.map(d => <article key={d.path} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+            <p className="text-sm font-semibold uppercase tracking-wider text-teal-700">{d.label}</p>
+            <h3 className="mt-2 text-2xl font-bold">{d.name}</h3>
+            <p className="mb-5 mt-3 flex-1 leading-7 text-slate-600">{d.description}</p>
+            <Link href={d.path} className="inline-flex items-center gap-2 self-start font-semibold text-teal-800 underline">Esplora {d.name} <ArrowRight size={18}/></Link>
+          </article>)}
         </div>
+      </section>
+      <section className="bg-[#10243A] px-4 py-16 text-white md:py-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-sm font-semibold uppercase tracking-widest text-[#38D6C0]">Come orientarsi</p>
+          <h2 className="mt-3 text-3xl font-bold md:text-4xl">Un percorso attraverso l’ecosistema</h2>
+          <ol className="mt-8 grid gap-6 md:grid-cols-3">
+            {["Individua il tuo ambito", "Scopri la divisione", "Approfondisci il progetto"].map((s,i) => <li key={s} className="border-t border-white/25 pt-5"><span className="text-[#38D6C0]">0{i+1}</span><h3 className="mt-2 text-xl font-semibold">{s}</h3></li>)}
+          </ol>
+        </div>
+      </section>
+      <section className="mx-auto max-w-6xl px-4 py-16 md:py-20">
+        <p className="text-sm font-semibold uppercase tracking-widest text-teal-700">Destinatari</p>
+        <h2 className="mt-3 text-3xl font-bold md:text-4xl">A chi si rivolge Cyber Aware</h2>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {audiences.map(({icon: Icon,title,description}) => <article key={title} className="border-t border-slate-200 pt-5"><Icon size={26} className="text-teal-700" aria-hidden="true"/><h3 className="mt-3 text-xl font-bold">{title}</h3><p className="mt-2 leading-7 text-slate-600">{description}</p></article>)}
+        </div>
+      </section>
+      <section className="bg-slate-50 px-4 py-14">
+        <div className="mx-auto flex max-w-6xl flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <div><p className="text-sm font-semibold uppercase tracking-widest text-teal-700">Approfondimenti</p><h2 className="mt-2 text-2xl font-bold">Notizie e aggiornamenti</h2><p className="mt-2 text-slate-600">Consulta lo spazio dedicato agli aggiornamenti del progetto.</p></div>
+          <Link href="/notizie" className={primary}>Vai alle notizie <ArrowRight size={18}/></Link>
+        </div>
+      </section>
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <h2 className="text-3xl font-bold">Esplora Cyber Aware</h2>
+        <p className="mt-3 text-slate-600">Approfondisci il progetto o consulta la pagina dei contatti.</p>
+        <div className="mt-6 flex flex-wrap gap-4"><Link href="/progetto" className={primary}>Il progetto <ArrowRight size={18}/></Link><Link href="/contatti" className="inline-flex items-center rounded-xl border border-slate-300 px-5 py-3 font-semibold">Contatti</Link></div>
       </section>
       <Footer />
     </div>
