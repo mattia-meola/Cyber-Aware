@@ -1,102 +1,21 @@
-import { Link } from 'wouter';
-import { Shield, Lock, AlertTriangle } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { fadeIn, slideUp } from '@/lib/animations';
-import { motion } from 'framer-motion';
-import { useLanguage } from '../contexts/LanguageContext';
+import { Link } from "wouter";
+import { ArrowRight } from "lucide-react";
+import BrandMark from "./brand-mark";
 
 export default function HeroSection() {
-  const { t } = useLanguage();
-  
   return (
-    <div className="bg-gradient-to-b from-blue-50 to-white py-16 md:py-24">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-          {/* Contenuto testuale */}
-          <motion.div 
-            className="max-w-2xl"
-            initial="hidden"
-            animate="visible"
-            variants={fadeIn}
-          >
-            <motion.h1 
-              className="text-3xl md:text-5xl font-bold mb-4 text-blue-900 leading-tight"
-              variants={slideUp}
-            >
-              {t('hero.title')} <span className="relative">
-                {t('hero.subtitle')}
-                <span className="absolute bottom-0 left-0 w-full h-1 bg-blue-600"></span>
-              </span>
-            </motion.h1>
-            
-            <motion.p 
-              className="text-lg text-gray-700 mb-8"
-              variants={slideUp}
-            >
-              {t('welcome')}
-            </motion.p>
-            
-            <motion.div 
-              className="flex flex-wrap gap-4"
-              variants={slideUp}
-            >
-              <Button size="lg" className="bg-blue-600 hover:bg-blue-700">
-                {t('threats.title')}
-              </Button>
-              <Button size="lg" variant="outline" className="border-blue-600 text-blue-600 hover:bg-blue-50">
-                {t('security.title')}
-              </Button>
-            </motion.div>
-          </motion.div>
-          
-          {/* Icone di sicurezza */}
-          <motion.div 
-            className="flex gap-4 mt-8 md:mt-0"
-            initial="hidden"
-            animate="visible"
-            variants={fadeIn}
-          >
-            <div className="flex flex-col items-center gap-4">
-              <div className="w-16 h-16 bg-blue-600 rounded-lg flex items-center justify-center text-white">
-                <Shield size={32} />
-              </div>
-              <div className="w-16 h-16 bg-blue-500 rounded-lg flex items-center justify-center text-white">
-                <Lock size={32} />
-              </div>
-              <div className="w-16 h-16 bg-blue-400 rounded-lg flex items-center justify-center text-white">
-                <AlertTriangle size={32} />
-              </div>
-            </div>
-            <div className="flex flex-col items-center gap-4 mt-8">
-              <div className="w-16 h-16 bg-blue-400 rounded-lg flex items-center justify-center text-white">
-                <Shield size={32} />
-              </div>
-              <div className="w-16 h-16 bg-blue-500 rounded-lg flex items-center justify-center text-white">
-                <AlertTriangle size={32} />
-              </div>
-              <div className="w-16 h-16 bg-blue-600 rounded-lg flex items-center justify-center text-white">
-                <Lock size={32} />
-              </div>
-            </div>
-          </motion.div>
+    <section className="bg-[#10243A] text-white py-16 md:py-24 px-4">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
+        <div className="max-w-2xl">
+          <p className="text-sm font-semibold uppercase tracking-widest text-[#38D6C0] mb-4">Ecosistema CyberAware</p>
+          <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-5">Un ecosistema di intelligence, assistenza e formazione.</h1>
+          <p className="text-lg text-slate-200 mb-8">CyberAware riunisce quattro divisioni complementari dedicate alle organizzazioni, ai cittadini e all’apprendimento.</p>
+          <Link href="/divisioni" className="inline-flex items-center gap-2 rounded-xl bg-[#38D6C0] text-[#10243A] px-6 py-3 font-semibold hover:bg-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Esplora le divisioni <ArrowRight size={20}/></Link>
         </div>
-        
-        {/* Statistiche */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 text-center">
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h3 className="text-3xl font-bold text-blue-600 mb-2">85%</h3>
-            <p className="text-gray-600">{t('threats.phishing')}</p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h3 className="text-3xl font-bold text-blue-600 mb-2">43%</h3>
-            <p className="text-gray-600">{t('threats.malware')}</p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h3 className="text-3xl font-bold text-blue-600 mb-2">300%</h3>
-            <p className="text-gray-600">{t('threats.ransomware')}</p>
-          </div>
+        <div className="hidden md:flex items-center justify-center rounded-full border border-teal-300/30 bg-white/5 w-56 h-56 shrink-0" aria-hidden="true">
+          <BrandMark className="w-36 h-36"/>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
