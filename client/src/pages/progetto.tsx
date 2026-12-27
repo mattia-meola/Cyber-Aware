@@ -29,7 +29,8 @@ export default function Progetto() {
           <Link href="/" className="text-sm text-slate-300 hover:text-white">Home</Link>
           <p className="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-[#38D6C0]">Il progetto CyberAware</p>
           <h1 className="mt-3 max-w-4xl text-4xl font-bold leading-tight tracking-tight md:text-6xl">Una visione condivisa. Quattro percorsi con identità proprie.</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-200">CyberAware è un ecosistema in evoluzione che raccoglie iniziative rivolte a pubblici differenti. Ogni progetto mantiene il proprio ambito, con una direzione comune basata su chiarezza, accessibilità e responsabilità.</p>\n          <div className="mt-8 flex flex-wrap gap-3"><Link href="/contatti" className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 font-semibold text-white hover:bg-white/10">Parliamone</Link></div>
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-200">CyberAware è un ecosistema in evoluzione che raccoglie iniziative rivolte a pubblici differenti. Ogni progetto mantiene il proprio ambito, con una direzione comune basata su chiarezza, accessibilità e responsabilità.</p>
+          <div className="mt-8 flex flex-wrap gap-3"><Link href="/contatti" className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 font-semibold text-white hover:bg-white/10">Parliamone</Link></div>
         </div>
       </section>
 
