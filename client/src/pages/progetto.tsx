@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { ArrowRight, Compass, HeartHandshake, Lightbulb, Users } from "lucide-react";
+import { ArrowRight, Compass, HeartHandshake, Lightbulb, Users, Layers3, GraduationCap, FileText, Sparkles } from "lucide-react";
 const values = [
   { title: "Chiarezza", text: "Comunicare obiettivi, limiti e stato dei progetti in modo comprensibile." },
   { title: "Accessibilità", text: "Progettare esperienze inclusive, leggibili e semplici da esplorare." },
@@ -14,15 +14,22 @@ const roadmap = [
   { phase: "Verifica", text: "Controllo di qualità, accessibilità e chiarezza prima di ogni rilascio.", status: "Continuativo" },
 ];
 
+const divisions = [
+  { name: "MOSAIC", audience: "Organizzazioni e imprese", description: "Area dell’ecosistema orientata al contesto B2B.", href: "/divisioni/mosaic", icon: Layers3 },
+  { name: "CIVIS", audience: "Cittadini", description: "Progetto dedicato a informazioni e percorsi di assistenza documentale.", href: "/divisioni/civis", icon: FileText },
+  { name: "CyberAware Academy", audience: "Apprendimento e competenze", description: "Percorso dedicato alla formazione e allo sviluppo di competenze.", href: "/divisioni/academy", icon: GraduationCap },
+  { name: "CyberAware Kids", audience: "Famiglie e giovani", description: "Area dedicata a contenuti per accompagnare la crescita digitale dei più giovani.", href: "/divisioni/kids", icon: Sparkles },
+];
+
 export default function Progetto() {
   return (
     <div className="min-h-screen bg-white text-slate-900">
-      <section className="bg-[#10243A] px-4 py-16 text-white md:py-20">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#10243A] via-[#15384a] to-[#194456] px-4 py-16 text-white md:py-24">
         <div className="mx-auto max-w-6xl">
           <Link href="/" className="text-sm text-slate-300 hover:text-white">Home</Link>
           <p className="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-[#38D6C0]">Il progetto CyberAware</p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight md:text-5xl">Un progetto comune, quattro percorsi distinti.</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-200">CyberAware è un ecosistema in evoluzione che raccoglie iniziative con destinatari e obiettivi differenti, unite da un approccio fondato su chiarezza, accessibilità e responsabilità.</p>
+          <h1 className="mt-3 max-w-4xl text-4xl font-bold leading-tight tracking-tight md:text-6xl">Una visione condivisa. Quattro percorsi con identità proprie.</h1>
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-200">CyberAware è un ecosistema in evoluzione che raccoglie iniziative rivolte a pubblici differenti. Ogni progetto mantiene il proprio ambito, con una direzione comune basata su chiarezza, accessibilità e responsabilità.</p>\n          <div className="mt-8 flex flex-wrap gap-3"><Link href="/divisioni" className="inline-flex items-center gap-2 rounded-xl bg-[#38D6C0] px-5 py-3 font-semibold text-[#10243A] hover:bg-teal-200">Esplora le divisioni <ArrowRight size={18}/></Link><Link href="/contatti" className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 font-semibold text-white hover:bg-white/10">Parliamone</Link></div>
         </div>
       </section>
 
@@ -37,6 +44,20 @@ export default function Progetto() {
             <Lightbulb className="text-teal-700" size={30}/>
             <h2 className="mt-4 text-2xl font-bold">Visione</h2>
             <p className="mt-3 leading-7 text-slate-600">Costruire un ecosistema coerente nel quale progetti autonomi possano crescere mantenendo una direzione condivisa e un rapporto trasparente con le proprie comunità.</p>
+          </div>
+        </section>
+
+        <section>
+          <p className="text-sm font-bold uppercase tracking-widest text-teal-700">L’ecosistema</p>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight">Quattro divisioni, quattro destinatari</h2>
+          <p className="mt-3 max-w-3xl text-slate-600">Le divisioni condividono la cornice CyberAware, ma si distinguono per pubblico, finalità e contenuti. Consulta le rispettive schede per maggiori dettagli e per lo stato dichiarato di ciascuna iniziativa.</p>
+          <div className="mt-7 grid gap-5 md:grid-cols-2">
+            {divisions.map(({name,audience,description,href,icon: Icon}, index) => <article key={name} className="rounded-2xl border border-slate-200 bg-white p-6 transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+              <div className="flex items-center justify-between"><div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-teal-800"><Icon size={25} aria-hidden="true"/></div><span className="text-sm font-bold tracking-widest text-slate-400">0{index+1}</span></div>
+              <p className="mt-5 text-xs font-bold uppercase tracking-widest text-teal-700">{audience}</p><h3 className="mt-2 text-xl font-bold">{name}</h3>
+              <p className="mt-3 leading-7 text-slate-600">{description}</p>
+              <Link href={href} className="mt-5 inline-flex items-center gap-2 font-semibold text-teal-800 hover:underline">Scopri la divisione <ArrowRight size={17}/></Link>
+            </article>)}
           </div>
         </section>
 
