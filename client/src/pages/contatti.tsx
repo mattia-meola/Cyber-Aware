@@ -1,32 +1,71 @@
 import { Link } from "wouter";
-import { ArrowRight, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight, Mail, MessageCircle, Newspaper, Handshake, Compass, Info } from "lucide-react";
+
+const topics = [
+  { icon: Info, number: "01", title: "Informazioni sul progetto", text: "Per conoscere l’ecosistema, le sue finalità e la struttura delle quattro divisioni.", href: "/progetto", action: "Scopri il progetto" },
+  { icon: Handshake, number: "02", title: "Collaborazioni", text: "Per manifestare interesse verso iniziative comuni, partnership o occasioni di confronto.", href: "/divisioni", action: "Esplora le divisioni" },
+  { icon: Newspaper, number: "03", title: "Stampa e comunicazione", text: "Per richieste editoriali, interviste e informazioni istituzionali.", href: "/press", action: "Visita il Press Center" },
+];
+
 export default function Contatti() {
   return (
     <div className="min-h-screen bg-white text-slate-900">
-      <section className="bg-[#10243A] px-4 py-16 text-white md:py-20">
-        <div className="mx-auto max-w-6xl">
-          <Link href="/" className="text-sm text-slate-300 hover:text-white focus-visible:underline">Home</Link>
-          <div className="mt-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-[#38D6C0]"><Mail size={28}/></div>
-          <p className="mt-6 text-sm font-bold uppercase tracking-[0.2em] text-[#38D6C0]">Contatti</p>
-          <h1 className="mt-3 text-4xl font-bold md:text-5xl">Parliamo del progetto.</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-200">Questa pagina sarà il punto di riferimento per richieste di informazioni, collaborazioni e comunicazioni relative all’ecosistema CyberAware.</p>
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#10243A] via-[#15384a] to-[#194456] px-4 py-16 text-white md:py-24">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full border border-white/10 md:h-[30rem] md:w-[30rem]"/>
+        <div aria-hidden="true" className="pointer-events-none absolute -right-5 -top-10 h-56 w-56 rounded-full border border-teal-300/20 md:h-80 md:w-80"/>
+        <div className="relative mx-auto max-w-6xl">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#38D6C0]">Parliamo insieme</p>
+          <h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight md:text-6xl">Ogni progetto inizia da una conversazione.</h1>
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200">Per informazioni su CyberAware, proposte di collaborazione o richieste editoriali, qui trovi il percorso più adatto.</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#canali" className="inline-flex items-center gap-2 rounded-xl bg-[#38D6C0] px-5 py-3 font-semibold text-[#10243A] transition hover:bg-teal-200">Scegli un argomento <ArrowRight size={18}/></a>
+            <Link href="/press" className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 font-semibold text-white transition hover:bg-white/10">Press Center</Link>
+          </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-4xl px-4 py-14 md:py-20">
-        <section className="rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-9">
-          <div className="flex items-center gap-3"><MessageCircle className="text-teal-700" size={26}/><h2 className="text-2xl font-bold">Canali di contatto</h2></div>
-          <p className="mt-4 leading-7 text-slate-600">I recapiti ufficiali e il modulo di contatto saranno pubblicati quando saranno disponibili un indirizzo verificato, un’informativa privacy applicabile e un servizio di gestione dei messaggi effettivamente operativo.</p>
-          <p className="mt-4 text-slate-600">Email di esempio (non operativa): <span className="font-medium">contatti@cyberaware.example</span></p>
-          <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">Progetto dimostrativo: i recapiti di esempio non sono operativi. Non inviare dati personali. Al momento non è attivo un modulo di invio.</p>
+      <main className="mx-auto max-w-6xl px-4 py-14 md:py-20">
+        <section id="canali" className="scroll-mt-24">
+          <div className="max-w-2xl">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-700">A chi ti vuoi rivolgere?</p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">Scegli il percorso più adatto</h2>
+            <p className="mt-4 leading-7 text-slate-600">Ogni area rimanda alle informazioni pertinenti, così puoi orientarti prima di inviare una richiesta.</p>
+          </div>
+          <div className="mt-9 grid gap-5 md:grid-cols-3">
+            {topics.map(({icon: Icon,number,title,text,href,action}) => <article key={number} className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg md:p-7">
+              <div className="flex items-center justify-between">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-teal-800"><Icon size={24} aria-hidden="true"/></div>
+                <span className="text-sm font-semibold tracking-widest text-slate-400">{number}</span>
+              </div>
+              <h3 className="mt-6 text-xl font-bold">{title}</h3>
+              <p className="mt-3 flex-1 leading-7 text-slate-600">{text}</p>
+              <Link href={href} className="mt-6 inline-flex items-center gap-2 font-semibold text-teal-800 hover:underline">{action} <ArrowRight size={17}/></Link>
+            </article>)}
+          </div>
         </section>
 
-        <section className="mt-10">
-          <h2 className="text-xl font-bold">Vuoi conoscere le divisioni?</h2>
-          <p className="mt-2 text-slate-600">Puoi consultare le presentazioni e lo stato dichiarato dei quattro progetti.</p>
-          <Link href="/divisioni" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#10243A] px-5 py-3 font-semibold text-white hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"><ArrowRight size={18}/> Esplora le divisioni</Link>
+        <section className="mt-14 grid gap-8 border-t border-slate-200 pt-12 md:grid-cols-[1fr_0.85fr] md:pt-16">
+          <div>
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#10243A] text-[#38D6C0]"><MessageCircle size={24}/></div>
+            <h2 className="mt-5 text-2xl font-bold">Canali ufficiali</h2>
+            <p className="mt-3 max-w-xl leading-7 text-slate-600">I recapiti verranno indicati in questa sezione quando saranno verificati e sarà disponibile un canale effettivamente presidiato. Non vengono mostrati indirizzi o numeri di esempio come se fossero contatti reali.</p>
+          </div>
+          <aside className="rounded-2xl border border-amber-200 bg-amber-50 p-6 md:p-7">
+            <div className="flex items-center gap-2 font-bold text-amber-950"><Mail size={19}/> Stato dei contatti</div>
+            <p className="mt-3 text-sm leading-6 text-amber-900">Questa versione del sito è dimostrativa. Al momento non è attivo un modulo di invio né viene dichiarato un indirizzo email operativo.</p>
+            <p className="mt-3 text-sm leading-6 text-amber-900">Non inserire o trasmettere dati personali attraverso recapiti di esempio.</p>
+          </aside>
         </section>
-      </div>
+
+        <section className="mt-14 rounded-3xl bg-[#10243A] p-7 text-white md:mt-20 md:flex md:items-center md:justify-between md:gap-8 md:p-10">
+          <div>
+            <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-[#38D6C0]"><Compass size={17}/> Continua a esplorare</div>
+            <h2 className="mt-3 text-2xl font-bold md:text-3xl">Conosci meglio CyberAware</h2>
+            <p className="mt-3 max-w-xl leading-7 text-slate-300">Scopri la visione comune e le iniziative che compongono l’ecosistema.</p>
+          </div>
+          <Link href="/divisioni" className="mt-6 inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#38D6C0] px-5 py-3 font-semibold text-[#10243A] transition hover:bg-teal-200 md:mt-0">Esplora le divisioni <ArrowRight size={18}/></Link>
+        </section>
+      </main>
     </div>
   );
 }
