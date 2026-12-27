@@ -23,9 +23,9 @@ const Navbar = () => {
     ["/divisioni/academy", "CyberAware Academy"], ["/divisioni/kids", "CyberAware Kids"]
   ];
   const links = [
-    ["/progetto", "Il progetto"], ["/divisioni", "Divisioni"], ["/minacce", t("threats")],
+    ["/progetto", t("nav.project")], ["/divisioni", t("nav.divisions")], ["/minacce", t("threats")],
     ["/sicurezza", t("security")], ["/risorse", t("resources")], ["/notizie", t("news")],
-    ["/contatti", t("contacts")], ["/press", "Press Center"], ["/profilo", t("profile")], ["/login", t("login")], ["/signup", t("signup")]
+    ["/contatti", t("contacts")], ["/press", t("nav.press")], ["/profilo", t("profile")], ["/login", t("login")], ["/signup", t("signup")]
   ];
   const active = (href: string) => location === href || (href === "/divisioni" && location.startsWith("/divisioni/"));
   return <nav ref={root} className="ca-header sticky top-0 z-40" aria-label={t("navigation")}>
@@ -34,11 +34,11 @@ const Navbar = () => {
         <BrandMark/><span className="text-xl font-bold tracking-tight text-[#10243a]">Cyber<span className="text-teal-700">Aware</span></span>
       </Link>
       <div className="hidden items-center gap-1 lg:flex">
-        <Link href="/progetto" className="ca-navlink" aria-current={active("/progetto") ? "page" : undefined}>Il progetto</Link>
+        <Link href="/progetto" className="ca-navlink" aria-current={active("/progetto") ? "page" : undefined}>{t("nav.project")}</Link>
         <div className="relative">
-          <button className="ca-navlink" aria-expanded={open === "divisions"} aria-controls="division-menu" onClick={() => setOpen(open === "divisions" ? null : "divisions")}>Divisioni <ChevronDown size={16}/></button>
+          <button className="ca-navlink" aria-expanded={open === "divisions"} aria-controls="division-menu" onClick={() => setOpen(open === "divisions" ? null : "divisions")}>{t("nav.divisions")} <ChevronDown size={16}/></button>
           {open === "divisions" && <div id="division-menu" className="ca-panel absolute left-0 top-full mt-2 w-72 bg-white p-3">
-            <Link href="/divisioni" className="ca-navlink w-full" onClick={() => setOpen(null)}>Tutte le divisioni <ArrowUpRight size={16}/></Link>
+            <Link href="/divisioni" className="ca-navlink w-full" onClick={() => setOpen(null)}>{t("nav.all_divisions")} <ArrowUpRight size={16}/></Link>
             {divisions.map(([href,label]) => <Link key={href} href={href} className="ca-navlink w-full" aria-current={active(href) ? "page" : undefined} onClick={() => setOpen(null)}>{label}</Link>)}
           </div>}
         </div>
@@ -51,7 +51,7 @@ const Navbar = () => {
       </div>
     </div>
     {open === "mobile" && <div className="absolute right-0 top-full max-h-[75vh] w-full overflow-y-auto border-t bg-white p-4 shadow-xl sm:w-80 lg:hidden">
-      <Link href="/" className="ca-navlink w-full" onClick={() => setOpen(null)}>Home</Link>
+      <Link href="/" className="ca-navlink w-full" onClick={() => setOpen(null)}>{t("nav.home")}</Link>
       {links.map(([href,label]) => <Link key={href} href={href} className="ca-navlink w-full" aria-current={active(href) ? "page" : undefined} onClick={() => setOpen(null)}>{label}</Link>)}
       <div className="mt-3 border-t pt-3 sm:hidden"><LanguageSelector/></div>
     </div>}
