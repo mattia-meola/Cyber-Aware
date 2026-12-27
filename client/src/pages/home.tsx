@@ -21,11 +21,22 @@ const audiences = [
 ];
 const primary = "inline-flex items-center gap-2 rounded-xl bg-[#10243A] px-5 py-3 font-semibold text-white hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600";
 
+function NetworkAccent() {
+  return (
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 360 240" className="pointer-events-none absolute right-0 top-0 h-full w-1/3 opacity-40" fill="none">
+      <g stroke="currentColor" strokeWidth="1.5">
+        <path d="M20 50 L120 100 L210 30 L310 90 L250 190 L120 100 L80 220 M210 30 L250 190 M310 90 L350 210" />
+      </g>
+      {[ [20,50], [120,100], [210,30], [310,90], [250,190], [80,220], [350,210] ].map(([x,y]) => <circle key={x} cx={x} cy={y} r="5" fill="currentColor"/>)}
+    </svg>
+  );
+}
+
 export default function Home() {
   return (
     <div className="bg-white font-sans text-slate-900">
       <HeroSection />
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-white to-teal-50"><div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <section className="relative overflow-hidden bg-gradient-to-br from-white via-white to-teal-50"><div className="hidden text-teal-700 md:block"><NetworkAccent /></div><div className="relative mx-auto max-w-6xl px-4 py-16 md:py-24">
         <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-teal-700">Chi siamo</p>
         <h2 className="max-w-3xl text-3xl font-bold md:text-5xl">Una visione comune per la consapevolezza digitale.</h2>
         <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">Cyber Aware è un ecosistema di progetti che collega intelligence, assistenza documentale e formazione. Le divisioni hanno identità differenti, ma condividono l’obiettivo di rendere la conoscenza digitale più accessibile.</p>
@@ -53,8 +64,9 @@ export default function Home() {
           </article>)}
         </div>
       </div></section>
-      <section className="bg-gradient-to-br from-[#10243A] to-[#194456] px-4 py-16 text-white md:py-20">
-        <div className="mx-auto max-w-6xl">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#10243A] to-[#194456] px-4 py-16 text-white md:py-20">
+        <div className="hidden text-[#38D6C0] md:block"><NetworkAccent /></div>
+        <div className="relative mx-auto max-w-6xl">
           <p className="text-sm font-semibold uppercase tracking-widest text-[#38D6C0]">Come orientarsi</p>
           <h2 className="mt-3 text-3xl font-bold md:text-4xl">Un percorso attraverso l’ecosistema</h2>
           <ol className="mt-8 grid gap-6 md:grid-cols-3">
@@ -62,7 +74,7 @@ export default function Home() {
           </ol>
         </div>
       </section>
-      <section className="bg-[#edf3f8]"><div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
+      <section className="relative overflow-hidden bg-[#edf3f8]"><div className="hidden text-sky-700 md:block"><NetworkAccent /></div><div className="relative mx-auto max-w-6xl px-4 py-16 md:py-20">
         <p className="text-sm font-semibold uppercase tracking-widest text-teal-700">Destinatari</p>
         <h2 className="mt-3 text-3xl font-bold md:text-4xl">A chi si rivolge Cyber Aware</h2>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
