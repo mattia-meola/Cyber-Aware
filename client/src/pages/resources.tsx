@@ -3,8 +3,6 @@ import { BookOpen, AlertTriangle, Download, Film, FileText, Globe } from 'lucide
 import { motion } from 'framer-motion';
 import { fadeIn, staggerChildren } from '@/lib/animations';
 import { Resource } from '@shared/schema';
-import Footer from '@/components/footer';
-
 export default function Resources() {
   // Ottieni tutte le risorse dalla categoria "risorse"
   const { data: educationalResources, isLoading, error } = useQuery({
@@ -160,7 +158,6 @@ export default function Resources() {
         </div>
       </div>
 
-      <Footer />
     </div>
   );
 }
