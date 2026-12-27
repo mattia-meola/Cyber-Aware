@@ -37,7 +37,7 @@ export default function Home() {
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-white to-teal-50"><div className="hidden text-teal-700 md:block"><NetworkAccent /></div><div className="relative mx-auto max-w-6xl px-4 py-16 md:py-24">
         <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-teal-700">Chi siamo</p>
         <h2 className="max-w-3xl text-3xl font-bold md:text-5xl">Una visione comune per la consapevolezza digitale.</h2>
-        <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">Cyber Aware è un ecosistema di progetti che collega intelligence, assistenza documentale e formazione. Le divisioni hanno identità differenti, ma condividono l’obiettivo di rendere la conoscenza digitale più accessibile.</p>
+        <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">Cyber Aware sviluppa iniziative per rendere la conoscenza digitale più accessibile, attraverso informazione, orientamento e formazione.</p>
         <Link href="/progetto" className="mt-5 inline-flex items-center gap-2 font-semibold text-teal-800 underline">Scopri il progetto <ArrowRight size={18}/></Link>
       </div></section>
       <section className="bg-[#e6f1f2] px-4 py-16 md:py-20">
@@ -65,16 +65,6 @@ export default function Home() {
           <Link href="/divisioni" className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-5 py-3 font-semibold text-slate-800 transition-colors hover:border-teal-700 hover:bg-teal-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">Scopri tutte le divisioni <ArrowRight size={18}/></Link>
         </div>
       </div></section>
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#10243A] to-[#194456] px-4 py-16 text-white md:py-20">
-        <div className="hidden text-[#38D6C0] md:block"><NetworkAccent /></div>
-        <div className="relative mx-auto max-w-6xl">
-          <p className="text-sm font-semibold uppercase tracking-widest text-[#38D6C0]">Come orientarsi</p>
-          <h2 className="mt-3 text-3xl font-bold md:text-4xl">Un percorso attraverso l’ecosistema</h2>
-          <ol className="mt-8 grid gap-6 md:grid-cols-3">
-            {["Individua il tuo ambito", "Scopri la divisione", "Approfondisci il progetto"].map((s,i) => <li key={s} className="border-t border-white/25 pt-5"><span className="text-[#38D6C0]">0{i+1}</span><h3 className="mt-2 text-xl font-semibold">{s}</h3></li>)}
-          </ol>
-        </div>
-      </section>
       <section className="relative overflow-hidden bg-[#edf3f8]"><div className="hidden text-sky-700 md:block"><NetworkAccent /></div><div className="relative mx-auto max-w-6xl px-4 py-16 md:py-20">
         <p className="text-sm font-semibold uppercase tracking-widest text-teal-700">Destinatari</p>
         <h2 className="mt-3 text-3xl font-bold md:text-4xl">A chi si rivolge Cyber Aware</h2>
