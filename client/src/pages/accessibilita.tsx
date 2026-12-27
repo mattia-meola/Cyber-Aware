@@ -1,6 +1,4 @@
 import { Link } from "wouter";
-import Footer from "@/components/footer";
-
 export default function Accessibilita() {
   return (
     <div className="bg-slate-50 text-slate-900">
@@ -23,7 +21,6 @@ export default function Accessibilita() {
           <Link href="/">Homepage</Link><Link href="/note-legali">Note legali</Link>
         </nav>
       </article>
-      <Footer />
     </div>
   );
 }
