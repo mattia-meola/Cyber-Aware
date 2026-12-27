@@ -44,6 +44,29 @@ export default function Contatti() {
           </div>
         </section>
 
+        <section aria-labelledby="emergenze-demo-title" className="mt-10 overflow-hidden rounded-3xl border-2 border-red-300 bg-red-50 shadow-sm">
+          <div className="bg-red-700 px-7 py-5 text-white md:px-9">
+            <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-red-100">Informazione dimostrativa</p>
+            <h2 id="emergenze-demo-title" className="mt-1 text-2xl font-extrabold tracking-wide md:text-3xl">EMERGENZE</h2>
+          </div>
+          <div className="grid gap-6 p-7 md:grid-cols-[1fr_auto] md:items-center md:px-9">
+            <div>
+              <p className="max-w-2xl font-semibold leading-7 text-red-950">Recapiti di esempio per la presentazione grafica della sezione.</p>
+              <p className="mt-3 text-sm leading-6 text-red-900">I contatti riportati sono segnaposto: non sono recapiti reali e non possono ricevere chiamate o messaggi.</p>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 md:min-w-[22rem] md:grid-cols-1">
+              <div className="rounded-xl border border-red-200 bg-white px-4 py-3">
+                <span className="block text-xs font-bold uppercase tracking-wider text-red-700">Email di esempio</span>
+                <span className="mt-1 block break-all font-semibold text-slate-900">emergenze@example.com</span>
+              </div>
+              <div className="rounded-xl border border-red-200 bg-white px-4 py-3">
+                <span className="block text-xs font-bold uppercase tracking-wider text-red-700">Telefono di esempio</span>
+                <span className="mt-1 block font-semibold text-slate-900">+39 000 000 0000</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className="mt-14 rounded-3xl bg-slate-50 p-7 md:p-9">
           <p className="text-sm font-bold uppercase tracking-widest text-teal-700">Prima di scriverci</p>
           <h2 className="mt-2 text-2xl font-bold">Come preparare una richiesta chiara</h2>
