@@ -135,6 +135,51 @@ export default function Ecosystem() {
                 <span className="inline-flex mt-5 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold">Progetto in sviluppo</span>
               </section>
             </div>}
+            {current.slug === "kids" && <div className="mt-8 space-y-8">
+              <section className="rounded-3xl border border-amber-100 bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 p-6 md:p-8">
+                <p className="text-xs font-bold uppercase tracking-widest text-amber-800">CyberAware Kids · Imparare giocando</p>
+                <h3 className="text-3xl font-extrabold mt-3 mb-3 text-slate-900">Piccole idee. Grandi scoperte.</h3>
+                <p className="text-slate-700 max-w-3xl">Uno spazio pensato per bambine e bambini, dove curiosità, creatività e apprendimento si incontrano attraverso attività semplici e coinvolgenti.</p>
+                <span className="inline-flex mt-5 rounded-full bg-white/80 border border-amber-200 px-4 py-2 text-sm font-semibold text-amber-900">Per bambini e famiglie</span>
+              </section>
+              <section>
+                <p className="text-xs font-bold uppercase tracking-widest text-amber-700">Attività dimostrative</p>
+                <h3 className="text-xl font-bold mt-1 mb-4">Scopri, crea, mettiti alla prova</h3>
+                <div className="grid gap-4 md:grid-cols-3">
+                  {[
+                    {emoji:"🧩",title:"Sfide di logica",desc:"Piccoli enigmi e giochi di ragionamento da affrontare con calma e curiosità.",tag:"Ragionamento"},
+                    {emoji:"🎨",title:"Laboratorio creativo",desc:"Attività per inventare storie, dare forma alle idee e sperimentare.",tag:"Creatività"},
+                    {emoji:"🌱",title:"Imparare insieme",desc:"Percorsi e giochi da condividere con compagni, genitori e insegnanti.",tag:"Collaborazione"}
+                  ].map(activity => <article key={activity.title} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                    <span className="text-3xl" aria-hidden="true">{activity.emoji}</span>
+                    <p className="text-xs font-bold uppercase tracking-wide text-amber-700 mt-4">{activity.tag}</p>
+                    <h4 className="text-lg font-bold mt-1">{activity.title}</h4>
+                    <p className="text-slate-600 mt-2">{activity.desc}</p>
+                  </article>)}
+                </div>
+                <p className="text-sm text-slate-500 mt-3">Le attività sono proposte illustrative: non sono ancora disponibili giochi o contenuti interattivi.</p>
+              </section>
+              <section className="rounded-2xl bg-white border border-slate-200 p-6">
+                <h3 className="text-xl font-bold mb-4">Un percorso semplice e divertente</h3>
+                <div className="grid gap-4 md:grid-cols-3">
+                  {[
+                    ["01","Esplora","Scegli un'attività e scopri la sfida."],
+                    ["02","Sperimenta","Prova, sbaglia, cambia idea e riprova."],
+                    ["03","Condividi","Racconta ciò che hai scoperto con gli altri."]
+                  ].map(([number,title,desc]) => <div key={number} className="rounded-xl bg-amber-50 p-5"><span className="text-sm font-extrabold text-amber-800">{number}</span><h4 className="font-bold mt-2">{title}</h4><p className="text-sm text-slate-600 mt-1">{desc}</p></div>)}
+                </div>
+              </section>
+              <section className="rounded-2xl border border-orange-200 bg-orange-50 p-6">
+                <h3 className="text-xl font-bold mb-2">Pensato anche per le famiglie</h3>
+                <p className="text-slate-700">CyberAware Kids vuole offrire spunti che possano essere condivisi in famiglia e in contesti educativi. Età consigliate, materiali e modalità di partecipazione saranno definiti durante lo sviluppo.</p>
+              </section>
+              <section className="rounded-3xl bg-slate-900 text-white p-6 md:p-8">
+                <p className="text-xs uppercase tracking-widest text-amber-300 font-bold">CyberAware Kids</p>
+                <h3 className="text-2xl font-extrabold mt-2">La curiosità è il primo passo.</h3>
+                <p className="text-slate-300 mt-2 max-w-2xl">Stiamo progettando un ambiente educativo dove imparare possa essere un'esperienza positiva, creativa e condivisa.</p>
+                <span className="inline-flex mt-5 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold">Progetto in sviluppo</span>
+              </section>
+            </div>}
             <p className="mt-6 font-semibold" style={{color: current.color}}>Stato: {current.status}</p>
             <h3 className="text-xl font-bold mt-8 mb-3">Esplora anche</h3>
             <div className="flex flex-wrap gap-3">
