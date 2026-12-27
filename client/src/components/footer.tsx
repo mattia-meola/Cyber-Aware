@@ -26,10 +26,8 @@ export default function Footer() {
           <h2 className="text-sm font-bold uppercase tracking-wider text-[#38D6C0]">Esplora</h2>
           <ul className="mt-4 space-y-3 text-sm text-slate-300">
             <li><Link href="/" className="hover:text-white focus-visible:underline">Homepage</Link></li>
-            <li><Link href="/divisioni" className="hover:text-white focus-visible:underline">Tutte le divisioni</Link></li>
             <li><Link href="/progetto" className="hover:text-white focus-visible:underline">Il progetto</Link></li>
             <li><Link href="/contatti" className="hover:text-white focus-visible:underline">Contatti</Link></li>
-            <li><Link href="/press" className="hover:text-white focus-visible:underline">Press Center</Link></li>
           </ul>
         </nav>
 
