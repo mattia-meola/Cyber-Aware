@@ -29,7 +29,7 @@ export default function Progetto() {
           <Link href="/" className="text-sm text-slate-300 hover:text-white">Home</Link>
           <p className="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-[#38D6C0]">Il progetto CyberAware</p>
           <h1 className="mt-3 max-w-4xl text-4xl font-bold leading-tight tracking-tight md:text-6xl">Una visione condivisa. Quattro percorsi con identità proprie.</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-200">CyberAware è un ecosistema in evoluzione che raccoglie iniziative rivolte a pubblici differenti. Ogni progetto mantiene il proprio ambito, con una direzione comune basata su chiarezza, accessibilità e responsabilità.</p>\n          <div className="mt-8 flex flex-wrap gap-3"><Link href="/divisioni" className="inline-flex items-center gap-2 rounded-xl bg-[#38D6C0] px-5 py-3 font-semibold text-[#10243A] hover:bg-teal-200">Esplora le divisioni <ArrowRight size={18}/></Link><Link href="/contatti" className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 font-semibold text-white hover:bg-white/10">Parliamone</Link></div>
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-200">CyberAware è un ecosistema in evoluzione che raccoglie iniziative rivolte a pubblici differenti. Ogni progetto mantiene il proprio ambito, con una direzione comune basata su chiarezza, accessibilità e responsabilità.</p>\n          <div className="mt-8 flex flex-wrap gap-3"><Link href="/contatti" className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 font-semibold text-white hover:bg-white/10">Parliamone</Link></div>
         </div>
       </section>
 
@@ -110,15 +110,15 @@ export default function Progetto() {
         <section className="border-t border-slate-200 pt-10">
           <h2 className="text-2xl font-bold">Domande frequenti</h2>
           <div className="mt-5 divide-y divide-slate-200">
-            <details className="py-4"><summary className="cursor-pointer font-semibold">CyberAware comprende più progetti?</summary><p className="mt-3 text-sm leading-6 text-slate-600">Sì. L’ecosistema presenta quattro divisioni: MOSAIC, CIVIS, CyberAware Academy e CyberAware Kids.</p></details>
-            <details className="py-4"><summary className="cursor-pointer font-semibold">Tutte le divisioni sono già disponibili?</summary><p className="mt-3 text-sm leading-6 text-slate-600">No. Ogni pagina indica lo stato dichiarato della relativa iniziativa. Alcuni contenuti sono dimostrativi e non corrispondono a servizi attivi.</p></details>
-            <details className="py-4"><summary className="cursor-pointer font-semibold">Dove posso trovare aggiornamenti?</summary><p className="mt-3 text-sm leading-6 text-slate-600">Le informazioni saranno aggiornate nelle pagine delle divisioni e in questa sezione del progetto.</p></details>
+            
+            <details className="py-4"><summary className="cursor-pointer font-semibold">Come viene comunicato lo stato dei progetti?</summary><p className="mt-3 text-sm leading-6 text-slate-600">Le pagine informative distinguono le iniziative già presenti da quelle in sviluppo o in fase di proposta. Le descrizioni vengono aggiornate quando cambiano le informazioni disponibili.</p></details>
+            <details className="py-4"><summary className="cursor-pointer font-semibold">Come posso proporre una collaborazione?</summary><p className="mt-3 text-sm leading-6 text-slate-600">Puoi consultare la pagina Contatti per conoscere il percorso informativo previsto. Al momento non è disponibile un modulo di invio operativo.</p></details>
           </div>
         </section>
 
         <section className="rounded-3xl bg-[#10243A] p-7 text-white md:flex md:items-center md:justify-between md:gap-8 md:p-9">
-          <div><h2 className="text-2xl font-bold">Esplora l’ecosistema</h2><p className="mt-2 text-slate-300">Conosci le quattro divisioni e i loro ambiti.</p></div>
-          <Link href="/divisioni" className="mt-5 inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#38D6C0] px-5 py-3 font-semibold text-[#10243A] hover:bg-teal-200 md:mt-0">Scopri le divisioni <ArrowRight size={18}/></Link>
+          <div><h2 className="text-2xl font-bold">Partecipa al confronto</h2><p className="mt-2 text-slate-300">Per informazioni generali e proposte, consulta i riferimenti disponibili nella pagina Contatti.</p></div>
+          <Link href="/contatti" className="mt-5 inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#38D6C0] px-5 py-3 font-semibold text-[#10243A] hover:bg-teal-200 md:mt-0">Vai ai contatti <ArrowRight size={18}/></Link>
         </section>
       </main>
     </div>
