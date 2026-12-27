@@ -26,7 +26,7 @@ export default function Resources() {
         </article>)}
       </div>
       <p className="text-sm text-slate-600 mt-6">La biblioteca raccoglie schede introduttive; non sono ancora disponibili corsi o download.</p>
-      <div className="mt-12"><Link href="/divisioni" className="inline-flex items-center gap-2 font-semibold text-teal-800 hover:underline">Esplora tutte le divisioni <ArrowRight size={18}/></Link></div>
+      <div className="mt-12 rounded-2xl bg-slate-100 p-6"><h2 className="text-xl font-bold">Come utilizzare questa raccolta</h2><p className="mt-2 max-w-3xl leading-7 text-slate-600">Le schede raccolgono materiali introduttivi e rimandano alle pagine di approfondimento. Prima di fare riferimento a un’iniziativa, verifica sempre la descrizione e lo stato indicato nella relativa pagina: una presentazione non equivale necessariamente a un servizio già disponibile.</p><p className="mt-3 text-sm text-slate-600">Per le comunicazioni istituzionali consulta anche <Link href="/notizie" className="font-semibold text-teal-800 underline">Notizie</Link> e <Link href="/press" className="font-semibold text-teal-800 underline">Press Center</Link>.</p></div>
     </section>
   </main>;
 }
