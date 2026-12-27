@@ -82,8 +82,8 @@ export default function Ecosystem() {
                 <p className="text-sm text-slate-600 mt-4">Rappresentazione grafica non interattiva; nessun documento reale.</p>
               </section>
               <section className="rounded-xl bg-slate-50 p-5">
-                <h3 className="text-xl font-bold mb-2">Contatti di progetto</h3>
-                <p className="text-slate-700">Contatto provvisorio: civis@example.com (segnaposto non operativo).</p>
+                <h3 className="text-xl font-bold mb-2">Stato del progetto</h3>
+                <p className="text-slate-700">CIVIS è in fase di proposta. Perimetro, modalità di accesso e canali ufficiali saranno definiti prima di un eventuale rilascio.</p>
               </section>
             </div>}
             {current.slug === "academy" && <div className="mt-8 space-y-8">
