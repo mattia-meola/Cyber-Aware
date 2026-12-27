@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { ArrowLeft, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight, Mail, MessageCircle } from "lucide-react";
 import Footer from "@/components/footer";
 
 export default function Contatti() {
@@ -15,19 +15,20 @@ export default function Contatti() {
         </div>
       </section>
 
-      <main className="mx-auto max-w-4xl px-4 py-14 md:py-20">
+      <div className="mx-auto max-w-4xl px-4 py-14 md:py-20">
         <section className="rounded-3xl border border-slate-200 bg-slate-50 p-7 md:p-9">
           <div className="flex items-center gap-3"><MessageCircle className="text-teal-700" size={26}/><h2 className="text-2xl font-bold">Canali di contatto</h2></div>
           <p className="mt-4 leading-7 text-slate-600">I recapiti ufficiali e il modulo di contatto saranno pubblicati quando saranno disponibili un indirizzo verificato, un’informativa privacy applicabile e un servizio di gestione dei messaggi effettivamente operativo.</p>
-          <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">Al momento non è attivo un modulo di invio. Non inserire o inviare dati personali tramite questa pagina. Gli indirizzi, i numeri telefonici e gli orari non verificati sono stati rimossi.</p>
+          <p className="mt-4 text-slate-600">Email di esempio (non operativa): <span className="font-medium">contatti@cyberaware.example</span></p>
+          <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">Progetto dimostrativo: i recapiti di esempio non sono operativi. Non inviare dati personali. Al momento non è attivo un modulo di invio.</p>
         </section>
 
         <section className="mt-10">
           <h2 className="text-xl font-bold">Vuoi conoscere le divisioni?</h2>
           <p className="mt-2 text-slate-600">Puoi consultare le presentazioni e lo stato dichiarato dei quattro progetti.</p>
-          <Link href="/divisioni" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#10243A] px-5 py-3 font-semibold text-white hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"><ArrowLeft size={18}/> Esplora le divisioni</Link>
+          <Link href="/divisioni" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#10243A] px-5 py-3 font-semibold text-white hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"><ArrowRight size={18}/> Esplora le divisioni</Link>
         </section>
-      </main>
+      </div>
       <Footer/>
     </div>
   );
