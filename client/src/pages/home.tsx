@@ -1,13 +1,13 @@
 import { Link } from "wouter";
-import { ArrowRight, Layers, BookOpen, FileText, Users, Building2, GraduationCap } from "lucide-react";
+import { ArrowRight, Layers, BookOpen, FileText, Users, Building2, GraduationCap, Compass, FileCheck, BookOpenCheck, Sparkles } from "lucide-react";
 import HeroSection from "@/components/hero-section";
 import Footer from "@/components/footer";
 
 const divisions = [
-  { name: "MOSAIC", path: "/divisioni/mosaic", label: "Intelligence", description: "Un progetto dedicato alla conoscenza e all’interpretazione delle informazioni." },
-  { name: "CIVIS", path: "/divisioni/civis", label: "Assistenza documentale", description: "Un punto di riferimento per orientarsi tra informazioni e documentazione." },
-  { name: "CyberAware Academy", path: "/divisioni/academy", label: "Formazione", description: "Un percorso di apprendimento per sviluppare conoscenze e competenze digitali." },
-  { name: "CyberAware Kids", path: "/divisioni/kids", label: "Educazione", description: "Contenuti educativi pensati per i più giovani e per chi li accompagna." },
+  { icon: Compass, name: "MOSAIC", path: "/divisioni/mosaic", label: "Intelligence", description: "Un progetto dedicato alla conoscenza e all’interpretazione delle informazioni." },
+  { icon: FileCheck, name: "CIVIS", path: "/divisioni/civis", label: "Assistenza documentale", description: "Un punto di riferimento per orientarsi tra informazioni e documentazione." },
+  { icon: BookOpenCheck, name: "CyberAware Academy", path: "/divisioni/academy", label: "Formazione", description: "Un percorso di apprendimento per sviluppare conoscenze e competenze digitali." },
+  { icon: Sparkles, name: "CyberAware Kids", path: "/divisioni/kids", label: "Educazione", description: "Contenuti educativi pensati per i più giovani e per chi li accompagna." },
 ];
 const areas = [
   { icon: Layers, title: "Intelligence", description: "Organizzare informazioni e contesto per favorire una lettura consapevole." },
@@ -46,7 +46,7 @@ export default function Home() {
         <p className="mt-3 max-w-2xl text-slate-600">Esplora i progetti e scopri i rispettivi ambiti di riferimento.</p>
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           {divisions.map(d => <article key={d.path} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
-            <p className="text-sm font-semibold uppercase tracking-wider text-teal-700">{d.label}</p>
+            <div className="mb-5 flex items-center justify-between"><span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#10243A] text-[#38D6C0]"><d.icon size={26} aria-hidden="true"/></span><span className="text-sm font-semibold uppercase tracking-wider text-teal-700">{d.label}</span></div>
             <h3 className="mt-2 text-2xl font-bold">{d.name}</h3>
             <p className="mb-5 mt-3 flex-1 leading-7 text-slate-600">{d.description}</p>
             <Link href={d.path} className="inline-flex items-center gap-2 self-start font-semibold text-teal-800 underline">Esplora {d.name} <ArrowRight size={18}/></Link>
