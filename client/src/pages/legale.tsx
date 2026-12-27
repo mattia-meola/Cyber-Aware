@@ -43,6 +43,11 @@ export default function Legale({ tipo }: { tipo: string }) {
           <strong>Pagina dimostrativa — dati fittizi.</strong> Questa pagina non costituisce un documento legale definitivo.
         </aside>
         {pagina.paragrafi.map((p) => <p key={p} className="mb-5 leading-7">{p}</p>)}
+        <section className="mb-8 rounded-2xl border border-slate-200 bg-white p-5">
+          <h2 className="text-lg font-bold">Come leggere questa pagina</h2>
+          <p className="mt-2 leading-7 text-slate-600">I testi hanno finalità esclusivamente illustrative e mostrano la struttura delle informazioni che potranno essere pubblicate in futuro. Non descrivono necessariamente processi, strumenti o trattamenti già attivi.</p>
+          <p className="mt-3 leading-7 text-slate-600">Prima di utilizzare queste pagine come documentazione ufficiale, ogni informazione dovrà essere completata, verificata e approvata sulla base dell’organizzazione e delle attività effettivamente esistenti.</p>
+        </section>
         <h2 className="mb-3 mt-8 text-xl font-bold">Dati societari di esempio</h2>
         <dl className="space-y-2 rounded-xl border bg-white p-5">
           <div><dt className="font-semibold">Ragione sociale</dt><dd>{dati.ragioneSociale}</dd></div>
