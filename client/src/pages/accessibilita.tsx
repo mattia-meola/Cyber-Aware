@@ -13,6 +13,11 @@ export default function Accessibilita() {
           <li>Layout adattabile a schermi di dimensioni diverse.</li>
           <li>Descrizioni testuali per le immagini informative.</li>
         </ul>
+        <h2 className="mb-3 text-xl font-bold">Indicazioni per la navigazione</h2>
+        <p className="mb-4 leading-7">Le pagine sono organizzate in sezioni con titoli descrittivi e collegamenti testuali. Quando disponibile, il menu consente di raggiungere le principali aree del sito; i collegamenti interni permettono di consultare le informazioni correlate senza dover ripercorrere l’intera pagina.</p>
+        <p className="mb-6 leading-7">Per un’esperienza più agevole, è possibile utilizzare i titoli per individuare rapidamente gli argomenti e i collegamenti per passare alle pagine di approfondimento. La resa può variare in base al dispositivo, al browser e alle tecnologie assistive utilizzate.</p>
+        <h2 className="mb-3 text-xl font-bold">Miglioramento continuo</h2>
+        <p className="mb-6 leading-7">L’accessibilità è considerata un criterio da integrare nelle attività editoriali e di progettazione, non un controllo da svolgere soltanto alla fine. Le segnalazioni e le verifiche future potranno contribuire a individuare contenuti poco chiari, percorsi difficili da completare o elementi da rendere più leggibili.</p>
         <h2 className="mb-3 text-xl font-bold">Stato delle verifiche</h2>
         <p className="mb-6 leading-7">Il sito è un progetto dimostrativo. Non è stata ancora attestata la conformità alle linee guida WCAG. Le verifiche manuali e con tecnologie assistive dovranno essere completate prima della pubblicazione definitiva.</p>
         <h2 className="mb-3 text-xl font-bold">Segnalazioni</h2>
