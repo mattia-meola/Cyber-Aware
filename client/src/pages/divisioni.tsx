@@ -53,6 +53,39 @@ export default function Ecosystem() {
                 <p className="text-slate-700">Ambito: intelligence B2B. Destinatari: aziende e organizzazioni. Stato: piattaforma esistente.</p>
               </section>
             </div>}
+            {current.slug === "civis" && <div className="mt-8 space-y-8">
+              <section>
+                <h3 className="text-xl font-bold mb-3">Documenti più comprensibili</h3>
+                <p className="text-slate-700 max-w-3xl">CIVIS è un progetto pensato per accompagnare i cittadini nella lettura e nell’organizzazione dei documenti quotidiani. L’obiettivo è rendere le informazioni più accessibili, senza sostituire i canali ufficiali o la consulenza professionale.</p>
+              </section>
+              <section>
+                <h3 className="text-xl font-bold mb-3">Scenari di utilizzo</h3>
+                <div className="grid gap-4 md:grid-cols-3">
+                  {[
+                    ["Comunicazioni", "Un cittadino vuole orientarsi tra i contenuti di una comunicazione ricevuta."],
+                    ["Scadenze", "Una famiglia desidera organizzare le date indicate nei propri documenti."],
+                    ["Archivio personale", "Un utente vuole tenere ordinati i documenti relativi alle proprie pratiche."]
+                  ].map(([title, desc]) => <div key={title} className="rounded-xl border border-slate-200 p-5"><h4 className="font-semibold mb-2">{title}</h4><p className="text-slate-600">{desc}</p></div>)}
+                </div>
+                <p className="text-sm text-slate-500 mt-3">Scenari ipotetici di un progetto in fase di proposta.</p>
+              </section>
+              <section className="rounded-2xl border border-blue-200 bg-blue-50 p-6">
+                <p className="text-xs font-semibold uppercase tracking-widest text-blue-700">Demo · dati simulati</p>
+                <h3 className="text-xl font-bold mt-2 mb-4">Archivio dimostrativo</h3>
+                <div className="space-y-3">
+                  {[
+                    ["Comunicazione di esempio", "Documento illustrativo"],
+                    ["Promemoria pratica", "Scadenza simulata: 15 giugno"],
+                    ["Modulo dimostrativo", "Bozza di esempio"]
+                  ].map(([title, desc]) => <div key={title} className="rounded-xl bg-white border border-blue-100 p-4 flex items-center gap-3"><FileText size={22} className="text-blue-700 shrink-0"/><div><p className="font-semibold">{title}</p><p className="text-sm text-slate-600">{desc}</p></div></div>)}
+                </div>
+                <p className="text-sm text-slate-600 mt-4">Rappresentazione grafica non interattiva; nessun documento reale.</p>
+              </section>
+              <section className="rounded-xl bg-slate-50 p-5">
+                <h3 className="text-xl font-bold mb-2">Contatti di progetto</h3>
+                <p className="text-slate-700">Contatto provvisorio: civis@example.com (segnaposto non operativo).</p>
+              </section>
+            </div>}
             <p className="mt-6 font-semibold" style={{color: current.color}}>Stato: {current.status}</p>
             <h3 className="text-xl font-bold mt-8 mb-3">Esplora anche</h3>
             <div className="flex flex-wrap gap-3">
