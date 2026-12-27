@@ -25,7 +25,7 @@ const Navbar = () => {
   const links = [
     ["/progetto", "Il progetto"], ["/divisioni", "Divisioni"], ["/minacce", t("threats")],
     ["/sicurezza", t("security")], ["/risorse", t("resources")], ["/notizie", t("news")],
-    ["/contatti", t("contacts")], ["/profilo", t("profile")], ["/login", t("login")], ["/signup", t("signup")]
+    ["/contatti", t("contacts")], ["/press", "Press Center"], ["/profilo", t("profile")], ["/login", t("login")], ["/signup", t("signup")]
   ];
   const active = (href: string) => location === href || (href === "/divisioni" && location.startsWith("/divisioni/"));
   return <nav ref={root} className="ca-header sticky top-0 z-40" aria-label={t("navigation")}>
