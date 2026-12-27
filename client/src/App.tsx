@@ -20,6 +20,7 @@ import Profilo from "@/pages/profilo";
 import Contatti from "@/pages/contatti";
 import Notizie from "@/pages/notizie";
 import Legale from "@/pages/legale";
+import Accessibilita from "@/pages/accessibilita";
 
 function Router() {
   return (
@@ -36,6 +37,7 @@ function Router() {
       <Route path="/signup" component={Signup} />
       <Route path="/profilo" component={Profilo} />
       <Route path="/contatti" component={Contatti} />
+      <Route path="/accessibilita" component={Accessibilita} />
       <Route path="/privacy">{() => <Legale tipo="privacy" />}</Route>
       <Route path="/cookie">{() => <Legale tipo="cookie" />}</Route>
       <Route path="/note-legali">{() => <Legale tipo="note" />}</Route>
