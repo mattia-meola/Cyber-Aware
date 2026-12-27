@@ -1,6 +1,5 @@
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
-import BrandMark from "./brand-mark";
 
 export default function HeroSection() {
   return (
@@ -16,14 +15,20 @@ export default function HeroSection() {
             <Link href="/progetto" className="inline-flex items-center rounded-xl border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Il progetto</Link>
           </div>
         </div>
-        <div aria-hidden="true" className="relative mx-auto hidden aspect-square w-full max-w-sm lg:block">
-          <div className="absolute inset-0 rounded-full border border-teal-300/20"/>
-          <div className="absolute inset-[12%] rounded-full border border-teal-300/30"/>
-          <div className="absolute inset-[25%] rounded-full border border-teal-300/40 bg-[#10243A]"/>
-          <div className="absolute inset-[34%] flex items-center justify-center"><BrandMark className="h-full w-full"/></div>
-          {["MOSAIC", "CIVIS", "Academy", "Kids"].map((name,i) => <span key={name} className={["absolute left-1/2 top-0 -translate-x-1/2","absolute right-0 top-1/2 -translate-y-1/2","absolute bottom-0 left-1/2 -translate-x-1/2","absolute left-0 top-1/2 -translate-y-1/2"][i] + " rounded-full border border-teal-300/30 bg-[#10243A] px-3 py-1 text-xs font-semibold text-[#38D6C0]"}>{name}</span>)}
+        <div aria-hidden="true" className="relative w-full overflow-hidden rounded-2xl border border-sky-300/20 bg-[#10243A]">
+          <svg viewBox="0 0 480 340" className="block h-auto w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="hero-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+                <path d="M 48 0 H 0 V 48" fill="none" stroke="#78b8e9" strokeOpacity=".18" strokeWidth="1.5"/>
+              </pattern>
+            </defs>
+            <rect width="480" height="340" fill="url(#hero-grid)"/>
+            <g stroke="#70baff" strokeWidth="2" strokeOpacity=".8">
+              <path d="M 30 205 L 100 90 L 180 170 L 245 75 L 325 170 L 400 80 L 455 145 L 325 170 L 405 260 M 30 205 L 115 270 L 180 170 L 245 280 L 325 170 M 100 90 L 115 270 M 245 75 L 245 280"/>
+            </g>
+            {[[30,205],[100,90],[180,170],[245,75],[325,170],[400,80],[455,145],[115,270],[245,280],[405,260]].map(([x,y]) => <g key={x}>
+              <circle cx={x} cy={y} r="15" fill="#55adff" opacity=".19"/>
+              <circle cx={x} cy={y} r="6" fill="#91d2ff"/>
+            </g>)}
+          </svg>
         </div>
-      </div>
-    </section>
-  );
-}
