@@ -49,6 +49,11 @@ export const LanguageProvider = ({ children }: LanguageProviderProps) => {
   // Stato per le traduzioni
   const [translations, setTranslations] = useState<Record<string, string>>(translationMap.it);
 
+  // Mantiene coerente la lingua dichiarata nel documento con quella selezionata.
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
   // Aggiorna le traduzioni quando cambia la lingua
   useEffect(() => {
     setTranslations(translationMap[language] || translationMap.it);
