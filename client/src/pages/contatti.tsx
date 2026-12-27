@@ -2,8 +2,8 @@ import { Link } from "wouter";
 import { ArrowRight, Mail, MessageCircle, Newspaper, Handshake, Compass, Info } from "lucide-react";
 
 const topics = [
-  { icon: Info, number: "01", title: "Informazioni sul progetto", text: "Per conoscere l’ecosistema, le sue finalità e la struttura delle quattro divisioni.", href: "/progetto", action: "Scopri il progetto" },
-  { icon: Handshake, number: "02", title: "Collaborazioni", text: "Per manifestare interesse verso iniziative comuni, partnership o occasioni di confronto.", href: "/divisioni", action: "Esplora le divisioni" },
+  { icon: Info, number: "01", title: "Informazioni sul progetto", text: "Per conoscere le finalità e l’impostazione generale del progetto.", href: "/progetto", action: "Scopri il progetto" },
+  { icon: Handshake, number: "02", title: "Collaborazioni", text: "Per manifestare interesse verso iniziative comuni, partnership o occasioni di confronto.", href: "/progetto", action: "Consulta il progetto" },
   { icon: Newspaper, number: "03", title: "Stampa e comunicazione", text: "Per richieste editoriali, interviste e informazioni istituzionali.", href: "/press", action: "Visita il Press Center" },
 ];
 
@@ -73,9 +73,9 @@ export default function Contatti() {
           <div>
             <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-[#38D6C0]"><Compass size={17}/> Continua a esplorare</div>
             <h2 className="mt-3 text-2xl font-bold md:text-3xl">Conosci meglio CyberAware</h2>
-            <p className="mt-3 max-w-xl leading-7 text-slate-300">Scopri la visione comune e le iniziative che compongono l’ecosistema.</p>
+            <p className="mt-3 max-w-xl leading-7 text-slate-300">Consulta la presentazione istituzionale e le informazioni generali.</p>
           </div>
-          <Link href="/divisioni" className="mt-6 inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#38D6C0] px-5 py-3 font-semibold text-[#10243A] transition hover:bg-teal-200 md:mt-0">Esplora le divisioni <ArrowRight size={18}/></Link>
+          <Link href="/progetto" className="mt-6 inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#38D6C0] px-5 py-3 font-semibold text-[#10243A] transition hover:bg-teal-200 md:mt-0">Il progetto <ArrowRight size={18}/></Link>
         </section>
       </main>
     </div>
