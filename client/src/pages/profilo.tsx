@@ -9,8 +9,6 @@ import { apiRequest } from '@/lib/queryClient';
 import { useToast } from '@/hooks/use-toast';
 import { fadeIn } from '@/lib/animations';
 import { useLocation } from 'wouter';
-import Footer from '@/components/footer';
-
 // Schema per l'aggiornamento del profilo
 const profileSchema = z.object({
   fullName: z.string().min(1, "Il nome completo è obbligatorio"),
@@ -516,7 +514,6 @@ export default function Profilo() {
         </div>
       </div>
 
-      <Footer />
     </div>
   );
 }
