@@ -1,8 +1,6 @@
 import { Link } from "wouter";
 import { ArrowRight, Layers, BookOpen, FileText, Users, Building2, GraduationCap, Compass, FileCheck, BookOpenCheck, Sparkles } from "lucide-react";
 import HeroSection from "@/components/hero-section";
-import Footer from "@/components/footer";
-
 const divisions = [
   { icon: Compass, name: "MOSAIC", path: "/divisioni/mosaic", label: "Intelligence", description: "Un progetto dedicato alla conoscenza e all’interpretazione delle informazioni." },
   { icon: FileCheck, name: "CIVIS", path: "/divisioni/civis", label: "Assistenza documentale", description: "Un punto di riferimento per orientarsi tra informazioni e documentazione." },
@@ -92,7 +90,6 @@ export default function Home() {
         <p className="mt-3 text-slate-200">Approfondisci il progetto o consulta la pagina dei contatti.</p>
         <div className="mt-6 flex flex-wrap gap-4"><Link href="/progetto" className="inline-flex items-center gap-2 rounded-xl bg-[#38D6C0] px-5 py-3 font-semibold text-[#10243A]">Il progetto <ArrowRight size={18}/></Link><Link href="/contatti" className="inline-flex items-center rounded-xl border border-white/40 px-5 py-3 font-semibold">Contatti</Link></div>
       </div></section>
-      <Footer />
     </div>
   );
 }
