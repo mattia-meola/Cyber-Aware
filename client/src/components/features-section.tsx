@@ -1,87 +1,33 @@
-import { Shield, Users, BookOpen, Bell, Lock, Zap } from 'lucide-react';
-import { motion } from 'framer-motion';
-import { fadeIn, staggerChildren } from '@/lib/animations';
+import { Link } from "wouter";
+import { ArrowRight, Layers, FileText, GraduationCap, Sparkles } from "lucide-react";
 
-// Componente per singola feature card
-const FeatureCard = ({ icon: Icon, title, description }: { 
-  icon: React.ElementType, 
-  title: string, 
-  description: string 
-}) => {
-  return (
-    <motion.div 
-      className="bg-white p-6 rounded-lg shadow-md border border-gray-100"
-      variants={fadeIn}
-    >
-      <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 mb-4">
-        <Icon size={24} />
-      </div>
-      <h3 className="text-xl font-semibold mb-2 text-gray-800">{title}</h3>
-      <p className="text-gray-600">{description}</p>
-    </motion.div>
-  );
-};
+const areas = [
+  { slug: "mosaic", title: "MOSAIC", label: "Intelligence B2B", description: "La piattaforma dell'ecosistema dedicata alle organizzazioni e alla lettura strutturata delle informazioni.", icon: Layers, color: "#007d78" },
+  { slug: "civis", title: "CIVIS", label: "Assistenza documentale", description: "Un progetto per aiutare i cittadini a comprendere e organizzare i documenti quotidiani.", icon: FileText, color: "#2563eb" },
+  { slug: "academy", title: "CyberAware Academy", label: "Formazione professionale", description: "Percorsi e contenuti per lo sviluppo delle competenze professionali.", icon: GraduationCap, color: "#7c3aed" },
+  { slug: "kids", title: "CyberAware Kids", label: "Educazione e gioco", description: "Apprendimento, curiosità e consapevolezza attraverso attività ludiche e creative.", icon: Sparkles, color: "#b45309" }
+];
 
 export default function FeaturesSection() {
-  const features = [
-    {
-      icon: Shield,
-      title: "Protezione dalle Minacce",
-      description: "Scopri le più recenti minacce informatiche e come proteggerti efficacemente."
-    },
-    {
-      icon: Users,
-      title: "Community Attiva",
-      description: "Unisciti alla nostra community per condividere esperienze e consigli sulla sicurezza."
-    },
-    {
-      icon: BookOpen,
-      title: "Risorse Educative",
-      description: "Accedi a guide, tutorial e corsi per migliorare le tue competenze di cybersecurity."
-    },
-    {
-      icon: Bell,
-      title: "Avvisi di Sicurezza",
-      description: "Ricevi notifiche tempestive su nuove vulnerabilità e minacce emergenti."
-    },
-    {
-      icon: Lock,
-      title: "Privacy Garantita",
-      description: "Impara a proteggere la tua privacy online con strumenti e pratiche efficaci."
-    },
-    {
-      icon: Zap,
-      title: "Strumenti Interattivi",
-      description: "Utilizza i nostri strumenti interattivi per valutare e migliorare la tua sicurezza."
-    }
-  ];
-
   return (
-    <section className="py-16 bg-gray-50">
-      <div className="container mx-auto px-4">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-3xl font-bold mb-4 text-gray-900">Caratteristiche Principali</h2>
-          <p className="text-lg text-gray-600">
-            Cyber Aware offre strumenti e risorse complete per migliorare la tua sicurezza digitale
-          </p>
+    <section className="py-16 md:py-20 bg-slate-50 text-slate-900">
+      <div className="max-w-6xl mx-auto px-4">
+        <div className="max-w-2xl mb-10">
+          <p className="text-sm font-semibold uppercase tracking-widest text-teal-700">Aree di attività</p>
+          <h2 className="text-3xl md:text-4xl font-bold mt-3 mb-4">Caratteristiche principali</h2>
+          <p className="text-lg text-slate-600">Quattro aree complementari, dalla intelligence per le organizzazioni all'educazione e all'assistenza documentale.</p>
         </div>
-
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-          variants={staggerChildren}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          {features.map((feature, index) => (
-            <FeatureCard 
-              key={index}
-              icon={feature.icon}
-              title={feature.title}
-              description={feature.description}
-            />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {areas.map(({slug, title, label, description, icon: Icon, color}) => (
+            <Link key={slug} href={`/divisioni/${slug}`} className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-700">
+              <span className="flex items-center justify-center w-12 h-12 rounded-xl bg-slate-100 mb-5" style={{color}}><Icon size={25}/></span>
+              <p className="text-sm font-semibold" style={{color}}>{label}</p>
+              <h3 className="text-xl font-bold mt-1 mb-3">{title}</h3>
+              <p className="text-slate-600 mb-5">{description}</p>
+              <span className="inline-flex items-center gap-2 font-semibold mt-auto" style={{color}}>Scopri la divisione <ArrowRight size={17}/></span>
+            </Link>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
