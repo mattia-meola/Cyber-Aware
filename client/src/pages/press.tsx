@@ -37,8 +37,8 @@ export default function PressCenter() {
         <aside className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm md:p-9">
           <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 text-teal-800"><Building2 size={25}/></div>
           <h2 className="mb-3 text-xl font-bold">Informazioni per la stampa</h2>
-          <p className="mb-6 leading-relaxed text-slate-600">Le richieste vengono gestite attraverso il canale generale di contatto. Indica la testata o l’organizzazione di riferimento, l’argomento e le eventuali scadenze editoriali.</p>
-          <Link href="/contatti" className="inline-flex items-center gap-2 rounded-xl bg-[#10243a] px-4 py-3 font-semibold text-white hover:bg-[#194456]">Invia una richiesta <Mail size={17}/></Link>
+          <p className="mb-6 leading-relaxed text-slate-600">Per preparare una futura richiesta, sarà utile indicare la testata o l’organizzazione di riferimento, l’argomento e le eventuali scadenze editoriali. Al momento non è disponibile un canale operativo per l’invio.</p>
+          <Link href="/contatti" className="inline-flex items-center gap-2 rounded-xl bg-[#10243a] px-4 py-3 font-semibold text-white hover:bg-[#194456]">Vai ai contatti <Mail size={17}/></Link>
         </aside>
       </div>
     </section>
