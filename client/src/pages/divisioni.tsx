@@ -13,17 +13,17 @@ export default function Ecosystem() {
   const current = matched ? divisions.find(d => d.slug === params?.slug) : undefined;
   return (
     <div className="bg-slate-50 text-slate-900 min-h-screen">
-      <section className="bg-gradient-to-br from-blue-950 to-blue-700 text-white py-16 px-4">
+      <section className="bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950 text-white py-16 px-4">
         <div className="max-w-6xl mx-auto">
-          <Link href={current ? "/divisioni" : "/"} className="inline-flex items-center gap-2 text-blue-100 mb-6 hover:underline"><ArrowLeft size={18}/>{current ? "Tutte le divisioni" : "Home"}</Link>
-          <p className="uppercase tracking-widest text-sm font-semibold text-blue-200 mb-3">CyberAware · Ecosistema</p>
+          <Link href={current ? "/divisioni" : "/"} className="inline-flex items-center gap-2 text-slate-200 mb-6 hover:underline"><ArrowLeft size={18}/>{current ? "Tutte le divisioni" : "Home"}</Link>
+          <p className="uppercase tracking-widest text-sm font-semibold text-teal-300 mb-3">CyberAware · Ecosistema</p>
           <h1 className="text-4xl md:text-6xl font-bold mb-4">{current?.name ?? (matched ? "Divisione non trovata" : "Le divisioni CyberAware")}</h1>
-          <p className="text-lg md:text-xl max-w-3xl text-blue-100">{current?.description ?? (matched ? "La divisione richiesta non è disponibile." : "Quattro divisioni, un'unica identità: intelligence, assistenza documentale e formazione.")}</p>
+          <p className="text-lg md:text-xl max-w-3xl text-slate-200">{current?.description ?? (matched ? "La divisione richiesta non è disponibile." : "Quattro divisioni, un'unica identità: intelligence, assistenza documentale e formazione.")}</p>
         </div>
       </section>
       <main className="max-w-6xl mx-auto px-4 py-12">
         {current ? (
-          <section className="bg-white rounded-2xl border p-8">
+          <section className="bg-white rounded-3xl border border-slate-200 shadow-sm p-8 md:p-12">
             <current.icon size={36} color={current.color}/>
             <p className="mt-4 font-semibold" style={{color: current.color}}>{current.label}</p>
             <h2 className="text-2xl font-bold my-3">Il progetto</h2>
@@ -33,7 +33,7 @@ export default function Ecosystem() {
           </section>
         ) : !matched ? (
           <div className="grid gap-6 md:grid-cols-2">
-            {divisions.map(d => <Link key={d.slug} href={`/divisioni/${d.slug}`} className="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-md focus-visible:outline focus-visible:outline-2" style={{borderTop: `4px solid ${d.color}`}}>
+            {divisions.map(d => <Link key={d.slug} href={`/divisioni/${d.slug}`} className="bg-white rounded-3xl border border-slate-200 p-7 shadow-sm hover:shadow-lg transition-shadow focus-visible:outline focus-visible:outline-2" style={{borderTop: `4px solid ${d.color}`}}>
               <d.icon size={32} color={d.color}/>
               <p className="mt-4 text-sm font-semibold" style={{color:d.color}}>{d.label}</p>
               <h2 className="text-2xl font-bold mt-1">{d.name}</h2>
