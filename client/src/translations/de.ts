@@ -121,6 +121,18 @@ const translations: Record<string, string> = {
   'cancel': 'Abbrechen',
   'close': 'Schließen',
   'menu': 'Menü',
+
+  // Institutionelle Benutzeroberfläche
+  'nav.project': 'Das Projekt', 'nav.divisions': 'Bereiche', 'nav.press': 'Pressebereich',
+  'nav.all_divisions': 'Alle Bereiche', 'nav.home': 'Startseite',
+  'footer.explore': 'Entdecken', 'footer.learn_more': 'Mehr erfahren',
+  'footer.divisions': 'Unsere Bereiche', 'footer.homepage': 'Startseite',
+  'footer.project': 'Das Projekt', 'footer.accessibility': 'Barrierefreiheit',
+  'footer.description': 'Eine Gruppe von Projekten mit unterschiedlichen Identitäten und Zielgruppen, vereint durch eine gemeinsame Vision.',
+  'footer.privacy_policy': 'Datenschutzerklärung', 'footer.cookie_policy': 'Cookie-Richtlinie',
+  'footer.legal_notes': 'Rechtliche Hinweise', 'footer.copyright': 'Alle Rechte vorbehalten.',
+  'language.label': 'Sprache auswählen',
+
 };
 
 export default translations;
