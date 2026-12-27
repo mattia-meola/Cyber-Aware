@@ -44,6 +44,18 @@ export default function Contatti() {
           </div>
         </section>
 
+        <section className="mt-14 rounded-3xl bg-slate-50 p-7 md:p-9">
+          <p className="text-sm font-bold uppercase tracking-widest text-teal-700">Prima di scriverci</p>
+          <h2 className="mt-2 text-2xl font-bold">Come preparare una richiesta chiara</h2>
+          <p className="mt-3 max-w-3xl leading-7 text-slate-600">Quando sarà attivato un canale ufficiale, una richiesta ben organizzata potrà aiutarci a individuare più facilmente l’argomento e il contesto. È utile indicare la pagina o l’iniziativa a cui ci si riferisce, spiegare brevemente il motivo del contatto e specificare se esiste una scadenza.</p>
+          <ul className="mt-5 grid gap-3 text-sm leading-6 text-slate-700 sm:grid-cols-3">
+            <li className="rounded-xl bg-white p-4"><strong className="block">Contesto</strong>La pagina o il progetto di riferimento.</li>
+            <li className="rounded-xl bg-white p-4"><strong className="block">Obiettivo</strong>L’informazione o il confronto che si desidera avviare.</li>
+            <li className="rounded-xl bg-white p-4"><strong className="block">Tempistiche</strong>Eventuali date utili, se pertinenti.</li>
+          </ul>
+          <p className="mt-4 text-sm text-slate-500">Queste indicazioni sono orientative: al momento non è disponibile un modulo per l’invio delle richieste.</p>
+        </section>
+
         <section className="mt-14 grid gap-8 border-t border-slate-200 pt-12 md:grid-cols-[1fr_0.85fr] md:pt-16">
           <div>
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#10243A] text-[#38D6C0]"><MessageCircle size={24}/></div>
