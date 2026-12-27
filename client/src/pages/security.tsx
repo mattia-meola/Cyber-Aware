@@ -3,7 +3,6 @@ import { Lock, AlertTriangle, ExternalLink } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { fadeIn, staggerChildren } from '@/lib/animations';
 import { Resource } from '@shared/schema';
-import Footer from '@/components/footer';
 import { useLanguage } from '../contexts/LanguageContext';
 
 export default function Security() {
@@ -168,7 +167,6 @@ export default function Security() {
         </div>
       </div>
 
-      <Footer />
     </div>
   );
 }
