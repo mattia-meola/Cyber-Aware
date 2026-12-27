@@ -3,7 +3,6 @@ import { Shield, AlertTriangle, Zap } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { fadeIn, staggerChildren } from '@/lib/animations';
 import { Resource } from '@shared/schema';
-import Footer from '@/components/footer';
 import { useLanguage } from '../contexts/LanguageContext';
 
 export default function Threats() {
@@ -148,7 +147,6 @@ export default function Threats() {
         </div>
       </div>
 
-      <Footer />
     </div>
   );
 }
