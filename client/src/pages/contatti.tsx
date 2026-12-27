@@ -1,7 +1,5 @@
 import { Link } from "wouter";
 import { ArrowRight, Mail, MessageCircle } from "lucide-react";
-import Footer from "@/components/footer";
-
 export default function Contatti() {
   return (
     <div className="min-h-screen bg-white text-slate-900">
@@ -29,7 +27,6 @@ export default function Contatti() {
           <Link href="/divisioni" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#10243A] px-5 py-3 font-semibold text-white hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"><ArrowRight size={18}/> Esplora le divisioni</Link>
         </section>
       </div>
-      <Footer/>
     </div>
   );
 }
