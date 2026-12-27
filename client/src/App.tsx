@@ -61,7 +61,7 @@ const divisionNames: Record<string, string> = {
 
 function PageContext() {
   const [location] = useLocation();
-  const path = location.replace(/\\/$/, "") || "/";
+  const path = (location.endsWith("/") ? location.slice(0, -1) : location) || "/";
   const division = path.startsWith("/divisioni/") ? divisionNames[path.split("/")[2]] : undefined;
   const name = division || pageNames[path] || (path === "/" ? "Home" : "Pagina non trovata");
   React.useEffect(() => {
