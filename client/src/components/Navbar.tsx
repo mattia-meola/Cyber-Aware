@@ -106,6 +106,11 @@ const Navbar = () => {
                   </div>
                 </Link>
                 
+                <Link href="/progetto" onClick={closeSidebar} aria-current={location === '/progetto' ? 'page' : undefined}>
+                  <div className={`flex items-center px-4 py-2 rounded-lg cursor-pointer ${location === '/progetto' ? 'bg-teal-50 text-teal-800 font-semibold' : 'text-gray-700 hover:bg-blue-50 hover:text-blue-700'}`}>
+                    <span className="mr-3 inline-block h-5 w-5 text-center">◎</span><span>Il progetto</span>
+                  </div>
+                </Link>
                 <Link href="/divisioni" onClick={closeSidebar} aria-current={location === '/divisioni' ? 'page' : undefined}>
                   <div className={`flex items-center px-4 py-2 rounded-lg cursor-pointer ${location === '/divisioni' ? 'bg-teal-50 text-teal-800 font-semibold' : 'text-gray-700 hover:bg-blue-50 hover:text-blue-700'}`}><BookOpen className="mr-3 h-5 w-5"/><span>Divisioni CyberAware</span></div>
                 </Link>
