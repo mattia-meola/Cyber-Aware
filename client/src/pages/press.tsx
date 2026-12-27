@@ -44,6 +44,18 @@ export default function PressCenter() {
       </div>
     </section>
 
+    <section className="mx-auto max-w-6xl px-4 pb-14 md:pb-16">
+      <div className="rounded-3xl border border-slate-200 bg-white p-7 md:p-9">
+        <p className="mb-3 text-sm font-bold uppercase tracking-widest text-teal-700">Per redazioni e autori</p>
+        <h2 className="mb-4 text-2xl font-bold md:text-3xl">Un riferimento chiaro per raccontare il progetto</h2>
+        <p className="max-w-3xl leading-relaxed text-slate-600">Per presentare CyberAware in modo accurato è utile distinguere la cornice generale dalle singole iniziative. Le divisioni hanno destinatari e livelli di sviluppo differenti: la pagina del progetto offre una panoramica, mentre le schede dedicate descrivono i rispettivi ambiti e lo stato dichiarato.</p>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="rounded-2xl bg-slate-50 p-5"><h3 className="font-bold">Informazioni da contestualizzare</h3><p className="mt-2 text-sm leading-6 text-slate-600">Nome dell’iniziativa, pubblico a cui si rivolge e stato di avanzamento indicato sul sito.</p></div>
+          <div className="rounded-2xl bg-slate-50 p-5"><h3 className="font-bold">Materiali editoriali</h3><p className="mt-2 text-sm leading-6 text-slate-600">Eventuali schede, immagini e dichiarazioni saranno pubblicate quando disponibili e autorizzate.</p></div>
+        </div>
+      </div>
+    </section>
+
     <section className="border-y border-slate-200 bg-white">
       <div className="mx-auto max-w-6xl px-4 py-14 md:py-16">
         <p className="mb-3 text-sm font-bold uppercase tracking-widest text-teal-700">Come possiamo aiutarti</p>
