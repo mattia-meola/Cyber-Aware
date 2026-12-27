@@ -1,5 +1,4 @@
 import Ecosystem from "@/pages/divisioni";
-import { useState } from "react";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { useHashLocation } from "wouter/use-hash-location";
 import { queryClient } from "./lib/queryClient";
@@ -8,8 +7,6 @@ import { Toaster } from "@/components/ui/toaster";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import Navbar from "@/components/Navbar";
-import Sidebar from "@/components/Sidebar";
-import { User } from "lucide-react";
 import { LanguageProvider } from "./contexts/LanguageContext";
 
 // Importo tutti i componenti delle pagine
@@ -42,32 +39,18 @@ function Router() {
 }
 
 function App() {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  
-  const openSidebar = () => setIsSidebarOpen(true);
-  const closeSidebar = () => setIsSidebarOpen(false);
-  
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
         <div className="flex flex-col min-h-screen">
           <header>
             <Navbar />
-            {/* Icona utente per aprire la sidebar */}
-            <button 
-              onClick={openSidebar}
-              className="fixed top-4 right-4 z-40 bg-blue-600 text-white rounded-full p-2 shadow-md hover:bg-blue-700 transition-colors"
-              aria-label="Menu utente"
-            >
-              <User size={20} />
-            </button>
           </header>
           
           <main className="flex-grow">
             <Router />
           </main>
           
-          <Sidebar isOpen={isSidebarOpen} onClose={closeSidebar} />
           <Toaster />
         </div>
       </LanguageProvider>
