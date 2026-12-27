@@ -18,8 +18,8 @@ export default function Contatti() {
           <h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight md:text-6xl">Ogni progetto inizia da una conversazione.</h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200">Per informazioni su CyberAware, proposte di collaborazione o richieste editoriali, qui trovi il percorso più adatto.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#canali" className="inline-flex items-center gap-2 rounded-xl bg-[#38D6C0] px-5 py-3 font-semibold text-[#10243A] transition hover:bg-teal-200">Scegli un argomento <ArrowRight size={18}/></a>
-            <Link href="/press" className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 font-semibold text-white transition hover:bg-white/10">Press Center</Link>
+            <a href="#canali" className="inline-flex items-center gap-2 rounded-xl bg-[#38D6C0] px-5 py-3 font-semibold text-[#10243A] transition hover:bg-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Scegli un argomento <ArrowRight size={18} aria-hidden="true"/></a>
+            <Link href="/press" className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 font-semibold text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Press Center</Link>
           </div>
         </div>
       </section>
@@ -39,7 +39,7 @@ export default function Contatti() {
               </div>
               <h3 className="mt-6 text-xl font-bold">{title}</h3>
               <p className="mt-3 flex-1 leading-7 text-slate-600">{text}</p>
-              <Link href={href} className="mt-6 inline-flex items-center gap-2 font-semibold text-teal-800 hover:underline">{action} <ArrowRight size={17}/></Link>
+              <Link href={href} className="mt-6 inline-flex items-center gap-2 font-semibold text-teal-800 hover:underline focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">{action} <ArrowRight size={17} aria-hidden="true"/></Link>
             </article>)}
           </div>
         </section>
@@ -58,7 +58,7 @@ export default function Contatti() {
 
         <section className="mt-14 grid gap-8 border-t border-slate-200 pt-12 md:grid-cols-[1fr_0.85fr] md:pt-16">
           <div>
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#10243A] text-[#38D6C0]"><MessageCircle size={24}/></div>
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#10243A] text-[#38D6C0]"><MessageCircle size={24} aria-hidden="true"/></div>
             <h2 className="mt-5 text-2xl font-bold">Canali ufficiali</h2>
             <p className="mt-3 max-w-xl leading-7 text-slate-600">I recapiti verranno indicati in questa sezione quando saranno verificati e sarà disponibile un canale effettivamente presidiato. Non vengono mostrati indirizzi o numeri di esempio come se fossero contatti reali.</p>
           </div>
@@ -71,11 +71,11 @@ export default function Contatti() {
 
         <section className="mt-14 rounded-3xl bg-[#10243A] p-7 text-white md:mt-20 md:flex md:items-center md:justify-between md:gap-8 md:p-10">
           <div>
-            <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-[#38D6C0]"><Compass size={17}/> Continua a esplorare</div>
+            <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-[#38D6C0]"><Compass size={17} aria-hidden="true"/> Continua a esplorare</div>
             <h2 className="mt-3 text-2xl font-bold md:text-3xl">Conosci meglio CyberAware</h2>
             <p className="mt-3 max-w-xl leading-7 text-slate-300">Consulta la presentazione istituzionale e le informazioni generali.</p>
           </div>
-          <Link href="/progetto" className="mt-6 inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#38D6C0] px-5 py-3 font-semibold text-[#10243A] transition hover:bg-teal-200 md:mt-0">Il progetto <ArrowRight size={18}/></Link>
+          <Link href="/progetto" className="mt-6 inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#38D6C0] px-5 py-3 font-semibold text-[#10243A] transition hover:bg-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:mt-0">Il progetto <ArrowRight size={18}/></Link>
         </section>
       </main>
     </div>
