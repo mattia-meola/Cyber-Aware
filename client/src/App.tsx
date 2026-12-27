@@ -1,3 +1,4 @@
+import Ecosystem from "@/pages/divisioni";
 import { useState } from "react";
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
@@ -24,6 +25,8 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/divisioni" component={Ecosystem} />
+      <Route path="/divisioni/:slug" component={Ecosystem} />
       <Route path="/minacce" component={Threats} />
       <Route path="/sicurezza" component={Security} />
       <Route path="/risorse" component={Resources} />
