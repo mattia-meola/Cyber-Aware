@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const LanguageSelector = () => {
-  const { language, setLanguage, t } = useLanguage();
+  const { language, setLanguage } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
 
   const languages: { code: LanguageCode; name: string; flag: string }[] = [
@@ -28,7 +28,7 @@ const LanguageSelector = () => {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="flex items-center space-x-1 px-2 py-1 rounded-md hover:bg-gray-100 transition-colors">
+      <DropdownMenuTrigger aria-label="Seleziona la lingua" className="flex items-center space-x-1 px-2 py-1 rounded-md hover:bg-gray-100 transition-colors">
         <Globe className="h-4 w-4 text-gray-600" />
         <span className="text-sm font-medium">{currentLanguage?.flag}</span>
         <ChevronDown className="h-4 w-4 text-gray-500" />
