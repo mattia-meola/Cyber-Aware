@@ -4,7 +4,7 @@ import { ArrowRight, Building2, Mail, Newspaper, Image as ImageIcon, FileText } 
 const contactTopics = [
   { icon: Newspaper, title: "Richieste editoriali", text: "Per proposte di intervista, approfondimenti e richieste di chiarimento sui contenuti pubblicati." },
   { icon: ImageIcon, title: "Materiali e identità visiva", text: "Per richieste relative all’utilizzo del nome e degli elementi visivi CyberAware." },
-  { icon: FileText, title: "Informazioni istituzionali", text: "Per informazioni generali sul progetto, sulle divisioni e sulle rispettive attività." }
+  { icon: FileText, title: "Informazioni istituzionali", text: "Per informazioni generali sul progetto e sulle iniziative presentate." }
 ];
 
 export default function PressCenter() {
@@ -29,10 +29,9 @@ export default function PressCenter() {
           <p className="mb-3 text-sm font-bold uppercase tracking-widest text-teal-700">Profilo istituzionale</p>
           <h2 className="mb-5 text-3xl font-bold tracking-tight md:text-4xl">Un ecosistema, più percorsi</h2>
           <p className="mb-5 max-w-2xl text-lg leading-relaxed text-slate-600">CyberAware riunisce progetti con identità e destinatari differenti, accomunati da un interesse per la consapevolezza digitale, la formazione e lo sviluppo di servizi.</p>
-          <p className="max-w-2xl leading-relaxed text-slate-600">Per una panoramica delle iniziative e dei rispettivi ambiti, è possibile consultare la presentazione del progetto e le schede delle divisioni.</p>
+          <p className="max-w-2xl leading-relaxed text-slate-600">Per una panoramica istituzionale è possibile consultare la presentazione del progetto.</p>
           <div className="mt-7 flex flex-wrap gap-5">
             <Link href="/progetto" className="inline-flex items-center gap-2 font-semibold text-teal-800 hover:underline">Il progetto <ArrowRight size={17}/></Link>
-            <Link href="/divisioni" className="inline-flex items-center gap-2 font-semibold text-teal-800 hover:underline">Le divisioni <ArrowRight size={17}/></Link>
           </div>
         </div>
         <aside className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm md:p-9">
@@ -48,7 +47,7 @@ export default function PressCenter() {
       <div className="rounded-3xl border border-slate-200 bg-white p-7 md:p-9">
         <p className="mb-3 text-sm font-bold uppercase tracking-widest text-teal-700">Per redazioni e autori</p>
         <h2 className="mb-4 text-2xl font-bold md:text-3xl">Un riferimento chiaro per raccontare il progetto</h2>
-        <p className="max-w-3xl leading-relaxed text-slate-600">Per presentare CyberAware in modo accurato è utile distinguere la cornice generale dalle singole iniziative. Le divisioni hanno destinatari e livelli di sviluppo differenti: la pagina del progetto offre una panoramica, mentre le schede dedicate descrivono i rispettivi ambiti e lo stato dichiarato.</p>
+        <p className="max-w-3xl leading-relaxed text-slate-600">Per presentare CyberAware in modo accurato è utile distinguere la cornice generale dalle singole iniziative. La pagina del progetto offre una panoramica, mentre le pagine dedicate descrivono gli ambiti e lo stato dichiarato.</p>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <div className="rounded-2xl bg-slate-50 p-5"><h3 className="font-bold">Informazioni da contestualizzare</h3><p className="mt-2 text-sm leading-6 text-slate-600">Nome dell’iniziativa, pubblico a cui si rivolge e stato di avanzamento indicato sul sito.</p></div>
           <div className="rounded-2xl bg-slate-50 p-5"><h3 className="font-bold">Materiali editoriali</h3><p className="mt-2 text-sm leading-6 text-slate-600">Eventuali schede, immagini e dichiarazioni saranno pubblicate quando disponibili e autorizzate.</p></div>
