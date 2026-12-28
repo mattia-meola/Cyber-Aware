@@ -24,7 +24,7 @@ export default function Contatti() {
         </div>
       </section>
 
-      <main className="mx-auto max-w-6xl px-4 py-14 md:py-20">
+      <div className="mx-auto max-w-6xl px-4 py-14 md:py-20">
         <section id="canali" className="scroll-mt-24">
           <div className="max-w-2xl">
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-700">A chi ti vuoi rivolgere?</p>
@@ -100,7 +100,7 @@ export default function Contatti() {
           </div>
           <Link href="/progetto" className="mt-6 inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#38D6C0] px-5 py-3 font-semibold text-[#10243A] transition hover:bg-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:mt-0">Il progetto <ArrowRight size={18}/></Link>
         </section>
-      </main>
+      </div>
     </div>
   );
 }
