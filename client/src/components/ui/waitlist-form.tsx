@@ -50,7 +50,7 @@ export default function WaitlistForm() {
   const mutation = useMutation({
     mutationFn: async (values: FormValues) => {
       const { terms, ...waitlistData } = values;
-      const response = await apiRequest("POST", "/api/waitlist", waitlistData);
+      const response = await apiRequest("/api/waitlist", { method: "POST", body: JSON.stringify(waitlistData) };
       return response.json();
     },
     onSuccess: () => {
