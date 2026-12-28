@@ -1,43 +1,28 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, ChevronDown, ArrowUpRight, Search } from "lucide-react";
+import { Menu, X, ChevronDown, ArrowUpRight, PanelRightOpen } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
 import LanguageSelector from "./LanguageSelector";
 import BrandMark from "./brand-mark";
 
-const searchPages = [
-  { href: "/", titleKey: "search.page.home", descriptionKey: "search.page.home.body" },
-  { href: "/progetto", titleKey: "search.page.project", descriptionKey: "search.page.project.body" },
-  { href: "/divisioni", titleKey: "search.page.divisions", descriptionKey: "search.page.divisions.body" },
-  { href: "/notizie", titleKey: "search.page.news", descriptionKey: "search.page.news.body" },
-  { href: "/risorse", titleKey: "search.page.resources", descriptionKey: "search.page.resources.body" },
-  { href: "/press", titleKey: "search.page.press", descriptionKey: "search.page.press.body" },
-  { href: "/contatti", titleKey: "search.page.contacts", descriptionKey: "search.page.contacts.body" },
-  { href: "/accessibilita", titleKey: "search.page.access", descriptionKey: "search.page.access.body" },
-];
-
 const Navbar = () => {
   const [location] = useLocation();
   const { t } = useLanguage();
-  const [open, setOpen] = useState<"divisions" | "mobile" | null>(null);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-  const filteredPages = searchPages.filter((page) =>
-    (t(page.titleKey) + " " + t(page.descriptionKey)).toLocaleLowerCase().includes(searchQuery.trim().toLocaleLowerCase())
-  );
+  const [open, setOpen] = useState<"divisions" | null>(null);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const root = useRef<HTMLElement>(null);
-  useEffect(() => { setOpen(null); setSearchOpen(false); setSearchQuery(""); }, [location]);
+  useEffect(() => { setOpen(null); setSidebarOpen(false); }, [location]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(null);
-        setSearchOpen(false);
+        setSidebarOpen(false);
       }
     };
     const outside = (e: PointerEvent) => {
       if (root.current && !root.current.contains(e.target as Node)) {
         setOpen(null);
-        setSearchOpen(false);
+        setSidebarOpen(false);
       }
     };
     document.addEventListener("keydown", key);
@@ -77,34 +62,40 @@ const Navbar = () => {
         <button
           type="button"
           className="ca-navlink inline-flex items-center gap-2"
-          aria-label={t("search.open")}
-          aria-expanded={searchOpen}
-          aria-controls="site-search-panel"
-          onClick={() => { setSearchOpen((value) => !value); setOpen(null); }}
-        ><Search size={18}/><span className="hidden xl:inline">{t("search.label")}</span></button>
+          aria-label={t("menu")}
+          aria-expanded={sidebarOpen}
+          aria-controls="site-sidebar"
+          onClick={() => { setSidebarOpen((value) => !value); setOpen(null); }}
+        ><PanelRightOpen size={19}/><span className="hidden xl:inline">{t("menu")}</span></button>
         <div className="hidden sm:block"><LanguageSelector/></div>
         <Link href="/contatti" className="hidden rounded-xl bg-[#10243a] px-4 py-2.5 font-semibold text-white xl:inline-flex">{t("nav.contacts")}</Link>
-        <button className="ca-navlink lg:hidden" aria-label={open === "mobile" ? t("close") : t("menu")} aria-expanded={open === "mobile"} onClick={() => setOpen(open === "mobile" ? null : "mobile")}>{open === "mobile" ? <X size={22}/> : <Menu size={22}/>}</button>
+
       </div>
     </div>
-    {searchOpen && <section id="site-search-panel" aria-label={t("search.label")} className="absolute right-4 top-full z-50 mt-2 w-[min(92vw,28rem)] rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 shadow-2xl">
-      <label htmlFor="site-search-input" className="mb-2 block text-sm font-semibold text-slate-700">{t("search.label")}</label>
-      <input id="site-search-input" type="search" autoFocus value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder={t("search.placeholder")} className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/20" />
-      <div className="mt-3 max-h-72 overflow-y-auto" aria-live="polite">
-        {filteredPages.length > 0 ? filteredPages.map((page) => (
-          <Link key={page.href} href={page.href} onClick={() => setSearchOpen(false)} className="block rounded-xl px-3 py-3 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-700">
-            <span className="block font-semibold text-[#10243a]">{t(page.titleKey)}</span>
-            <span className="mt-1 block text-sm text-slate-600">{t(page.descriptionKey)}</span>
-          </Link>
-        )) : <p className="px-3 py-4 text-sm text-slate-600">{t("search.empty")}</p>}
-      </div>
-      <p className="mt-2 border-t border-slate-100 pt-2 text-xs text-slate-500">{t("search.note")}</p>
-    </section>}
-    {open === "mobile" && <div className="absolute right-0 top-full max-h-[75vh] w-full overflow-y-auto border-t bg-white p-4 shadow-xl sm:w-80 lg:hidden">
-      <Link href="/" className="ca-navlink w-full" onClick={() => setOpen(null)}>{t("nav.home")}</Link>
-      {links.map(([href,label]) => <Link key={href} href={href} className="ca-navlink w-full" aria-current={active(href) ? "page" : undefined} onClick={() => setOpen(null)}>{label}</Link>)}
-      <div className="mt-3 border-t pt-3 sm:hidden"><LanguageSelector/></div>
-    </div>}
+    {sidebarOpen && <>
+      <button type="button" aria-label={t("close")} className="fixed inset-0 z-[60] cursor-default bg-slate-950/45 backdrop-blur-[2px]" onClick={() => setSidebarOpen(false)} />
+      <aside id="site-sidebar" role="dialog" aria-modal="true" aria-label={t("navigation")} className="fixed inset-y-0 right-0 z-[70] flex w-[min(88vw,24rem)] flex-col overflow-y-auto border-l border-slate-200 bg-white p-6 text-slate-900 shadow-2xl">
+        <div className="mb-6 flex items-center justify-between border-b border-slate-200 pb-5">
+          <div className="flex items-center gap-2"><BrandMark/><span className="text-lg font-bold text-[#10243a]">Cyber<span className="text-teal-700">Aware</span></span></div>
+          <button type="button" className="rounded-lg p-2 text-slate-600 hover:bg-slate-100" aria-label={t("close")} onClick={() => setSidebarOpen(false)}><X size={21}/></button>
+        </div>
+        <nav aria-label={t("navigation")} className="flex flex-col gap-1">
+          <Link href="/" className="ca-navlink w-full" aria-current={active("/") ? "page" : undefined} onClick={() => setSidebarOpen(false)}>{t("nav.home")}</Link>
+          {links.slice(0, 2).map(([href, label]) => <Link key={href} href={href} className="ca-navlink w-full" aria-current={active(href) ? "page" : undefined} onClick={() => setSidebarOpen(false)}>{label}</Link>)}
+          <div className="my-2 border-t border-slate-200"/>
+          <p className="px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-500">{t("nav.divisions")}</p>
+          <Link href="/divisioni" className="ca-navlink w-full" onClick={() => setSidebarOpen(false)}>{t("nav.all_divisions")}</Link>
+          {divisions.map(([href, label]) => <Link key={href} href={href} className="ca-navlink w-full" aria-current={active(href) ? "page" : undefined} onClick={() => setSidebarOpen(false)}>{label}</Link>)}
+          <div className="my-2 border-t border-slate-200"/>
+          {links.slice(2, 8).map(([href, label]) => <Link key={href} href={href} className="ca-navlink w-full" aria-current={active(href) ? "page" : undefined} onClick={() => setSidebarOpen(false)}>{label}</Link>)}
+          <div className="my-3 border-t border-slate-200"/>
+          <p className="px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-500">{t("account")}</p>
+          <Link href="/login" className="flex w-full items-center justify-center rounded-xl border border-[#10243a] px-4 py-3 font-semibold text-[#10243a] transition hover:bg-slate-50" onClick={() => setSidebarOpen(false)}>{t("login")}</Link>
+          <Link href="/signup" className="mt-2 flex w-full items-center justify-center rounded-xl bg-[#10243a] px-4 py-3 font-semibold text-white transition hover:bg-[#183957]" onClick={() => setSidebarOpen(false)}>{t("signup")}</Link>
+        </nav>
+        <div className="mt-auto border-t border-slate-200 pt-5"><LanguageSelector/></div>
+      </aside>
+    </>}
   </nav>;
 };
 export default Navbar;
