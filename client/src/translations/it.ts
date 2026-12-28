@@ -321,6 +321,28 @@ const translations: Record<string, string> = {
   "news.item.identity.body": "I principi editoriali e organizzativi che orientano la presentazione del progetto.",
   "news.item.education": "Progetti e percorsi educativi",
   "news.item.education.body": "Una presentazione del percorso dedicato alla formazione e allo sviluppo delle competenze professionali.",
+  // Pagina Risorse
+  "resources.eyebrow": "CyberAware · Biblioteca",
+  "resources.title": "Risorse e approfondimenti",
+  "resources.body": "Materiali introduttivi e percorsi per conoscere i progetti dell’ecosistema CyberAware.",
+  "resources.library": "Biblioteca dei progetti",
+  "resources.filter": "Filtra le risorse per tipologia",
+  "resources.all": "Tutte",
+  "resources.count.one": "scheda",
+  "resources.count.many": "schede",
+  "resources.type1": "Formazione",
+  "resources.desc1": "Presentazione del progetto dedicato allo sviluppo delle competenze professionali.",
+  "resources.type2": "Progetto",
+  "resources.desc2": "Presentazione dell’assistenza documentale per i cittadini.",
+  "resources.type3": "Piattaforma",
+  "resources.desc3": "Panoramica della divisione B2B e del suo pubblico di riferimento.",
+  "resources.open": "Consulta la scheda",
+  "resources.note": "La biblioteca raccoglie schede introduttive; non sono ancora disponibili corsi o download.",
+  "resources.guide.title": "Come utilizzare questa raccolta",
+  "resources.guide.body": "Le schede raccolgono materiali introduttivi e rimandano alle pagine di approfondimento. Prima di fare riferimento a un’iniziativa, verifica sempre la descrizione e lo stato indicato nella relativa pagina: una presentazione non equivale necessariamente a un servizio già disponibile.",
+  "resources.guide.links": "Per le comunicazioni istituzionali consulta anche",
+  "resources.news": "Notizie",
+  "resources.press": "Press Center",
 };
 
 export default translations;
