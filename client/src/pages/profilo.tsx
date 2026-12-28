@@ -115,7 +115,7 @@ export default function Profilo() {
     },
     onError: (error: any) => {
       toast({
-        title: "Errore",
+        title: t("error"),
         description: error.message || t("account.password.update_error"),
         variant: "destructive",
       });
@@ -138,7 +138,7 @@ export default function Profilo() {
     },
     onError: () => {
       toast({
-        title: "Errore",
+        title: t("error"),
         description: t("account.logout.error"),
         variant: "destructive",
       });
