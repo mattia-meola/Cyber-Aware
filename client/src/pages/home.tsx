@@ -53,13 +53,23 @@ export default function Home() {
           <Link href="/divisioni" className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-5 py-3 font-semibold text-slate-800 transition-colors hover:border-teal-700 hover:bg-teal-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">{t("home.divisions.all")} <ArrowRight size={18}/></Link>
         </div>
       </div></section>
-      <section className="relative overflow-hidden bg-[#edf3f8]"><div className="hidden text-sky-700 md:block"><NetworkAccent /></div><div className="relative mx-auto max-w-6xl px-4 py-16 md:py-20">
-        <p className="text-sm font-semibold uppercase tracking-widest text-teal-700">{t("home.audience")}</p>
-        <h2 className="mt-3 text-3xl font-bold md:text-4xl">{t("home.audience.title")}</h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {audiences.map(({icon: Icon,title,description}) => <article key={title} className="border-t border-slate-200 pt-5"><Icon size={26} className="text-teal-700" aria-hidden="true"/><h3 className="mt-3 text-xl font-bold">{title}</h3><p className="mt-2 leading-7 text-slate-600">{description}</p></article>)}
+      <section className="ca-audience-section relative isolate overflow-hidden text-white">
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-[#10283d] via-[#164653] to-[#102f43]" />
+        <div className="pointer-events-none absolute inset-0 -z-10 opacity-25"><NetworkAccent /></div>
+        <div className="pointer-events-none absolute -right-24 -top-32 -z-10 h-96 w-96 rounded-full bg-teal-400/10 blur-3xl" />
+        <div className="relative mx-auto max-w-6xl px-4 py-16 md:py-24">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#65e2d0]">{t("home.audience")}</p>
+          <h2 className="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-white md:text-5xl">{t("home.audience.title")}</h2>
+          <div className="mt-9 grid gap-5 md:grid-cols-3">
+            {audiences.map(({icon: Icon,title,description}, index) => <article key={title} className="ca-audience-card group relative min-h-56 overflow-hidden rounded-2xl border p-6 transition duration-300 hover:-translate-y-1">
+              <span className="absolute right-5 top-4 text-5xl font-black tracking-tighter text-white/[0.07]">0{index+1}</span>
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-teal-200/20 bg-teal-300/10 text-[#70e5d5]"><Icon size={25} aria-hidden="true"/></div>
+              <h3 className="mt-6 text-xl font-bold text-white">{title}</h3>
+              <p className="mt-2 max-w-sm leading-7 text-slate-200">{description}</p>
+            </article>)}
+          </div>
         </div>
-      </div></section>
+      </section>
       <section className="bg-[#f0f6f7] px-4 py-16 md:py-20">
         <div className="mx-auto max-w-6xl">
           <p className="text-sm font-semibold uppercase tracking-widest text-teal-700">{t("home.resources")}</p>
