@@ -713,6 +713,8 @@ Object.assign(translations, {
   'nav.press': "Espace presse",
   'breadcrumb': "Fil d’Ariane",
   '404.alternatives': "Autres parcours"
+  'account.show_password': "Afficher le mot de passe",
+  'account.hide_password': "Masquer le mot de passe",
 });
 
 export default translations;
