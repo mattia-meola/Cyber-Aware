@@ -537,4 +537,11 @@ const translations: Record<string, string> = {
   "account.profile.save_preferences": "Enregistrer les préférences",
   "account.forgot_unavailable": "La récupération du mot de passe n’est pas encore disponible",
 
+  "account.accept_required": "Vous devez accepter les conditions générales",
+  "account.password_mismatch": "Les mots de passe ne correspondent pas",
+  "account.password_current_required": "Saisissez votre mot de passe actuel",
+  "account.profile.update_error": "Impossible de mettre à jour le profil. Réessayez.",
+  "account.password.update_error": "Impossible de mettre à jour le mot de passe. Réessayez.",
+  "account.logout.error": "Impossible de terminer la déconnexion.",
+
 export default translations;
