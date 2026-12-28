@@ -166,13 +166,13 @@ export default function Profilo() {
   if (userError && (userError as any).status === 401) return null;
   
   return (
-    <div className="min-h-screen bg-gray-50 font-sans">
+    <div className="min-h-screen bg-[#f5f5f7] font-sans text-[#1d1d1f]">
       <div className="container mx-auto px-4 pt-6">
-        <p className="mx-auto max-w-6xl rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">
+        <p className="mx-auto max-w-6xl rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950" role="status">
           {t("account.unavailable")}
         </p>
       </div>
-      <div className="bg-gradient-to-b from-blue-900 to-blue-700 text-white py-10">
+      <div className="bg-[#0b2233] py-14 text-white md:py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <motion.div
@@ -181,7 +181,7 @@ export default function Profilo() {
               variants={fadeIn}
               className="flex flex-col md:flex-row items-center md:items-start"
             >
-              <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center text-blue-700 mr-0 md:mr-6 mb-4 md:mb-0">
+              <div className="flex h-24 w-24 items-center justify-center rounded-[2rem] border border-white/15 bg-white/10 text-teal-200 mr-0 md:mr-6 mb-4 md:mb-0">
                 <User size={48} />
               </div>
               <div>
@@ -200,17 +200,17 @@ export default function Profilo() {
       {/* Contenuto principale */}
       <div className="container mx-auto px-4 py-10">
         <div className="max-w-6xl mx-auto">
-          <div className="bg-white rounded-lg shadow-md overflow-hidden">
+          <div className="overflow-hidden rounded-[2rem] border border-[#d2d2d7] bg-white shadow-[0_20px_70px_rgba(0,0,0,.07)]">
             <div className="flex flex-col md:flex-row">
               {/* Sidebar */}
-              <div className="md:w-64 bg-gray-50 md:border-r border-gray-200">
+              <div className="bg-[#f5f5f7] md:w-64 md:border-r md:border-[#d2d2d7]">
                 <div className="p-4 border-b border-gray-200 md:border-b-0">
-                  <h2 className="text-lg font-semibold text-gray-800">{t("account.profile.settings")}</h2>
+                  <h2 className="text-lg font-semibold tracking-tight text-[#1d1d1f]">{t("account.profile.settings")}</h2>
                 </div>
                 <div className="p-0">
                   <button
                     onClick={() => setActiveTab('profile')}
-                    className={`w-full text-left px-4 py-3 flex items-center space-x-3 ${activeTab === 'profile' ? 'bg-blue-50 text-blue-700 border-l-4 border-blue-500' : 'text-gray-700 hover:bg-gray-100'}`}
+                    className={`w-full text-left px-4 py-3 flex items-center space-x-3 ${activeTab === 'profile' ? 'bg-white text-[#006b68] border-l-4 border-[#007f78]' : 'text-[#515154] hover:bg-white'}`}
                   >
                     <User size={18} />
                     <span>{t("account.profile.tab")}</span>
@@ -218,7 +218,7 @@ export default function Profilo() {
                   
                   <button
                     onClick={() => setActiveTab('security')}
-                    className={`w-full text-left px-4 py-3 flex items-center space-x-3 ${activeTab === 'security' ? 'bg-blue-50 text-blue-700 border-l-4 border-blue-500' : 'text-gray-700 hover:bg-gray-100'}`}
+                    className={`w-full text-left px-4 py-3 flex items-center space-x-3 ${activeTab === 'security' ? 'bg-white text-[#006b68] border-l-4 border-[#007f78]' : 'text-[#515154] hover:bg-white'}`}
                   >
                     <Shield size={18} />
                     <span>{t("account.security.tab")}</span>
@@ -226,7 +226,7 @@ export default function Profilo() {
                   
                   <button
                     onClick={() => setActiveTab('notifications')}
-                    className={`w-full text-left px-4 py-3 flex items-center space-x-3 ${activeTab === 'notifications' ? 'bg-blue-50 text-blue-700 border-l-4 border-blue-500' : 'text-gray-700 hover:bg-gray-100'}`}
+                    className={`w-full text-left px-4 py-3 flex items-center space-x-3 ${activeTab === 'notifications' ? 'bg-white text-[#006b68] border-l-4 border-[#007f78]' : 'text-[#515154] hover:bg-white'}`}
                   >
                     <Bell size={18} />
                     <span>{t("account.notifications.tab")}</span>
@@ -270,7 +270,7 @@ export default function Profilo() {
                               id="fullName"
                               type="text"
                               {...profileForm.register('fullName')}
-                              className="block w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                              className="block w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600"
                             />
                             {profileForm.formState.errors.fullName && (
                               <p className="mt-1 text-sm text-red-600">{t("form.required")}</p>
@@ -285,7 +285,7 @@ export default function Profilo() {
                               id="email"
                               type="email"
                               {...profileForm.register('email')}
-                              className="block w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                              className="block w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600"
                             />
                             {profileForm.formState.errors.email && (
                               <p className="mt-1 text-sm text-red-600">{t("form.email")}</p>
@@ -348,7 +348,7 @@ export default function Profilo() {
                                 id="currentPassword"
                                 type={showCurrentPassword ? 'text' : 'password'}
                                 {...passwordForm.register('currentPassword')}
-                                className="block w-full px-4 py-2 pr-10 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                className="block w-full px-4 py-2 pr-10 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600"
                               />
                               <button
                                 type="button"
@@ -372,7 +372,7 @@ export default function Profilo() {
                                 id="newPassword"
                                 type={showNewPassword ? 'text' : 'password'}
                                 {...passwordForm.register('newPassword')}
-                                className="block w-full px-4 py-2 pr-10 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                className="block w-full px-4 py-2 pr-10 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600"
                               />
                               <button
                                 type="button"
@@ -396,7 +396,7 @@ export default function Profilo() {
                                 id="confirmPassword"
                                 type={showConfirmPassword ? 'text' : 'password'}
                                 {...passwordForm.register('confirmPassword')}
-                                className="block w-full px-4 py-2 pr-10 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                className="block w-full px-4 py-2 pr-10 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600"
                               />
                               <button
                                 type="button"
@@ -507,7 +507,7 @@ export default function Profilo() {
                             </div>
                           </div>
                           
-                          <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">
+                          <p className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950" role="status">
                             {t("account.notifications.unavailable")}
                           </p>
                         </div>
