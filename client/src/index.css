@@ -240,3 +240,116 @@ main.ca-page .ca-audience-section .ca-audience-card:hover {
   border-color: rgba(112,229,213,.55) !important;
   box-shadow: 0 22px 48px rgba(3,18,31,.3);
 }
+
+
+/* Tema globale CyberAware: superfici profonde, accenti teal e testo ad alto contrasto. */
+:root {
+  color-scheme: dark;
+  --ca-ink: #e8f2f5;
+  --ca-muted: #b6c8d1;
+  --ca-surface: #173747;
+  --ca-line: rgba(139,190,199,.22);
+  --ca-shadow: 0 18px 44px rgba(2,12,22,.24);
+}
+body {
+  background: #0c1d2b !important;
+  color: #e8f2f5;
+}
+.ca-header {
+  background: rgba(10,27,41,.96) !important;
+  border-bottom-color: rgba(115,183,190,.2) !important;
+  color: #edf7f8 !important;
+}
+.ca-navlink { color: #d9e8ed !important; }
+.ca-navlink:hover,.ca-navlink[aria-current="page"] {
+  background: rgba(56,214,192,.12) !important;
+  color: #75e6d6 !important;
+}
+main.ca-page {
+  color: #e8f2f5;
+  background-color: #0c1d2b !important;
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(35,151,145,.22), transparent 38rem),
+    radial-gradient(ellipse at 92% 32%, rgba(42,91,139,.22), transparent 42rem),
+    radial-gradient(ellipse at 48% 96%, rgba(23,103,109,.18), transparent 38rem),
+    linear-gradient(145deg,#0c1d2b 0%,#122b3b 52%,#0d2433 100%) !important;
+}
+main.ca-page > div { background: transparent !important; }
+/* Sezioni: alternanza di toni scuri, mantenendo intatti gli hero già progettati. */
+main.ca-page section:not(.ca-audience-section) {
+  color: #e8f2f5;
+}
+main.ca-page section.bg-white,
+main.ca-page section[class~="bg-white"],
+main.ca-page section.bg-slate-50,
+main.ca-page section.bg-slate-100,
+main.ca-page section.bg-gradient-to-br.from-white,
+main.ca-page section.bg-gradient-to-br.via-white {
+  background: linear-gradient(145deg,rgba(22,51,67,.96),rgba(15,39,55,.98)) !important;
+}
+main.ca-page section:nth-of-type(even):not(:first-child):not(.ca-audience-section) {
+  background-color: rgba(21,57,70,.62);
+}
+/* Schede, pannelli, elementi editoriali e blocchi di contenuto. */
+main.ca-page article:not(.ca-audience-card),
+main.ca-page aside,
+main.ca-page .ca-panel,
+main.ca-page [class*="rounded-2xl"][class*="bg-white"],
+main.ca-page [class*="rounded-3xl"][class*="bg-white"] {
+  color: #e8f2f5 !important;
+  background: linear-gradient(145deg,rgba(27,62,78,.97),rgba(17,45,62,.98)) !important;
+  border-color: rgba(133,190,197,.22) !important;
+  box-shadow: 0 16px 38px rgba(2,12,22,.2);
+}
+main.ca-page article p,
+main.ca-page aside p,
+main.ca-page section p,
+main.ca-page label {
+  color: #bdcdd5;
+}
+main.ca-page h1, main.ca-page h2, main.ca-page h3,
+main.ca-page h4, main.ca-page strong, main.ca-page summary {
+  color: #f3f8fa;
+}
+main.ca-page .text-slate-900,
+main.ca-page .text-slate-800,
+main.ca-page .text-slate-700 { color: #e8f2f5 !important; }
+main.ca-page .text-slate-600,
+main.ca-page .text-slate-500,
+main.ca-page .text-gray-600 { color: #bdcdd5 !important; }
+main.ca-page .border-slate-200,
+main.ca-page .border-slate-300 { border-color: rgba(133,190,197,.24) !important; }
+main.ca-page .bg-slate-100,
+main.ca-page .bg-slate-200 { background-color: rgba(116,157,171,.18) !important; }
+main.ca-page input:not([type="checkbox"]):not([type="radio"]),
+main.ca-page textarea,
+main.ca-page select {
+  color: #f3f8fa !important;
+  background: #102b3b !important;
+  border-color: rgba(133,190,197,.35) !important;
+}
+main.ca-page input::placeholder,
+main.ca-page textarea::placeholder { color: #91aab5 !important; }
+main.ca-page details { border-color: rgba(133,190,197,.22); }
+main.ca-page a:not([class*="bg-"]) { color: #70dfd0; }
+main.ca-page a:not([class*="bg-"]):hover { color: #a0f1e6; }
+/* Breadcrumb, navigazione e footer seguono lo stesso linguaggio cromatico. */
+nav[aria-label] {
+  color: #c4d5dc !important;
+  background: #102b3b !important;
+  border-color: rgba(133,190,197,.2) !important;
+}
+nav[aria-label] a { color: #70dfd0 !important; }
+footer {
+  color: #c4d5dc !important;
+  background: #091a27 !important;
+  border-color: rgba(133,190,197,.2) !important;
+}
+footer a { color: #a5e9e1; }
+@media (max-width: 640px) {
+  main.ca-page {
+    background-image:
+      radial-gradient(ellipse at 8% 4%,rgba(35,151,145,.18),transparent 25rem),
+      linear-gradient(160deg,#102838 0%,#0c1d2b 100%) !important;
+  }
+}
