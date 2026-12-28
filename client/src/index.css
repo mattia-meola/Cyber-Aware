@@ -67,3 +67,91 @@ h1,h2,h3 { letter-spacing: -.025em; }
 @media (prefers-reduced-motion: reduce) {
   .ca-page { background-attachment: scroll; }
 }
+
+
+/* Identità visiva differenziata per area: palette coerenti, atmosfere distinte. */
+.ca-page {
+  background-color: #f4f7f8;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.ca-page-home {
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(56,214,192,.24), transparent 34rem),
+    radial-gradient(ellipse at 88% 28%, rgba(79,142,201,.16), transparent 32rem),
+    radial-gradient(ellipse at 55% 95%, rgba(255,205,126,.13), transparent 30rem),
+    repeating-linear-gradient(135deg, rgba(16,36,58,.018) 0 1px, transparent 1px 14px),
+    linear-gradient(160deg, #f1fbf9 0%, #f6f8fc 52%, #fff8ee 100%);
+}
+.ca-page-project {
+  background-image:
+    radial-gradient(ellipse at 90% 12%, rgba(56,214,192,.18), transparent 34rem),
+    radial-gradient(ellipse at 5% 78%, rgba(52,91,139,.14), transparent 36rem),
+    repeating-linear-gradient(0deg, rgba(16,36,58,.018) 0 1px, transparent 1px 22px),
+    linear-gradient(145deg, #edf4f8 0%, #f7fafb 55%, #eaf3f3 100%);
+}
+.ca-page-division {
+  background-image:
+    radial-gradient(ellipse at 12% 16%, rgba(133,111,205,.18), transparent 32rem),
+    radial-gradient(ellipse at 90% 70%, rgba(56,214,192,.16), transparent 34rem),
+    repeating-linear-gradient(45deg, rgba(47,54,94,.018) 0 1px, transparent 1px 18px),
+    linear-gradient(145deg, #f3f0fb 0%, #f7f8fc 52%, #eaf6f4 100%);
+}
+.ca-page-threats {
+  background-image:
+    radial-gradient(ellipse at 8% 12%, rgba(245,158,11,.20), transparent 31rem),
+    radial-gradient(ellipse at 92% 64%, rgba(225,91,91,.13), transparent 34rem),
+    repeating-linear-gradient(135deg, rgba(105,65,35,.022) 0 1px, transparent 1px 16px),
+    linear-gradient(150deg, #fff7eb 0%, #fbf7f3 54%, #f8eeee 100%);
+}
+.ca-page-security {
+  background-image:
+    radial-gradient(ellipse at 14% 12%, rgba(59,130,246,.19), transparent 32rem),
+    radial-gradient(ellipse at 90% 72%, rgba(20,184,166,.17), transparent 34rem),
+    repeating-linear-gradient(0deg, rgba(16,36,58,.018) 0 1px, transparent 1px 20px),
+    linear-gradient(145deg, #edf5ff 0%, #f5f9fc 54%, #eaf8f5 100%);
+}
+.ca-page-resources {
+  background-image:
+    radial-gradient(ellipse at 12% 14%, rgba(34,197,94,.17), transparent 32rem),
+    radial-gradient(ellipse at 88% 74%, rgba(56,189,170,.15), transparent 34rem),
+    repeating-linear-gradient(45deg, rgba(29,78,56,.018) 0 1px, transparent 1px 18px),
+    linear-gradient(145deg, #eff9f1 0%, #f7faf6 54%, #eaf5f2 100%);
+}
+.ca-page-news {
+  background-image:
+    radial-gradient(ellipse at 12% 10%, rgba(139,92,246,.17), transparent 32rem),
+    radial-gradient(ellipse at 88% 70%, rgba(56,189,248,.14), transparent 34rem),
+    repeating-linear-gradient(135deg, rgba(57,42,92,.018) 0 1px, transparent 1px 17px),
+    linear-gradient(145deg, #f4f0fc 0%, #f8f8fc 56%, #edf5fb 100%);
+}
+.ca-page-press {
+  background-image:
+    radial-gradient(ellipse at 88% 10%, rgba(96,165,250,.18), transparent 32rem),
+    radial-gradient(ellipse at 10% 78%, rgba(148,163,184,.18), transparent 35rem),
+    repeating-linear-gradient(0deg, rgba(16,36,58,.02) 0 1px, transparent 1px 22px),
+    linear-gradient(145deg, #eef3f8 0%, #f8fafc 55%, #edf1f5 100%);
+}
+.ca-page-contact {
+  background-image:
+    radial-gradient(ellipse at 10% 12%, rgba(251,146,60,.17), transparent 32rem),
+    radial-gradient(ellipse at 90% 72%, rgba(56,189,192,.16), transparent 34rem),
+    repeating-linear-gradient(45deg, rgba(88,54,36,.018) 0 1px, transparent 1px 18px),
+    linear-gradient(145deg, #fff5ed 0%, #f8f8f6 55%, #eaf6f5 100%);
+}
+.ca-page-editorial {
+  background-image:
+    radial-gradient(ellipse at 10% 10%, rgba(148,163,184,.18), transparent 32rem),
+    radial-gradient(ellipse at 90% 75%, rgba(56,214,192,.11), transparent 34rem),
+    repeating-linear-gradient(0deg, rgba(16,36,58,.018) 0 1px, transparent 1px 24px),
+    linear-gradient(145deg, #f1f4f7 0%, #fafbfc 58%, #edf4f4 100%);
+}
+.ca-page-account {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(56,214,192,.20), transparent 32rem),
+    radial-gradient(ellipse at 90% 85%, rgba(59,130,246,.13), transparent 32rem),
+    linear-gradient(145deg, #edf8f7 0%, #f7fafc 58%, #eef3fa 100%);
+}
+@media (max-width: 640px) {
+  .ca-page { background-attachment: scroll; }
+}
