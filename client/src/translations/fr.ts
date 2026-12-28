@@ -461,9 +461,7 @@ const translations: Record<string, string> = {
   "404.contacts": "Contact",
   "404.home": "Retour à l’accueil",
   "404.resources": "Consulter les ressources",
-};
-
-  "account.login.heading": "Connectez-vous à votre compte",
+: "Connectez-vous à votre compte",
   "account.login.intro": "Connectez-vous pour gérer votre profil et accéder aux ressources exclusives",
   "account.username_email": "Nom d’utilisateur ou e-mail",
   "account.username_placeholder": "Saisissez votre nom d’utilisateur ou votre e-mail",
@@ -543,5 +541,6 @@ const translations: Record<string, string> = {
   "account.profile.update_error": "Impossible de mettre à jour le profil. Réessayez.",
   "account.password.update_error": "Impossible de mettre à jour le mot de passe. Réessayez.",
   "account.logout.error": "Impossible de terminer la déconnexion.",
+};
 
 export default translations;
