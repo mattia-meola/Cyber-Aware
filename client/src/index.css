@@ -174,3 +174,52 @@ h1,h2,h3 { letter-spacing: -.025em; }
     animation: none !important;
   }
 }
+
+
+/* Riduce le grandi superfici bianche: fondi più profondi, sezioni alternate. */
+main.ca-page {
+  background-color: #dce8ed;
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(56,214,192,.20), transparent 38rem),
+    radial-gradient(ellipse at 92% 38%, rgba(46,91,135,.16), transparent 42rem),
+    radial-gradient(ellipse at 48% 96%, rgba(23,103,109,.13), transparent 38rem),
+    linear-gradient(145deg, #dce8ed 0%, #e8eef3 48%, #d7e4e9 100%);
+}
+main.ca-page > div {
+  background-color: transparent !important;
+}
+/* Le sezioni editoriali non devono più creare grandi blocchi bianchi continui. */
+main.ca-page section.bg-white,
+main.ca-page section[class~="bg-white"] {
+  background-color: #e5edf1 !important;
+}
+main.ca-page section.bg-slate-50 {
+  background-color: #dce7ed !important;
+}
+main.ca-page section.bg-gradient-to-br.from-white,
+main.ca-page section.bg-gradient-to-br.via-white {
+  background-image:
+    radial-gradient(ellipse at 12% 18%, rgba(56,214,192,.17), transparent 34rem),
+    linear-gradient(135deg, #e1ecef 0%, #dce7ed 100%) !important;
+}
+/* Sezioni alternate per creare ritmo visivo senza perdere contrasto. */
+main.ca-page section:nth-of-type(even):not(:first-child) {
+  background-color: rgba(195,214,224,.48);
+}
+main.ca-page section :where(article, aside) {
+  background-color: rgba(248,251,252,.94);
+  border-color: rgba(113,143,160,.28);
+}
+main.ca-page section :where(h2,h3) {
+  text-wrap: balance;
+}
+main.ca-page .ca-panel {
+  background-color: rgba(248,251,252,.94);
+}
+@media (max-width: 640px) {
+  main.ca-page {
+    background-image:
+      radial-gradient(ellipse at 10% 5%, rgba(56,214,192,.16), transparent 26rem),
+      linear-gradient(160deg, #e1ebef 0%, #dce7ed 100%);
+  }
+}
