@@ -588,8 +588,7 @@ const translations: Record<string, string> = {
   'division.mosaic.case3_desc': "Identify topics and questions for the team to explore further.",
   'division.illustrative': "Illustrative scenarios, not a list of verified features.",
   'division.product_overview': "Product overview",
-  'division.mosaic.scope': "Focus: B2B intelligence. Audience: companies and organizations. Status: existing platform.",
-  'division.civis.heading': "Making documents easier to understand",
+    'division.civis.heading': "Making documents easier to understand",
   'division.civis.body': "CIVIS is a project designed to help citizens read and organize everyday documents. Its aim is to make information more accessible without replacing official channels or professional advice.",
   'division.civis.cases': "Use cases",
   'division.civis.case1': "Correspondence",
@@ -680,6 +679,11 @@ const translations: Record<string, string> = {
   'division.kids.description': "An educational project that encourages learning, curiosity and awareness through playful and creative activities.",
   'division.kids.focus': "Learning through playful and creative activities.",
   'division.mosaic.scope': "B2B intelligence",
+  'division.eyebrow': "CyberAware · Ecosystem",
+  'division.duration1': "4 modules · estimated duration: 4 hours",
+  'division.duration2': "6 modules · estimated duration: 8 hours",
+  'division.duration3': "5 modules · estimated duration: 6 hours",
+  'division.duration4': "Customizable path · example",
 };
 
 export default translations;
