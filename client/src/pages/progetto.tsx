@@ -22,12 +22,12 @@ export default function Progetto() {
   return (
     <div className="min-h-screen bg-[#f5f5f7] text-[#1d1d1f]">
       <section className="relative overflow-hidden bg-gradient-to-br from-[#10243A] via-[#15384a] to-[#194456] px-4 py-16 text-white md:py-24">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-5xl text-center">
           <Link href="/" className="text-sm text-slate-300 hover:text-white">{t("nav.home")}</Link>
           <p className="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-[#38D6C0]">{t("project.hero.eyebrow")}</p>
-          <h1 className="mt-3 max-w-4xl text-4xl font-bold leading-tight tracking-tight md:text-6xl">{t("project.hero.title")}</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-200">{t("project.hero.body")}</p>
-          <div className="mt-8 flex flex-wrap gap-3"><Link href="/contatti" className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 font-semibold text-white hover:bg-[#17394a]/10">{t("project.hero.cta")}</Link></div>
+          <h1 className="mt-3 mx-auto max-w-4xl text-5xl font-semibold leading-tight tracking-tight md:text-7xl">{t("project.hero.title")}</h1>
+          <p className="mt-5 mx-auto max-w-3xl text-lg leading-8 text-slate-200 md:text-xl">{t("project.hero.body")}</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3"><Link href="/contatti" className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 font-semibold text-white hover:bg-[#17394a]/10">{t("project.hero.cta")}</Link></div>
         </div>
       </section>
 
