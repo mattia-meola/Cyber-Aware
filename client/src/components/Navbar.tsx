@@ -28,11 +28,24 @@ const Navbar = () => {
   const root = useRef<HTMLElement>(null);
   useEffect(() => { setOpen(null); setSearchOpen(false); setSearchQuery(""); }, [location]);
   useEffect(() => {
-    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(null); };
-    const outside = (e: PointerEvent) => { if (root.current && !root.current.contains(e.target as Node)) setOpen(null); };
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(null);
+        setSearchOpen(false);
+      }
+    };
+    const outside = (e: PointerEvent) => {
+      if (root.current && !root.current.contains(e.target as Node)) {
+        setOpen(null);
+        setSearchOpen(false);
+      }
+    };
     document.addEventListener("keydown", key);
     document.addEventListener("pointerdown", outside);
-    return () => { document.removeEventListener("keydown", key); document.removeEventListener("pointerdown", outside); };
+    return () => {
+      document.removeEventListener("keydown", key);
+      document.removeEventListener("pointerdown", outside);
+    };
   }, []);
   const divisions = [
     ["/divisioni/mosaic", "MOSAIC"], ["/divisioni/civis", "CIVIS"],
