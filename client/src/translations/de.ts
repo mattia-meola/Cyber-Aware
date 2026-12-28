@@ -399,6 +399,15 @@ const translations: Record<string, string> = {
   "access.feedback.body": "Der offizielle Kontakt für Rückmeldungen wird angegeben, sobald die tatsächlichen Kontaktdaten des Projekts verfügbar sind.",
   "access.home": "Startseite",
   "access.legal": "Rechtliche Hinweise",
+  // Schede sintetiche della homepage
+  "home.division.label1": "Informationsanalyse",
+  "home.division.desc1": "Ein Projekt zur Erschließung und Interpretation von Informationen.",
+  "home.division.label2": "Dokumentenunterstützung",
+  "home.division.desc2": "Eine Orientierungshilfe im Umgang mit Informationen und Dokumenten.",
+  "home.division.label3": "Bildung",
+  "home.division.desc3": "Ein Lernangebot zur Entwicklung digitaler Kenntnisse und Kompetenzen.",
+  "home.division.label4": "Pädagogik",
+  "home.division.desc4": "Bildungsinhalte für junge Menschen und diejenigen, die sie begleiten.",
 };
 
 export default translations;
