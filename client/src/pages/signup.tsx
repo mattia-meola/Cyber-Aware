@@ -94,7 +94,7 @@ export default function Signup() {
               </div>
               <h1 className="text-2xl font-bold text-gray-900">{t("account.signup.heading")}</h1>
               <p className="mt-2 text-sm text-gray-600">
-                Unisciti a Cyber Aware per accedere a risorse esclusive sulla sicurezza informatica
+                {t("account.signup.intro")}
               </p>
             </div>
             
@@ -103,7 +103,7 @@ export default function Signup() {
                 {/* Nome completo */}
                 <div>
                   <label htmlFor="fullName" className="block text-sm font-medium text-gray-700 mb-1">
-                    Nome Completo
+                    {t("account.full_name")}
                   </label>
                   <div className="relative rounded-md shadow-sm">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -200,7 +200,7 @@ export default function Signup() {
                 {/* Conferma Password */}
                 <div>
                   <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-1">
-                    Conferma Password <span className="text-red-500">*</span>
+                    {t("account.confirm_password")} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative rounded-md shadow-sm">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -243,7 +243,7 @@ export default function Signup() {
                       {t("account.accept_terms")} <span className="text-red-500">*</span>
                     </label>
                     <p className="text-gray-500">
-                      Acconsento al trattamento dei miei dati personali in conformità con l'informativa sulla privacy.
+                      {t("account.privacy_consent")}
                     </p>
                     {errors.acceptTerms && (
                       <p className="mt-1 text-sm text-red-600">{errors.acceptTerms.message}</p>
@@ -264,7 +264,7 @@ export default function Signup() {
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                         </svg>
-                        Registrazione in corso...
+                        {t("account.registering")}
                       </div>
                     ) : (
                       t('account.signup.submit')
@@ -276,10 +276,10 @@ export default function Signup() {
             
             <div className="mt-6 text-center">
               <p className="text-sm text-gray-600">
-                Hai già un account?{' '}
+                {t("account.have_account")}{' '}
                 <Link href="/login">
                   <span className="font-medium text-blue-600 hover:text-blue-500 cursor-pointer">
-                    Accedi
+                    {t("login")}
                   </span>
                 </Link>
               </p>
