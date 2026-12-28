@@ -18,11 +18,11 @@ const profileSchema = z.object({
 
 // Schema per il cambio password
 const passwordSchema = z.object({
-  currentPassword: z.string().min(1, "La password attuale è obbligatoria"),
-  newPassword: z.string().min(8, "La nuova password deve essere di almeno 8 caratteri"),
-  confirmPassword: z.string().min(1, "La conferma della password è obbligatoria"),
+  currentPassword: z.string().min(1, "required"),
+  newPassword: z.string().min(8, "min"),
+  confirmPassword: z.string().min(1, "required"),
 }).refine((data) => data.newPassword === data.confirmPassword, {
-  message: "Le password non corrispondono",
+  message: "mismatch",
   path: ["confirmPassword"],
 });
 
