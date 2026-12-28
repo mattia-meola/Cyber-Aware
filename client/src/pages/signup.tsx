@@ -11,6 +11,7 @@ import { apiRequest } from '@/lib/queryClient';
 import { useToast } from '@/hooks/use-toast';
 import { fadeIn } from '@/lib/animations';
 import Footer from '@/components/footer';
+import { useLanguage } from '../contexts/LanguageContext';
 
 // Estendi lo schema per la validazione del form
 const formSchema = insertUserSchema.extend({
@@ -27,6 +28,7 @@ type FormValues = z.infer<typeof formSchema>;
 
 export default function Signup() {
   const [, setLocation] = useLocation();
+  const { t } = useLanguage();
   const { toast } = useToast();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -53,16 +55,16 @@ export default function Signup() {
     },
     onSuccess: () => {
       toast({
-        title: "Registrazione completata",
-        description: "Il tuo account è stato creato con successo!",
+        title: t("account.signup.success"),
+        description: t("account.signup.created"),
       });
       // Reindirizza alla pagina di login dopo la registrazione
       setLocation('/login');
     },
     onError: (error: any) => {
       toast({
-        title: "Errore durante la registrazione",
-        description: error.message || "Si è verificato un errore. Riprova.",
+        title: t("account.signup.error"),
+        description: error.message || t("account.signup.failed"),
         variant: "destructive",
       });
     },
@@ -90,7 +92,7 @@ export default function Signup() {
                   <UserPlus size={24} />
                 </div>
               </div>
-              <h1 className="text-2xl font-bold text-gray-900">Crea un account</h1>
+              <h1 className="text-2xl font-bold text-gray-900">{t("account.signup.heading")}</h1>
               <p className="mt-2 text-sm text-gray-600">
                 Unisciti a Cyber Aware per accedere a risorse esclusive sulla sicurezza informatica
               </p>
@@ -112,7 +114,7 @@ export default function Signup() {
                       type="text"
                       {...register('fullName')}
                       className={`block w-full pl-10 pr-3 py-2 sm:text-sm border ${errors.fullName ? 'border-red-500' : 'border-gray-300'} rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500`}
-                      placeholder="Es. Mario Rossi"
+                      placeholder={t("account.example_name")}
                     />
                   </div>
                   {errors.fullName && (
@@ -134,7 +136,7 @@ export default function Signup() {
                       type="text"
                       {...register('username')}
                       className={`block w-full pl-10 pr-3 py-2 sm:text-sm border ${errors.username ? 'border-red-500' : 'border-gray-300'} rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500`}
-                      placeholder="Es. user123"
+                      placeholder={t("account.example_username")}
                     />
                   </div>
                   {errors.username && (
@@ -156,7 +158,7 @@ export default function Signup() {
                       type="email"
                       {...register('email')}
                       className={`block w-full pl-10 pr-3 py-2 sm:text-sm border ${errors.email ? 'border-red-500' : 'border-gray-300'} rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500`}
-                      placeholder="Es. mario.rossi@example.com"
+                      placeholder={t("account.example_email")}
                     />
                   </div>
                   {errors.email && (
@@ -178,7 +180,7 @@ export default function Signup() {
                       type={showPassword ? 'text' : 'password'}
                       {...register('password')}
                       className={`block w-full pl-10 pr-10 py-2 sm:text-sm border ${errors.password ? 'border-red-500' : 'border-gray-300'} rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500`}
-                      placeholder="Almeno 8 caratteri"
+                      placeholder={t("account.password_min")}
                     />
                     <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
                       <button
@@ -209,7 +211,7 @@ export default function Signup() {
                       type={showConfirmPassword ? 'text' : 'password'}
                       {...register('confirmPassword')}
                       className={`block w-full pl-10 pr-10 py-2 sm:text-sm border ${errors.confirmPassword ? 'border-red-500' : 'border-gray-300'} rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500`}
-                      placeholder="Ripeti la password"
+                      placeholder={t("account.repeat_password")}
                     />
                     <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
                       <button
@@ -238,7 +240,7 @@ export default function Signup() {
                   </div>
                   <div className="ml-3 text-sm">
                     <label htmlFor="acceptTerms" className="font-medium text-gray-700">
-                      Accetto i termini e le condizioni <span className="text-red-500">*</span>
+                      {t("account.accept_terms")} <span className="text-red-500">*</span>
                     </label>
                     <p className="text-gray-500">
                       Acconsento al trattamento dei miei dati personali in conformità con l'informativa sulla privacy.
@@ -265,7 +267,7 @@ export default function Signup() {
                         Registrazione in corso...
                       </div>
                     ) : (
-                      'Registrati'
+                      t('account.signup.submit')
                     )}
                   </button>
                 </div>
