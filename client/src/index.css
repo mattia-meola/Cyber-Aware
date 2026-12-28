@@ -59,9 +59,9 @@ h1,h2,h3 { letter-spacing: -.025em; }
 .ca-page :where(article, aside) {
   box-shadow: 0 10px 28px rgba(16,36,58,.045);
 }
-.ca-page > div > section:first-child :where(h1,h2,h3),
-.ca-page > div > section:first-child p,
-.ca-page > div > section:first-child a {
+.ca-page-institutional > div > section:first-child :where(h1,h2,h3),
+.ca-page-institutional > div > section:first-child p,
+.ca-page-institutional > div > section:first-child a {
   color: inherit;
 }
 @media (prefers-reduced-motion: reduce) {
