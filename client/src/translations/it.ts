@@ -472,6 +472,7 @@ const translations: Record<string, string> = {
   "account.login.intro": "Accedi per gestire il tuo profilo e accedere a risorse esclusive",
   "account.username_email": "Username o email",
   "account.username_placeholder": "Inserisci username o email",
+  "account.password_label": "Password",
   "account.password_placeholder": "Inserisci password",
   "account.remember": "Ricordami",
   "account.forgot": "Password dimenticata?",
