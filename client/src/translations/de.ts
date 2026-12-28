@@ -537,4 +537,11 @@ const translations: Record<string, string> = {
   "account.profile.save_preferences": "Einstellungen speichern",
   "account.forgot_unavailable": "Die Passwortwiederherstellung ist noch nicht verfügbar",
 
+  "account.accept_required": "Du musst die Nutzungsbedingungen akzeptieren",
+  "account.password_mismatch": "Die Passwörter stimmen nicht überein",
+  "account.password_current_required": "Gib dein aktuelles Passwort ein",
+  "account.profile.update_error": "Profil konnte nicht aktualisiert werden. Bitte versuche es erneut.",
+  "account.password.update_error": "Passwort konnte nicht aktualisiert werden. Bitte versuche es erneut.",
+  "account.logout.error": "Abmeldung nicht möglich.",
+
 export default translations;
