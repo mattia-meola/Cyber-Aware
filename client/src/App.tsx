@@ -103,7 +103,28 @@ function PageContext() {
 
 function App() {
   const [location] = useLocation();
-  const showFooter = !["/login", "/signup"].includes(location.replace(/\/$/, "") || "/");
+  const normalizedLocation = location.replace(/\/$/, "") || "/";
+  const showFooter = !["/login", "/signup"].includes(normalizedLocation);
+  const pageTone = normalizedLocation.startsWith("/divisioni/")
+    ? "ca-page-division"
+    : ({
+        "/": "ca-page-home",
+        "/progetto": "ca-page-project",
+        "/divisioni": "ca-page-division",
+        "/minacce": "ca-page-threats",
+        "/sicurezza": "ca-page-security",
+        "/risorse": "ca-page-resources",
+        "/notizie": "ca-page-news",
+        "/press": "ca-page-press",
+        "/contatti": "ca-page-contact",
+        "/accessibilita": "ca-page-editorial",
+        "/privacy": "ca-page-editorial",
+        "/cookie": "ca-page-editorial",
+        "/note-legali": "ca-page-editorial",
+        "/login": "ca-page-account",
+        "/signup": "ca-page-account",
+        "/profilo": "ca-page-account",
+      } as Record<string, string>)[normalizedLocation] || "ca-page-editorial";
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
@@ -113,7 +134,7 @@ function App() {
           </header>
           
           <PageContext />
-          <main className={`flex-grow ca-page ${(["/progetto", "/contatti", "/notizie", "/risorse", "/press", "/accessibilita", "/privacy", "/cookie", "/note-legali"].includes(location.replace(/\/$/, "") || "/") || (!pageNames[location.replace(/\/$/, "") || "/"] && !location.startsWith("/divisioni/"))) ? "ca-page-institutional" : ""}`} key={location}>
+          <main className={`flex-grow ca-page ${pageTone}`} key={location}>
             <Router />
           </main>
           
