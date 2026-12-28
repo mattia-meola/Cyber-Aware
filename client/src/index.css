@@ -680,3 +680,104 @@ main.ca-page .ca-audience-section .ca-audience-card :where(h3,p) { color:#f5f7fa
 main.ca-page .ca-audience-section .ca-audience-card p { color:#c6d0da!important; }
 main.ca-page .ca-audience-section .ca-audience-card span,
 main.ca-page .ca-audience-section .ca-audience-card svg { color:#a9c7e2!important; }
+
+
+/* Homepage art direction: explicit contrast and a consistent editorial rhythm. */
+main.ca-page-home .ca-home-hero {
+  min-height: 34rem;
+  background: #101f30 !important;
+  color: #f7f9fc !important;
+}
+main.ca-page-home .ca-home-hero h1,
+main.ca-page-home .ca-home-hero .ca-home-title {
+  color: #f7f9fc !important;
+  text-wrap: balance;
+}
+main.ca-page-home .ca-home-hero .ca-home-eyebrow { color:#91c9ed !important; }
+main.ca-page-home .ca-home-hero .ca-home-lead { color:#c7d4e0 !important; }
+main.ca-page-home .ca-home-hero .ca-home-primary {
+  background:#1682c4 !important;
+  color:#fff !important;
+  box-shadow:0 10px 28px rgba(0,104,171,.24);
+  transition:background .2s ease, transform .2s ease;
+}
+main.ca-page-home .ca-home-hero .ca-home-primary:hover {
+  background:#2498d8 !important;
+  transform:translateY(-2px);
+}
+main.ca-page-home .ca-home-hero .ca-home-secondary { color:#d5e5f2 !important; }
+main.ca-page-home .ca-home-hero .ca-home-secondary:hover { color:#fff !important; }
+main.ca-page-home .ca-home-network {
+  background:linear-gradient(145deg,rgba(30,58,81,.78),rgba(14,32,49,.92)) !important;
+  border-color:rgba(162,202,231,.24) !important;
+  box-shadow:0 28px 80px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.06);
+}
+main.ca-page-home .ca-home-hero .ca-home-visual-caption,
+main.ca-page-home .ca-home-hero .ca-home-bottom-label { color:#91a9bd !important; }
+main.ca-page-home .ca-home-hero .border-t { border-color:rgba(183,207,228,.18) !important; }
+main.ca-page-home > div > section:nth-of-type(2) {
+  background:#fff !important;
+  border-color:#e4e8ed !important;
+}
+main.ca-page-home > div > section:nth-of-type(2) > div {
+  padding-top:clamp(4.5rem,8vw,7.5rem) !important;
+  padding-bottom:clamp(4.5rem,8vw,7.5rem) !important;
+}
+main.ca-page-home > div > section:nth-of-type(2) h2 {
+  max-width:52rem;
+  font-size:clamp(2.35rem,4.2vw,3.7rem) !important;
+  line-height:1.04 !important;
+  letter-spacing:-.045em !important;
+  color:#172638 !important;
+}
+main.ca-page-home > div > section:nth-of-type(2) p:not(:first-child) {
+  color:#596879 !important;
+}
+main.ca-page-home > div > section:nth-of-type(3) {
+  background:#f1f4f7 !important;
+  border-color:#e1e6eb !important;
+}
+main.ca-page-home > div > section:nth-of-type(3) h2,
+main.ca-page-home > div > section:nth-of-type(3) h3 { color:#172638 !important; }
+main.ca-page-home > div > section:nth-of-type(3) p { color:#5c6875 !important; }
+main.ca-page-home > div > section:nth-of-type(3) article {
+  background:#fff !important;
+  border-color:#dfe5eb !important;
+  border-radius:1.1rem !important;
+  box-shadow:0 8px 26px rgba(22,39,58,.045) !important;
+}
+main.ca-page-home > div > section:nth-of-type(3) article h3 { color:#172638 !important; }
+main.ca-page-home > div > section:nth-of-type(3) article p { color:#5c6875 !important; }
+main.ca-page-home > div > section:nth-of-type(4) {
+  background:#14283b !important;
+}
+main.ca-page-home > div > section:nth-of-type(4) h2,
+main.ca-page-home > div > section:nth-of-type(4) h3 { color:#f7f9fc !important; }
+main.ca-page-home > div > section:nth-of-type(4) p { color:#c3d0dc !important; }
+main.ca-page-home > div > section:nth-of-type(4) > div > p:first-child { color:#8fc7eb !important; }
+main.ca-page-home > div > section:nth-of-type(4) article {
+  background:#203a52 !important;
+  border-color:rgba(175,207,232,.2) !important;
+}
+main.ca-page-home > div > section:nth-of-type(5) {
+  background:#f1f4f7 !important;
+  border-color:#e1e6eb !important;
+}
+main.ca-page-home > div > section:nth-of-type(5) h2,
+main.ca-page-home > div > section:nth-of-type(5) h3 { color:#172638 !important; }
+main.ca-page-home > div > section:nth-of-type(5) p { color:#5c6875 !important; }
+main.ca-page-home > div > section:nth-of-type(5) .ca-panel {
+  background:#fff !important;
+  border-color:#dfe5eb !important;
+  border-radius:1rem !important;
+}
+main.ca-page-home > div > section:nth-of-type(6) {
+  background:#fff !important;
+  border-color:#e4e8ed !important;
+}
+main.ca-page-home > div > section:nth-of-type(6) :where(h2,h3) { color:#172638 !important; }
+main.ca-page-home > div > section:nth-of-type(6) p { color:#5c6875 !important; }
+@media(max-width:767px) {
+  main.ca-page-home .ca-home-hero { min-height:0; }
+  main.ca-page-home .ca-home-hero .ca-home-bottom-label:last-child { display:none; }
+}
