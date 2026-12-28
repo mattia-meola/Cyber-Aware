@@ -65,21 +65,21 @@ export default function Login() {
   };
   
   return (
-    <div className="min-h-screen bg-gray-50 font-sans">
-      <div className="container mx-auto px-4 py-16">
+    <div className="min-h-screen bg-[#f5f5f7] font-sans text-[#1d1d1f]">
+      <div className="container mx-auto px-4 py-16 md:py-24">
         <motion.div 
-          className="max-w-md mx-auto bg-white rounded-lg shadow-md overflow-hidden"
+          className="max-w-md mx-auto overflow-hidden rounded-[2rem] border border-[#d2d2d7] bg-white shadow-[0_24px_80px_rgba(0,0,0,.08)]"
           initial="hidden"
           animate="visible"
           variants={fadeIn}
         >
-          <div className="p-6 sm:p-8">
+          <div className="p-7 sm:p-10">
             <div className="text-center mb-8">
-              <h1 className="text-2xl font-bold text-gray-900">{t("account.login.heading")}</h1>
-              <p className="mt-2 text-sm text-gray-600">
+              <h1 className="text-3xl font-semibold tracking-tight text-[#1d1d1f]">{t("account.login.heading")}</h1>
+              <p className="mt-3 text-base leading-7 text-[#515154]">
                 {t("account.login.intro")}
               </p>
-              <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-left text-sm text-amber-900" role="status">
+              <p className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-left text-sm leading-6 text-amber-950" role="status">
                 {t("account.unavailable")}
               </p>
             </div>
@@ -88,7 +88,7 @@ export default function Login() {
               <div className="space-y-6">
                 {/* Username o Email */}
                 <div>
-                  <label htmlFor="username" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label htmlFor="username" className="mb-2 block text-sm font-semibold text-[#333336]">
                     {t("account.username_email")}
                   </label>
                   <div className="relative rounded-md shadow-sm">
@@ -99,18 +99,18 @@ export default function Login() {
                       id="username"
                       type="text"
                       {...register('username')}
-                      className={`block w-full pl-10 pr-3 py-2 sm:text-sm border ${errors.username ? 'border-red-500' : 'border-gray-300'} rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500`}
+                      className={`block w-full pl-10 pr-3 py-2 sm:text-sm border ${errors.username ? 'border-red-500' : 'border-[#d2d2d7]'} rounded-md focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600`}
                       placeholder={t("account.username_placeholder")}
                     />
                   </div>
                   {errors.username && (
-                    <p className="mt-1 text-sm text-red-600">{errors.username.message}</p>
+                    <p className="mt-1 text-sm text-red-700">{errors.username.message}</p>
                   )}
                 </div>
                 
                 {/* Password */}
                 <div>
-                  <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label htmlFor="password" className="mb-2 block text-sm font-semibold text-[#333336]">
                     {t("account.password_label")}
                   </label>
                   <div className="relative rounded-md shadow-sm">
@@ -121,21 +121,21 @@ export default function Login() {
                       id="password"
                       type={showPassword ? 'text' : 'password'}
                       {...register('password')}
-                      className={`block w-full pl-10 pr-10 py-2 sm:text-sm border ${errors.password ? 'border-red-500' : 'border-gray-300'} rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500`}
+                      className={`block w-full pl-10 pr-10 py-2 sm:text-sm border ${errors.password ? 'border-red-500' : 'border-[#d2d2d7]'} rounded-md focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600`}
                       placeholder={t("account.password_placeholder")}
                     />
                     <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="text-gray-400 hover:text-gray-500 focus:outline-none"
+                        className="text-[#86868b] hover:text-[#1d1d1f] focus:outline-none"
                       >
                         {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                       </button>
                     </div>
                   </div>
                   {errors.password && (
-                    <p className="mt-1 text-sm text-red-600">{errors.password.message}</p>
+                    <p className="mt-1 text-sm text-red-700">{errors.password.message}</p>
                   )}
                 </div>
                 
@@ -146,7 +146,7 @@ export default function Login() {
                       id="rememberMe"
                       type="checkbox"
                       {...register('rememberMe')}
-                      className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                      className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-[#d2d2d7] rounded"
                     />
                     <label htmlFor="rememberMe" className="ml-2 block text-sm text-gray-700">
                       {t("account.remember")}
@@ -165,7 +165,7 @@ export default function Login() {
                   <button
                     type="submit"
                     disabled
-                    className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50"
+                    className="w-full flex justify-center rounded-full border border-transparent bg-[#007f78] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#006b65] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50"
                   >
                     {isSubmitting || loginMutation.isPending ? (
                       <div className="flex items-center">
