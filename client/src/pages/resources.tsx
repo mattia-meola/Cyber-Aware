@@ -15,7 +15,7 @@ export default function Resources() {
   const types = ["all", ...resources.map((item) => String(item.typeKey))];
   const visibleResources = activeType === "all" ? resources : resources.filter((item) => String(item.typeKey) === activeType);
 
-  return <div className="min-h-screen bg-slate-50 text-slate-900">
+  return <div className="min-h-screen bg-transparent text-slate-900">
     <section className="bg-gradient-to-br from-[#10243a] to-[#194456] text-white py-16 md:py-24 px-4">
       <div className="max-w-6xl mx-auto">
         <p className="uppercase tracking-widest text-sm font-semibold text-teal-300 mb-3">{t("resources.eyebrow")}</p>
@@ -25,7 +25,7 @@ export default function Resources() {
     </section>
     <section className="max-w-6xl mx-auto px-4 py-12 md:py-16">
       <div className="flex items-center gap-3 mb-6"><BookOpen className="text-teal-700"/><h2 className="text-2xl md:text-3xl font-bold">{t("resources.library")}</h2></div>
-      <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="{t("resources.filter")}">
+      <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label={t("resources.filter")}>
         {types.map((type) => <button key={type} type="button" aria-pressed={activeType === type} onClick={() => setActiveType(type)} className={activeType === type ? "rounded-full bg-[#10243a] px-4 py-2 text-sm font-semibold text-white" : "rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-teal-700 hover:text-teal-800"}>{type === "all" ? t("resources.all") : t("resources.type" + type)}</button>)}
       </div>
       <p className="mb-4 text-sm text-slate-500" aria-live="polite">{visibleResources.length} {visibleResources.length === 1 ? t("resources.count.one") : t("resources.count.many")}</p>
