@@ -694,6 +694,15 @@ const translations: Record<string, string> = {
   'division.duration2': "6 moduli · durata indicativa 8 ore",
   'division.duration3': "5 moduli · durata indicativa 6 ore",
   'division.duration4': "Percorso personalizzabile · esempio",
+
+  'security.backup_desc': "Conserva copie aggiornate dei file importanti utilizzando supporti o servizi adeguati alle tue esigenze.",
+  'threats.malware_desc': "Software dannoso può compromettere dispositivi o dati. Approfondisci le diverse categorie e il loro impatto.",
+  'threats.ransomware_desc': "Una categoria di malware che può bloccare l'accesso ai dati e richiedere un pagamento per ripristinarlo.",
+  'threats.social_desc': "Tecniche di manipolazione che fanno leva sulla fiducia o sull'urgenza per influenzare le decisioni delle persone.",
+  'threats.ddos_desc': "Tentativi di rendere un servizio indisponibile sovraccaricandolo con un volume elevato di richieste.",
+};
+
+Object.assign(translations, {
   'footer.accessibility': "Accessibilità",
   'footer.cookie_policy': "Cookie policy",
   'footer.copyright': "Tutti i diritti riservati.",
@@ -701,12 +710,7 @@ const translations: Record<string, string> = {
   'footer.learn_more': "Scopri di più",
   'nav.divisions': "Divisioni",
   'nav.home': "Home",
-  'nav.press': "Press Center",
-  'security.backup_desc': "Conserva copie aggiornate dei file importanti utilizzando supporti o servizi adeguati alle tue esigenze.",
-  'threats.malware_desc': "Software dannoso può compromettere dispositivi o dati. Approfondisci le diverse categorie e il loro impatto.",
-  'threats.ransomware_desc': "Una categoria di malware che può bloccare l'accesso ai dati e richiedere un pagamento per ripristinarlo.",
-  'threats.social_desc': "Tecniche di manipolazione che fanno leva sulla fiducia o sull'urgenza per influenzare le decisioni delle persone.",
-  'threats.ddos_desc': "Tentativi di rendere un servizio indisponibile sovraccaricandolo con un volume elevato di richieste.",
-};
+  'nav.press': "Press Center"
+});
 
 export default translations;
