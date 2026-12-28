@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight, Newspaper, Layers, BookOpen } from "lucide-react";
 
@@ -7,6 +8,10 @@ const updates = [
 ];
 
 export default function Notizie() {
+  const [activeCategory, setActiveCategory] = useState("Tutte");
+  const categories = ["Tutte", ...Array.from(new Set(updates.map((item) => item.category)))];
+  const visibleUpdates = activeCategory === "Tutte" ? updates : updates.filter((item) => item.category === activeCategory);
+
   return <main className="min-h-screen bg-slate-50 text-slate-900">
     <section className="bg-gradient-to-br from-[#10243a] to-[#194456] text-white py-16 md:py-24 px-4">
       <div className="max-w-6xl mx-auto">
@@ -17,9 +22,13 @@ export default function Notizie() {
     </section>
     <section className="max-w-6xl mx-auto px-4 py-12 md:py-16">
       <div className="flex items-center gap-3 mb-6"><Newspaper className="text-teal-700"/><h2 className="text-2xl md:text-3xl font-bold">In evidenza</h2></div>
-      <p className="text-slate-600 mb-8">Approfondimenti istituzionali. Le notizie datate saranno pubblicate quando disponibili.</p>
+      <p className="text-slate-600 mb-5">Approfondimenti istituzionali. Le notizie datate saranno pubblicate quando disponibili.</p>
+      <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filtra gli aggiornamenti per categoria">
+        {categories.map((category) => <button key={category} type="button" aria-pressed={activeCategory === category} onClick={() => setActiveCategory(category)} className={activeCategory === category ? "rounded-full bg-[#10243a] px-4 py-2 text-sm font-semibold text-white" : "rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-teal-700 hover:text-teal-800"}>{category}</button>)}
+      </div>
+      <p className="mb-4 text-sm text-slate-500" aria-live="polite">{visibleUpdates.length} {visibleUpdates.length === 1 ? "contenuto" : "contenuti"}</p>
       <div className="grid gap-6 md:grid-cols-2">
-        {updates.map(({title, category, description, href, icon: Icon}) => <article key={title} className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        {visibleUpdates.map(({title, category, description, href, icon: Icon}) => <article key={title} className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
           <div className="bg-[#e6f2f1] p-8 text-teal-800"><Icon size={40} aria-hidden="true"/></div>
           <div className="p-6 md:p-8"><p className="text-sm font-semibold text-teal-700 mb-2">{category}</p><h3 className="text-2xl font-bold mb-3">{title}</h3><p className="text-slate-600 mb-5">{description}</p>
           <Link href={href} className="inline-flex items-center gap-2 font-semibold text-teal-800 hover:underline">Approfondisci <ArrowRight size={18}/></Link></div>
