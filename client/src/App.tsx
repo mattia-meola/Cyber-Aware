@@ -61,20 +61,6 @@ const divisionNames: Record<string, string> = {
   mosaic: "MOSAIC", civis: "CIVIS", academy: "CyberAware Academy", kids: "CyberAware Kids"
 };
 
-const pageDescriptions: Record<string, string> = {
-  "/": "Scopri CyberAware, il progetto, le sue iniziative e le informazioni istituzionali.",
-  "/progetto": "Conosci identità, missione, visione, valori e percorso di sviluppo di CyberAware.",
-  "/divisioni": "Consulta la panoramica delle iniziative CyberAware e le informazioni sui rispettivi percorsi.",
-  "/notizie": "Leggi le comunicazioni istituzionali e gli approfondimenti pubblicati da CyberAware.",
-  "/risorse": "Consulta la biblioteca di schede introduttive e materiali informativi di CyberAware.",
-  "/press": "Informazioni istituzionali e riferimenti per giornalisti, redazioni e interlocutori.",
-  "/contatti": "Consulta i percorsi informativi e i riferimenti disponibili per contattare CyberAware.",
-  "/accessibilita": "Informazioni sull'organizzazione dei contenuti e sugli obiettivi di accessibilità del sito.",
-  "/privacy": "Informazioni sulla privacy e sul trattamento dei dati presentate nella pagina dimostrativa.",
-  "/cookie": "Informazioni sui cookie presentate nella pagina dimostrativa di CyberAware.",
-  "/note-legali": "Note legali e informazioni generali sul carattere dimostrativo del sito."
-};
-
 function PageContext() {
   const [location] = useLocation();
   const { t } = useLanguage();
@@ -90,7 +76,7 @@ function PageContext() {
   };
   const name = division || localizedPageNames[path] || pageNames[path] || (path === "/" ? "Home" : t("404.title"));
   React.useEffect(() => {
-    document.title = name === "Home" ? "Cyber Aware — Consapevolezza digitale" : name + " | Cyber Aware";
+    document.title = path === "/" ? "Cyber Aware — Consapevolezza digitale" : name + " | Cyber Aware";
     const description = path === "/"
       ? t("search.page.home.body") + " — CyberAware"
       : division
