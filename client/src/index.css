@@ -36,3 +36,31 @@ h1,h2,h3 { letter-spacing: -.025em; }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
 }
+
+/* Fondo istituzionale: superfici stratificate e accenti coerenti con la homepage. */
+.ca-page-institutional {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(56,214,192,.10), transparent 34rem),
+    radial-gradient(ellipse at 92% 58%, rgba(23,103,109,.08), transparent 38rem),
+    linear-gradient(180deg, #eaf2f4 0%, #f5f8f9 48%, #e8f1f3 100%);
+}
+.ca-page-institutional > div {
+  background-color: transparent !important;
+}
+.ca-page-institutional > div > section:not(:first-child) {
+  scroll-margin-top: 6rem;
+}
+.ca-page-institutional :where(article, aside) {
+  box-shadow: 0 10px 28px rgba(16,36,58,.045);
+}
+.ca-page-institutional :where(h1,h2,h3) {
+  color: var(--ca-ink);
+}
+.ca-page-institutional > div > section:first-child :where(h1,h2,h3),
+.ca-page-institutional > div > section:first-child p,
+.ca-page-institutional > div > section:first-child a {
+  color: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ca-page-institutional { background-attachment: scroll; }
+}
