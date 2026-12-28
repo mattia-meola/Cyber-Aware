@@ -92,7 +92,7 @@ function PageContext() {
     if (twitterDescription) twitterDescription.setAttribute("content", description);
   }, [name, path, division, t]);
   if (path === "/" || path === "/login" || path === "/signup") return null;
-  return <nav aria-label={t("breadcrumb.label")} className="border-b border-slate-200 bg-white">
+  return <nav aria-label={t("navigation")} className="border-b border-slate-200 bg-white">
     <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-3 text-sm text-slate-600">
       <Link href="/" className="hover:underline">{t("nav.home")}</Link><span aria-hidden="true">/</span>
       {division && <><Link href="/divisioni" className="hover:underline">{t("nav.divisions")}</Link><span aria-hidden="true">/</span></>}
