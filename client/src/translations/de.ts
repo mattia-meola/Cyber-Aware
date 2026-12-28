@@ -713,6 +713,8 @@ Object.assign(translations, {
   'nav.press': "Pressebereich",
   'breadcrumb': "Brotkrumennavigation",
   '404.alternatives': "Alternative Wege"
+  'account.show_password': "Passwort anzeigen",
+  'account.hide_password': "Passwort verbergen",
 });
 
 export default translations;
