@@ -56,17 +56,12 @@ export const LanguageProvider = ({ children }: LanguageProviderProps) => {
       ? browserLanguage as LanguageCode
       : 'it';
   });
-  // Stato per le traduzioni
-  const [translations, setTranslations] = useState<Record<string, string>>(translationMap.it);
+  // Il dizionario segue direttamente la lingua selezionata: nessun render iniziale nella lingua sbagliata.
+  const translations = translationMap[language] || translationMap.it;
 
   // Mantiene coerente la lingua dichiarata nel documento con quella selezionata.
   useEffect(() => {
     document.documentElement.lang = language;
-  }, [language]);
-
-  // Aggiorna le traduzioni quando cambia la lingua
-  useEffect(() => {
-    setTranslations(translationMap[language] || translationMap.it);
   }, [language]);
 
   // Funzione per ottenere la traduzione di una chiave
