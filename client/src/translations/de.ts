@@ -694,6 +694,15 @@ const translations: Record<string, string> = {
   'division.duration2': "6 Module · geschätzte Dauer: 8 Stunden",
   'division.duration3': "5 Module · geschätzte Dauer: 6 Stunden",
   'division.duration4': "Anpassbarer Lernpfad · Beispiel",
+
+  'security.backup_desc': "Bewahre aktuelle Kopien wichtiger Dateien auf geeigneten Speichermedien oder Diensten auf.",
+  'threats.malware_desc': "Schadsoftware kann Geräte oder Daten beeinträchtigen. Informiere dich über verschiedene Arten und mögliche Auswirkungen.",
+  'threats.ransomware_desc': "Eine Art von Schadsoftware, die den Zugriff auf Daten sperren und für die Wiederherstellung eine Zahlung verlangen kann.",
+  'threats.social_desc': "Manipulationstechniken, die Vertrauen oder Dringlichkeit ausnutzen, um Entscheidungen zu beeinflussen.",
+  'threats.ddos_desc': "Versuche, einen Dienst durch eine große Anzahl von Anfragen nicht verfügbar zu machen.",
+};
+
+Object.assign(translations, {
   'footer.accessibility': "Barrierefreiheit",
   'footer.cookie_policy': "Cookie-Richtlinie",
   'footer.copyright': "Alle Rechte vorbehalten.",
@@ -701,12 +710,7 @@ const translations: Record<string, string> = {
   'footer.learn_more': "Mehr erfahren",
   'nav.divisions': "Bereiche",
   'nav.home': "Startseite",
-  'nav.press': "Pressebereich",
-  'security.backup_desc': "Bewahre aktuelle Kopien wichtiger Dateien auf geeigneten Speichermedien oder Diensten auf.",
-  'threats.malware_desc': "Schadsoftware kann Geräte oder Daten beeinträchtigen. Informiere dich über verschiedene Arten und mögliche Auswirkungen.",
-  'threats.ransomware_desc': "Eine Art von Schadsoftware, die den Zugriff auf Daten sperren und für die Wiederherstellung eine Zahlung verlangen kann.",
-  'threats.social_desc': "Manipulationstechniken, die Vertrauen oder Dringlichkeit ausnutzen, um Entscheidungen zu beeinflussen.",
-  'threats.ddos_desc': "Versuche, einen Dienst durch eine große Anzahl von Anfragen nicht verfügbar zu machen.",
-};
+  'nav.press': "Pressebereich"
+});
 
 export default translations;
