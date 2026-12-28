@@ -12,8 +12,8 @@ import { useLocation } from 'wouter';
 import { useLanguage } from '../contexts/LanguageContext';
 // Schema per l'aggiornamento del profilo
 const profileSchema = z.object({
-  fullName: z.string().min(1, "Il nome completo è obbligatorio"),
-  email: z.string().email("Email non valida"),
+  fullName: z.string().min(1, "required"),
+  email: z.string().email("email"),
 });
 
 // Schema per il cambio password
