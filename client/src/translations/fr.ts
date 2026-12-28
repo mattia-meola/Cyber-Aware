@@ -408,6 +408,23 @@ const translations: Record<string, string> = {
   "home.division.desc3": "Un parcours d’apprentissage pour développer les connaissances et les compétences numériques.",
   "home.division.label4": "Éducation",
   "home.division.desc4": "Des contenus éducatifs destinés aux jeunes et aux personnes qui les accompagnent.",
+  // Risultati ricerca istituzionale
+  "search.page.home": "Accueil",
+  "search.page.home.body": "Présentation générale de CyberAware",
+  "search.page.project": "Le projet",
+  "search.page.project.body": "Identité, mission, vision et organisation",
+  "search.page.divisions": "Divisions",
+  "search.page.divisions.body": "Présentation des projets et des initiatives",
+  "search.page.news": "Actualités",
+  "search.page.news.body": "Communications et mises à jour institutionnelles",
+  "search.page.resources": "Ressources",
+  "search.page.resources.body": "Bibliothèque et documents introductifs",
+  "search.page.press": "Espace presse",
+  "search.page.press.body": "Informations destinées à la presse",
+  "search.page.contacts": "Contact",
+  "search.page.contacts.body": "Informations et modalités de contact",
+  "search.page.access": "Accessibilité",
+  "search.page.access.body": "Informations sur l’accessibilité du site",
 };
 
 export default translations;
