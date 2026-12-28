@@ -79,6 +79,9 @@ export default function Login() {
               <p className="mt-2 text-sm text-gray-600">
                 {t("account.login.intro")}
               </p>
+              <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-left text-sm text-amber-900" role="status">
+                {t("account.unavailable")}
+              </p>
             </div>
             
             <form onSubmit={handleSubmit(onSubmit)}>
@@ -151,9 +154,9 @@ export default function Login() {
                   </div>
                   
                   <div className="text-sm">
-                    <a href="#" className="font-medium text-blue-600 hover:text-blue-500">
+                    <span className="font-medium text-slate-500">
                       {t("account.forgot_unavailable")}
-                    </a>
+                    </span>
                   </div>
                 </div>
                 
@@ -161,7 +164,7 @@ export default function Login() {
                 <div>
                   <button
                     type="submit"
-                    disabled={isSubmitting}
+                    disabled
                     className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50"
                   >
                     {isSubmitting || loginMutation.isPending ? (
