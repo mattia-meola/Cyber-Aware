@@ -58,19 +58,19 @@ function NetworkGraphic() {
 export default function HeroSection() {
   const { t } = useLanguage();
   return (
-    <section className="relative overflow-hidden bg-[#10243A] px-4 py-16 text-white md:py-24">
+    <section className="ca-apple-hero relative overflow-hidden bg-[#05080d] px-4 pb-10 pt-20 text-white md:pb-14 md:pt-28">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-30" style={{backgroundImage: "radial-gradient(circle at 80% 45%, #267d82 0%, transparent 42%), linear-gradient(90deg, #ffffff0a 1px, transparent 1px), linear-gradient(#ffffff0a 1px, transparent 1px)", backgroundSize: "auto, 48px 48px, 48px 48px"}} />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.25fr_0.75fr]">
-        <div className="max-w-3xl">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-teal-300/30 bg-white/5 px-4 py-2 text-sm font-semibold text-[#38D6C0]"><span className="h-2 w-2 rounded-full bg-[#38D6C0]" aria-hidden="true"/> {t("hero.eyebrow")}</p>
-          <h1 className="mb-5 text-4xl font-bold leading-tight sm:text-5xl md:text-6xl">{t("institutional.hero.title")}</h1>
-          <p className="mb-8 max-w-2xl text-lg leading-8 text-slate-200">{t("hero.body")}</p>
-          <div className="flex flex-wrap items-center gap-4">
-            <Link href="/divisioni" className="inline-flex items-center gap-2 rounded-xl bg-[#38D6C0] px-6 py-3 font-semibold text-[#10243A] hover:bg-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{t("hero.divisions")} <ArrowRight size={20}/></Link>
-            <Link href="/progetto" className="inline-flex items-center rounded-xl border border-white/40 px-6 py-3 font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{t("hero.project")}</Link>
+      <div className="relative mx-auto flex max-w-7xl flex-col items-center text-center">
+        <div className="max-w-5xl">
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-teal-300">{t("hero.eyebrow")}</p>
+          <h1 className="mb-6 text-5xl font-semibold leading-[1.04] tracking-[-0.045em] sm:text-6xl md:text-7xl lg:text-[5.5rem]">{t("institutional.hero.title")}</h1>
+          <p className="mx-auto mb-8 max-w-3xl text-lg leading-8 text-slate-300 md:text-xl">{t("hero.body")}</p>
+          <div className="flex flex-wrap items-center justify-center gap-7">
+            <Link href="/divisioni" className="inline-flex items-center gap-2 rounded-full bg-[#38D6C0] px-6 py-3 font-semibold text-[#10243A] hover:bg-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{t("hero.divisions")} <ArrowRight size={20}/></Link>
+            <Link href="/progetto" className="inline-flex items-center gap-1 font-semibold text-sky-300 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{t("hero.project")}</Link>
           </div>
         </div>
-        <NetworkGraphic />
+        <div className="mt-14 w-full max-w-6xl md:mt-16"><NetworkGraphic /></div>
       </div>
     </section>
   );
