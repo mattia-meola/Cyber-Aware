@@ -457,3 +457,23 @@ main.ca-page .ca-audience-section article {
 @media (prefers-reduced-motion: reduce) {
   main.ca-page :where(button,a) { transition-duration: .01ms !important; }
 }
+
+/* Normalizza anche i componenti chiari annidati nelle pagine interne. */
+main.ca-page [class~="bg-white"],
+main.ca-page [class~="bg-slate-50"],
+main.ca-page [class~="bg-gray-50"] {
+  background: linear-gradient(145deg,rgba(27,62,78,.97),rgba(17,45,62,.98)) !important;
+  color: #e8f2f5;
+  border-color: rgba(133,190,197,.22);
+}
+main.ca-page [class~="bg-blue-50"],
+main.ca-page [class~="bg-violet-50"],
+main.ca-page [class~="bg-teal-50"],
+main.ca-page [class~="bg-amber-50"] {
+  background: rgba(35,72,88,.78) !important;
+  border-color: rgba(133,190,197,.22);
+}
+main.ca-page [class~="text-slate-400"],
+main.ca-page [class~="text-slate-500"],
+main.ca-page [class~="text-slate-600"],
+main.ca-page [class~="text-slate-700"] { color: #bdcdd5 !important; }
