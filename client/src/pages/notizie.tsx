@@ -16,10 +16,10 @@ export default function Notizie() {
 
   return <div className="min-h-screen bg-[#f5f5f7] text-[#1d1d1f]">
     <section className="bg-gradient-to-br from-[#10243a] to-[#194456] text-white py-16 md:py-24 px-4">
-      <div className="max-w-6xl mx-auto">
+      <div className="mx-auto max-w-5xl text-center">
         <p className="uppercase tracking-widest text-sm font-semibold text-teal-300 mb-3">{t("news.eyebrow")}</p>
-        <h1 className="text-4xl md:text-6xl font-bold mb-4">{t("institutional.news.title")}</h1>
-        <p className="text-lg md:text-xl text-slate-200 max-w-3xl">{t("news.body")}</p>
+        <h1 className="text-5xl font-semibold tracking-tight mb-5 md:text-7xl">{t("institutional.news.title")}</h1>
+        <p className="mx-auto max-w-3xl text-lg leading-8 text-slate-200 md:text-xl">{t("news.body")}</p>
       </div>
     </section>
     <section className="max-w-6xl mx-auto px-4 py-12 md:py-16">
