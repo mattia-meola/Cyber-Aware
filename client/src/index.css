@@ -223,3 +223,20 @@ main.ca-page .ca-panel {
       linear-gradient(160deg, #e1ebef 0%, #dce7ed 100%);
   }
 }
+
+
+/* Sezione destinatari: contrasto deciso e schede integrate nel tema scuro. */
+main.ca-page .ca-audience-section {
+  background: linear-gradient(135deg, #10283d 0%, #164653 56%, #102f43 100%) !important;
+  color: #f8fafc;
+}
+main.ca-page .ca-audience-section .ca-audience-card {
+  background: linear-gradient(145deg, rgba(24,66,79,.88), rgba(13,43,61,.94)) !important;
+  border-color: rgba(130,220,211,.22) !important;
+  box-shadow: 0 18px 42px rgba(3,18,31,.22);
+  padding: 1.5rem;
+}
+main.ca-page .ca-audience-section .ca-audience-card:hover {
+  border-color: rgba(112,229,213,.55) !important;
+  box-shadow: 0 22px 48px rgba(3,18,31,.3);
+}
