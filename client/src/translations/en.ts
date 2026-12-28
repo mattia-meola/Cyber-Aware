@@ -206,6 +206,13 @@ const translations: Record<string, string> = {
   "contact.channels.warning": "Do not submit or share personal data through example contact details.",
   "contact.cta.kicker": "Keep exploring",
   "contact.cta.title": "Get to know CyberAware",
+  "contact.prewrite.context": "Context",
+  "contact.prewrite.context.body": "The relevant page or project.",
+  "contact.prewrite.objective": "Objective",
+  "contact.prewrite.objective.body": "The information or discussion you would like to initiate.",
+  "contact.prewrite.timing": "Timing",
+  "contact.prewrite.timing.body": "Any relevant dates, if applicable.",
+  "contact.prewrite.note": "These guidelines are indicative: a request submission form is not currently available.",
   "contact.cta.body": "Read the institutional overview and general information.",
   // Hero istituzionale
   "hero.eyebrow": "Cyber Aware ecosystem",
