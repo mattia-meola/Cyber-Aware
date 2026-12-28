@@ -209,7 +209,7 @@ const translations: Record<string, string> = {
   "contact.cta.body": "Consulta la presentazione istituzionale e le informazioni generali.",
   // Hero istituzionale
   "hero.eyebrow": "Ecosistema Cyber Aware",
-  "hero.title": "Conoscenza e consapevolezza digitale.",
+  "institutional.hero.title": "Conoscenza e consapevolezza digitale.",
   "hero.body": "Cyber Aware collega intelligence, assistenza documentale e formazione in un ecosistema di progetti rivolto a cittadini, organizzazioni e giovani.",
   "hero.divisions": "Esplora le divisioni",
   "hero.project": "Il progetto",
@@ -296,7 +296,7 @@ const translations: Record<string, string> = {
   "project.cta.link": "Vai ai contatti",
   // Pagina Notizie
   "news.eyebrow": "CyberAware · Editoriale",
-  "news.title": "Notizie e aggiornamenti",
+  "institutional.news.title": "Notizie e aggiornamenti",
   "news.body": "Uno spazio per comunicazioni istituzionali e approfondimenti. Gli aggiornamenti con data di pubblicazione saranno riconoscibili come tali.",
   "news.featured": "In evidenza",
   "news.intro": "Approfondimenti istituzionali. Le notizie datate saranno pubblicate quando disponibili.",
@@ -323,7 +323,7 @@ const translations: Record<string, string> = {
   "news.item.education.body": "Una presentazione del percorso dedicato alla formazione e allo sviluppo delle competenze professionali.",
   // Pagina Risorse
   "resources.eyebrow": "CyberAware · Biblioteca",
-  "resources.title": "Risorse e approfondimenti",
+  "institutional.resources.title": "Risorse e approfondimenti",
   "resources.body": "Materiali introduttivi e percorsi per conoscere i progetti dell’ecosistema CyberAware.",
   "resources.library": "Biblioteca dei progetti",
   "resources.filter": "Filtra le risorse per tipologia",
