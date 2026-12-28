@@ -694,6 +694,15 @@ const translations: Record<string, string> = {
   'division.duration2': "6 modules · durée indicative : 8 heures",
   'division.duration3': "5 modules · durée indicative : 6 heures",
   'division.duration4': "Parcours personnalisable · exemple",
+
+  'security.backup_desc': "Conservez des copies à jour de vos fichiers importants à l’aide de supports ou services adaptés à vos besoins.",
+  'threats.malware_desc': "Les logiciels malveillants peuvent affecter les appareils ou les données. Découvrez leurs catégories et leurs effets possibles.",
+  'threats.ransomware_desc': "Une catégorie de logiciels malveillants pouvant bloquer l’accès aux données et exiger un paiement pour le rétablir.",
+  'threats.social_desc': "Des techniques de manipulation qui exploitent la confiance ou l’urgence pour influencer les décisions.",
+  'threats.ddos_desc': "Tentatives de rendre un service indisponible en le surchargeant avec un grand volume de requêtes.",
+};
+
+Object.assign(translations, {
   'footer.accessibility': "Accessibilité",
   'footer.cookie_policy': "Politique relative aux cookies",
   'footer.copyright': "Tous droits réservés.",
@@ -701,12 +710,7 @@ const translations: Record<string, string> = {
   'footer.learn_more': "En savoir plus",
   'nav.divisions': "Divisions",
   'nav.home': "Accueil",
-  'nav.press': "Espace presse",
-  'security.backup_desc': "Conservez des copies à jour de vos fichiers importants à l’aide de supports ou services adaptés à vos besoins.",
-  'threats.malware_desc': "Les logiciels malveillants peuvent affecter les appareils ou les données. Découvrez leurs catégories et leurs effets possibles.",
-  'threats.ransomware_desc': "Une catégorie de logiciels malveillants pouvant bloquer l’accès aux données et exiger un paiement pour le rétablir.",
-  'threats.social_desc': "Des techniques de manipulation qui exploitent la confiance ou l’urgence pour influencer les décisions.",
-  'threats.ddos_desc': "Tentatives de rendre un service indisponible en le surchargeant avec un grand volume de requêtes.",
-};
+  'nav.press': "Espace presse"
+});
 
 export default translations;
