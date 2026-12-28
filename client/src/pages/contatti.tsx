@@ -15,11 +15,11 @@ export default function Contatti() {
       <section className="relative overflow-hidden bg-gradient-to-br from-[#10243A] via-[#15384a] to-[#194456] px-4 py-16 text-white md:py-24">
         <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full border border-white/10 md:h-[30rem] md:w-[30rem]"/>
         <div aria-hidden="true" className="pointer-events-none absolute -right-5 -top-10 h-56 w-56 rounded-full border border-teal-300/20 md:h-80 md:w-80"/>
-        <div className="relative mx-auto max-w-6xl">
+        <div className="relative mx-auto max-w-5xl text-center">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#38D6C0]">{t("contact.hero.eyebrow")}</p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight md:text-6xl">{t("contact.hero.title")}</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200">{t("contact.hero.body")}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <h1 className="mt-4 max-w-3xl text-5xl font-semibold tracking-tight md:text-7xl">{t("contact.hero.title")}</h1>
+          <p className="mt-6 mx-auto max-w-3xl text-lg leading-8 text-slate-200 md:text-xl">{t("contact.hero.body")}</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a href="#canali" className="inline-flex items-center gap-2 rounded-xl bg-[#38D6C0] px-5 py-3 font-semibold text-[#10243A] transition hover:bg-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{t("contact.hero.choose")} <ArrowRight size={18} aria-hidden="true"/></a>
             <Link href="/press" className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 font-semibold text-white transition hover:bg-[#17394a]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{t("nav.press")}</Link>
           </div>
