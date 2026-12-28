@@ -321,6 +321,28 @@ const translations: Record<string, string> = {
   "news.item.identity.body": "Les principes éditoriaux et organisationnels qui orientent la présentation du projet.",
   "news.item.education": "Projets et parcours éducatifs",
   "news.item.education.body": "Présentation du parcours consacré à la formation et au développement des compétences professionnelles.",
+  // Pagina Risorse
+  "resources.eyebrow": "CyberAware · Bibliothèque",
+  "resources.title": "Ressources et approfondissements",
+  "resources.body": "Des documents introductifs et des parcours pour découvrir les projets de l’écosystème CyberAware.",
+  "resources.library": "Bibliothèque des projets",
+  "resources.filter": "Filtrer les ressources par type",
+  "resources.all": "Toutes",
+  "resources.count.one": "fiche",
+  "resources.count.many": "fiches",
+  "resources.type1": "Formation",
+  "resources.desc1": "Présentation du projet consacré au développement des compétences professionnelles.",
+  "resources.type2": "Projet",
+  "resources.desc2": "Présentation de l’assistance documentaire destinée aux citoyens.",
+  "resources.type3": "Plateforme",
+  "resources.desc3": "Présentation de la division B2B et de son public de référence.",
+  "resources.open": "Consulter la fiche",
+  "resources.note": "La bibliothèque rassemble des fiches introductives ; aucun cours ni téléchargement n’est encore disponible.",
+  "resources.guide.title": "Comment utiliser cette collection",
+  "resources.guide.body": "Les fiches proposent des contenus introductifs et renvoient vers des pages d’approfondissement. Avant de vous référer à une initiative, vérifiez sa description et son état sur la page correspondante : une présentation ne signifie pas nécessairement qu’un service est déjà disponible.",
+  "resources.guide.links": "Pour les communications institutionnelles, consultez également",
+  "resources.news": "Actualités",
+  "resources.press": "Espace presse",
 };
 
 export default translations;
