@@ -92,11 +92,6 @@ export default function Home() {
           <Link href="/notizie" className={primary}>{t("home.news.link")} <ArrowRight size={18}/></Link>
         </div>
       </section>
-      <section className="bg-gradient-to-r from-[#10243A] to-[#194456] text-white"><div className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="text-3xl font-bold">{t("home.cta.title")}</h2>
-        <p className="mt-3 text-slate-200">{t("home.cta.body")}</p>
-        <div className="mt-6 flex flex-wrap gap-4"><Link href="/progetto" className="inline-flex items-center gap-2 rounded-xl bg-[#38D6C0] px-5 py-3 font-semibold text-[#10243A]">{t("home.cta.project")} <ArrowRight size={18}/></Link><Link href="/contatti" className="inline-flex items-center rounded-xl border border-white/40 px-5 py-3 font-semibold">{t("home.cta.contacts")}</Link></div>
-      </div></section>
     </div>
   );
 }
