@@ -694,6 +694,15 @@ const translations: Record<string, string> = {
   'division.duration2': "6 modules · estimated duration: 8 hours",
   'division.duration3': "5 modules · estimated duration: 6 hours",
   'division.duration4': "Customizable path · example",
+
+  'security.backup_desc': "Keep up-to-date copies of important files using storage or services suited to your needs.",
+  'threats.malware_desc': "Malicious software can affect devices or data. Learn about its different categories and potential impact.",
+  'threats.ransomware_desc': "A type of malware that can block access to data and demand payment to restore it.",
+  'threats.social_desc': "Manipulation techniques that exploit trust or urgency to influence people's decisions.",
+  'threats.ddos_desc': "Attempts to make a service unavailable by overwhelming it with a large volume of requests.",
+};
+
+Object.assign(translations, {
   'footer.accessibility': "Accessibility",
   'footer.cookie_policy': "Cookie policy",
   'footer.copyright': "All rights reserved.",
@@ -701,12 +710,7 @@ const translations: Record<string, string> = {
   'footer.learn_more': "Learn more",
   'nav.divisions': "Divisions",
   'nav.home': "Home",
-  'nav.press': "Press Center",
-  'security.backup_desc': "Keep up-to-date copies of important files using storage or services suited to your needs.",
-  'threats.malware_desc': "Malicious software can affect devices or data. Learn about its different categories and potential impact.",
-  'threats.ransomware_desc': "A type of malware that can block access to data and demand payment to restore it.",
-  'threats.social_desc': "Manipulation techniques that exploit trust or urgency to influence people's decisions.",
-  'threats.ddos_desc': "Attempts to make a service unavailable by overwhelming it with a large volume of requests.",
-};
+  'nav.press': "Press Center"
+});
 
 export default translations;
