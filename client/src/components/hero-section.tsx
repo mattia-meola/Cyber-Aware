@@ -63,7 +63,7 @@ export default function HeroSection() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.25fr_0.75fr]">
         <div className="max-w-3xl">
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-teal-300/30 bg-white/5 px-4 py-2 text-sm font-semibold text-[#38D6C0]"><span className="h-2 w-2 rounded-full bg-[#38D6C0]" aria-hidden="true"/> {t("hero.eyebrow")}</p>
-          <h1 className="mb-5 text-4xl font-bold leading-tight sm:text-5xl md:text-6xl">{t("hero.title")}</h1>
+          <h1 className="mb-5 text-4xl font-bold leading-tight sm:text-5xl md:text-6xl">{t("institutional.hero.title")}</h1>
           <p className="mb-8 max-w-2xl text-lg leading-8 text-slate-200">{t("hero.body")}</p>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/divisioni" className="inline-flex items-center gap-2 rounded-xl bg-[#38D6C0] px-6 py-3 font-semibold text-[#10243A] hover:bg-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{t("hero.divisions")} <ArrowRight size={20}/></Link>
