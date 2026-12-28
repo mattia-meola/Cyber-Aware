@@ -790,3 +790,24 @@ main.ca-page-home .ca-home-page .ca-home-resource small { color:#6e6e73!importan
 main.ca-page-home .ca-home-page .ca-home-resource>svg { color:#0066cc!important; }
 main.ca-page-home .ca-home-page .ca-home-primary { background:#0071e3!important; color:#fff!important; }
 main.ca-page-home .ca-home-page .ca-home-secondary { color:#f5f5f7!important; }
+
+
+/* Correct selectors for homepage sections inside main.ca-page. */
+main.ca-page section.ca-home-hero {
+  background:#000!important;
+  color:#f5f5f7!important;
+}
+main.ca-page section.ca-home-hero :where(h1,h2,h3,p) { color:#f5f5f7!important; }
+main.ca-page section.ca-home-hero .ca-home-eyebrow { color:#a1a1a6!important; }
+main.ca-page section.ca-home-hero .ca-home-lead { color:#c6c6cc!important; }
+main.ca-page section.ca-home-hero .ca-home-primary { background:#0071e3!important; color:#fff!important; }
+main.ca-page section.ca-home-hero .ca-home-secondary { color:#f5f5f7!important; }
+main.ca-page section.ca-home-audience {
+  background:#000!important;
+  color:#f5f5f7!important;
+}
+main.ca-page section.ca-home-audience :where(h2,h3) { color:#f5f5f7!important; }
+main.ca-page section.ca-home-audience .ca-home-kicker,
+main.ca-page section.ca-home-audience .ca-home-audience-number { color:#a1a1a6!important; }
+main.ca-page section.ca-home-audience .ca-home-audience-item p { color:#c6c6cc!important; }
+main.ca-page section.ca-home-audience .ca-home-audience-item>svg { color:#2997ff!important; }
