@@ -12,7 +12,7 @@ export default function Notizie() {
   const categories = ["Tutte", ...Array.from(new Set(updates.map((item) => item.category)))];
   const visibleUpdates = activeCategory === "Tutte" ? updates : updates.filter((item) => item.category === activeCategory);
 
-  return <main className="min-h-screen bg-slate-50 text-slate-900">
+  return <div className="min-h-screen bg-slate-50 text-slate-900">
     <section className="bg-gradient-to-br from-[#10243a] to-[#194456] text-white py-16 md:py-24 px-4">
       <div className="max-w-6xl mx-auto">
         <p className="uppercase tracking-widest text-sm font-semibold text-teal-300 mb-3">CyberAware · Editoriale</p>
@@ -42,5 +42,5 @@ export default function Notizie() {
       </section>
       <div className="mt-12 grid gap-5 md:grid-cols-2"><div className="rounded-2xl border border-slate-200 bg-white p-6"><h2 className="text-xl font-bold mb-2">Risorse e approfondimenti</h2><p className="text-slate-600 mb-3">Esplora la biblioteca istituzionale.</p><Link href="/risorse" className="inline-flex items-center gap-2 font-semibold text-teal-800 hover:underline">Vai alle risorse <ArrowRight size={18}/></Link></div><div className="rounded-2xl border border-slate-200 bg-white p-6"><h2 className="text-xl font-bold mb-2">Sei della stampa?</h2><p className="text-slate-600 mb-3">Consulta il punto di riferimento per richieste editoriali e informazioni istituzionali.</p><Link href="/press" className="inline-flex items-center gap-2 font-semibold text-teal-800 hover:underline">Apri il Press Center <ArrowRight size={18}/></Link></div></div>
     </section>
-  </main>;
+  </div>;
 }
