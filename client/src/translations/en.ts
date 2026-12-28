@@ -528,4 +528,13 @@ const translations: Record<string, string> = {
   "account.logout.success": "Logged out",
   "account.logout.success_desc": "You have been logged out successfully.",
 
+  "account.profile.email_unavailable": "Email unavailable",
+  "account.login.accessing": "Signing in...",
+  "account.registering": "Creating account...",
+  "account.privacy_consent": "I consent to the processing of my personal data in accordance with the privacy notice.",
+  "account.profile.full_name": "Full name",
+  "account.profile.email": "Email",
+  "account.profile.save_preferences": "Save preferences",
+  "account.forgot_unavailable": "Password recovery is not available yet",
+
 export default translations;
