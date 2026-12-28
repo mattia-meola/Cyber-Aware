@@ -537,4 +537,11 @@ const translations: Record<string, string> = {
   "account.profile.save_preferences": "Save preferences",
   "account.forgot_unavailable": "Password recovery is not available yet",
 
+  "account.accept_required": "You must accept the terms and conditions",
+  "account.password_mismatch": "Passwords do not match",
+  "account.password_current_required": "Enter your current password",
+  "account.profile.update_error": "Unable to update your profile. Please try again.",
+  "account.password.update_error": "Unable to update the password. Please try again.",
+  "account.logout.error": "Unable to log out.",
+
 export default translations;
