@@ -45,7 +45,17 @@ interface LanguageProviderProps {
 // Provider del contesto della lingua
 export const LanguageProvider = ({ children }: LanguageProviderProps) => {
   // Stato per la lingua corrente (default: italiano)
-  const [language, setLanguage] = useState<LanguageCode>('it');
+  const [language, setLanguage] = useState<LanguageCode>(() => {
+    if (typeof window === 'undefined') return 'it';
+    const savedLanguage = window.localStorage.getItem('language');
+    if (savedLanguage && ['it', 'en', 'fr', 'de'].includes(savedLanguage)) {
+      return savedLanguage as LanguageCode;
+    }
+    const browserLanguage = window.navigator.language.split('-')[0];
+    return ['it', 'en', 'fr', 'de'].includes(browserLanguage)
+      ? browserLanguage as LanguageCode
+      : 'it';
+  });
   // Stato per le traduzioni
   const [translations, setTranslations] = useState<Record<string, string>>(translationMap.it);
 
@@ -69,19 +79,7 @@ export const LanguageProvider = ({ children }: LanguageProviderProps) => {
     localStorage.setItem('language', language);
   }, [language]);
 
-  // Carica la lingua dal localStorage all'avvio
-  useEffect(() => {
-    const savedLanguage = localStorage.getItem('language');
-    if (savedLanguage && ['it', 'en', 'fr', 'de'].includes(savedLanguage)) {
-      setLanguage(savedLanguage as LanguageCode);
-    } else {
-      // Rileva la lingua del browser se non c'è una preferenza salvata
-      const browserLanguage = navigator.language.split('-')[0];
-      if (['it', 'en', 'fr', 'de'].includes(browserLanguage)) {
-        setLanguage(browserLanguage as LanguageCode);
-      }
-    }
-  }, []);
+  // La preferenza viene caricata prima dell'effetto di persistenza, evitando che il valore iniziale sovrascriva la scelta salvata.
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t }}>
