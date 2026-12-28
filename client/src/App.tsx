@@ -102,7 +102,7 @@ function PageContext() {
   if (path === "/" || path === "/login" || path === "/signup") return null;
   return <nav aria-label="Percorso di navigazione" className="border-b border-slate-200 bg-white">
     <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-3 text-sm text-slate-600">
-      <Link href="/" className="hover:underline">Home</Link><span aria-hidden="true">/</span>
+      <Link href="/" className="hover:underline">{t("nav.home")}</Link><span aria-hidden="true">/</span>
       {division && <><Link href="/divisioni" className="hover:underline">Divisioni</Link><span aria-hidden="true">/</span></>}
       <span aria-current="page" className="font-semibold text-[#10243a]">{name}</span>
     </div>
