@@ -10,11 +10,11 @@ export default function PressCenter() {
     <section className="relative overflow-hidden bg-gradient-to-br from-[#10243a] via-[#15384a] to-[#194456] px-4 py-16 text-white md:py-24">
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full border border-white/10"/>
       <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-16 h-64 w-64 rounded-full border border-teal-300/20"/>
-      <div className="relative mx-auto max-w-6xl">
+      <div className="relative mx-auto max-w-5xl text-center">
         <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-teal-300">{t("press.eyebrow")}</p>
-        <h1 className="mb-5 max-w-4xl text-4xl font-bold tracking-tight md:text-6xl">{t("press.title")}</h1>
-        <p className="max-w-3xl text-lg leading-relaxed text-slate-200 md:text-xl">{t("press.body")}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <h1 className="mb-5 mx-auto max-w-4xl text-5xl font-semibold tracking-tight md:text-7xl">{t("press.title")}</h1>
+        <p className="mx-auto max-w-3xl text-lg leading-relaxed text-slate-200 md:text-xl">{t("press.body")}</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/contatti" className="inline-flex items-center gap-2 rounded-xl bg-teal-300 px-5 py-3 font-semibold text-[#10243a] transition hover:bg-teal-200">{t("press.contact")} <ArrowRight size={18}/></Link>
           <Link href="/notizie" className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 font-semibold text-white transition hover:bg-[#17394a]/10">{t("press.news")}</Link>
         </div>
