@@ -155,3 +155,22 @@ h1,h2,h3 { letter-spacing: -.025em; }
 @media (max-width: 640px) {
   .ca-page { background-attachment: scroll; }
 }
+
+
+/* Movimento ambientale per le illustrazioni di rischio e protezione. */
+@keyframes ca-threat-rotate { to { transform: rotate(360deg); } }
+@keyframes ca-threat-scan { 0%,100% { opacity: .15; transform: translateY(-18px); } 50% { opacity: .8; transform: translateY(18px); } }
+@keyframes ca-threat-blink { 0%,100% { opacity: .45; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.18); } }
+@keyframes ca-secure-breathe { 0%,100% { opacity: .25; transform: scale(.94); } 50% { opacity: .8; transform: scale(1.06); } }
+.ca-threat-orbit { transform-origin: 260px 180px; animation: ca-threat-rotate 36s linear infinite; }
+.ca-threat-scan { animation: ca-threat-scan 5s ease-in-out infinite; }
+.ca-threat-point { transform-box: fill-box; transform-origin: center; animation: ca-threat-blink 3.4s ease-in-out infinite; }
+.ca-secure-orbit { transform-origin: 260px 180px; animation: ca-threat-rotate 48s linear infinite reverse; }
+.ca-secure-pulse { transform-origin: center; animation: ca-secure-breathe 4s ease-in-out infinite; }
+.ca-secure-point { transform-box: fill-box; transform-origin: center; animation: ca-secure-breathe 3.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .ca-threat-orbit, .ca-threat-scan, .ca-threat-point,
+  .ca-secure-orbit, .ca-secure-pulse, .ca-secure-point {
+    animation: none !important;
+  }
+}
