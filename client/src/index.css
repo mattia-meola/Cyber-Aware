@@ -53,9 +53,6 @@ h1,h2,h3 { letter-spacing: -.025em; }
 .ca-page-institutional :where(article, aside) {
   box-shadow: 0 10px 28px rgba(16,36,58,.045);
 }
-.ca-page-institutional :where(h1,h2,h3) {
-  color: var(--ca-ink);
-}
 .ca-page-institutional > div > section:first-child :where(h1,h2,h3),
 .ca-page-institutional > div > section:first-child p,
 .ca-page-institutional > div > section:first-child a {
