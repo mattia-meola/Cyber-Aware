@@ -32,18 +32,18 @@ export default function Home() {
     <div className="min-h-full bg-transparent font-sans text-slate-100">
       <HeroSection />
       <section className="relative isolate overflow-hidden border-y border-[#d2d2d7] bg-[#f5f5f7] text-[#1d1d1f]"><div className="hidden text-teal-300 md:block"><NetworkAccent /></div><div className="relative mx-auto max-w-6xl px-4 py-16 md:py-24">
-        <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-[#006b68]">{t("home.about")}</p>
+        <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-[#0066cc]">{t("home.about")}</p>
         <h2 className="max-w-3xl text-3xl font-bold leading-tight tracking-tight text-[#1d1d1f] md:text-5xl">{t("home.about.title")}</h2>
         <p className="mt-5 max-w-3xl text-lg leading-8 text-[#515154]">{t("home.about.body")}</p>
         <Link href="/progetto" className="mt-5 inline-flex items-center gap-2 font-semibold text-[#0066cc] underline underline-offset-4">{t("home.project.link")} <ArrowRight size={18}/></Link>
       </div></section>
             <section className="border-b border-[#d2d2d7] bg-white"><div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
-        <p className="text-sm font-semibold uppercase tracking-widest text-[#006b68]">{t("home.ecosystem")}</p>
+        <p className="text-sm font-semibold uppercase tracking-widest text-[#0066cc]">{t("home.ecosystem")}</p>
         <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#1d1d1f] md:text-4xl">{t("home.ecosystem.title")}</h2>
         <p className="mt-3 max-w-2xl text-[#515154]">{t("home.ecosystem.body")}</p>
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           {divisions.map(d => <article key={d.path} className="flex flex-col group relative overflow-hidden rounded-2xl border border-[#d2d2d7] bg-[#f5f5f7] p-7 transition duration-300 hover:-translate-y-1 hover:bg-white md:p-9">
-            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#267d82] via-[#38D6C0] to-transparent"/><div className="mb-5 flex items-center justify-between"><span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#e8e8ed] text-[#006b68]"><d.icon size={26} aria-hidden="true"/></span><span className="text-sm font-semibold uppercase tracking-wider text-[#006b68]">{t("home.division.label" + d.index)}</span></div>
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#267d82] via-[#38D6C0] to-transparent"/><div className="mb-5 flex items-center justify-between"><span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#e8e8ed] text-[#0066cc]"><d.icon size={26} aria-hidden="true"/></span><span className="text-sm font-semibold uppercase tracking-wider text-[#0066cc]">{t("home.division.label" + d.index)}</span></div>
             <h3 className="mt-2 text-2xl font-bold text-[#1d1d1f]">{d.name}</h3>
             <p className="mb-5 mt-3 flex-1 leading-7 text-[#515154]">{t("home.division.desc" + d.index)}</p>
             <Link href={d.path} className="inline-flex items-center gap-2 self-start font-semibold text-[#0066cc] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{t("home.division.explore")} {d.name} <ArrowRight size={18}/></Link>
@@ -58,7 +58,7 @@ export default function Home() {
         <div className="pointer-events-none absolute inset-0 -z-10 opacity-25"><NetworkAccent /></div>
         <div className="pointer-events-none absolute -right-24 -top-32 -z-10 h-96 w-96 rounded-full bg-teal-400/10 blur-3xl" />
         <div className="relative mx-auto max-w-6xl px-4 py-16 md:py-24">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#006b68]">{t("home.audience")}</p>
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#0066cc]">{t("home.audience")}</p>
           <h2 className="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-[#1d1d1f] md:text-5xl">{t("home.audience.title")}</h2>
           <div className="mt-9 grid gap-5 md:grid-cols-3">
             {audiences.map(({icon: Icon,title,description}, index) => <article key={title} className="ca-audience-card group relative min-h-56 overflow-hidden rounded-2xl border p-6 transition duration-300 hover:-translate-y-1">
@@ -72,7 +72,7 @@ export default function Home() {
       </section>
       <section className="border-y border-[#d2d2d7] bg-[#f5f5f7] px-4 py-16 md:py-20">
         <div className="mx-auto max-w-6xl">
-          <p className="text-sm font-semibold uppercase tracking-widest text-[#006b68]">{t("home.resources")}</p>
+          <p className="text-sm font-semibold uppercase tracking-widest text-[#0066cc]">{t("home.resources")}</p>
           <h2 className="mt-3 text-3xl font-bold text-[#1d1d1f] md:text-4xl">{t("home.resources.title")}</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {[
@@ -88,7 +88,7 @@ export default function Home() {
       </section>
       <section className="border-t border-[#d2d2d7] bg-white px-4 py-14">
         <div className="mx-auto flex max-w-6xl flex-col gap-5 md:flex-row md:items-center md:justify-between">
-          <div><p className="text-sm font-semibold uppercase tracking-widest text-[#006b68]">{t("home.updates")}</p><h2 className="mt-2 text-2xl font-bold text-[#1d1d1f]">{t("home.updates.title")}</h2><p className="mt-2 text-[#515154]">{t("home.updates.body")}</p></div>
+          <div><p className="text-sm font-semibold uppercase tracking-widest text-[#0066cc]">{t("home.updates")}</p><h2 className="mt-2 text-2xl font-bold text-[#1d1d1f]">{t("home.updates.title")}</h2><p className="mt-2 text-[#515154]">{t("home.updates.body")}</p></div>
           <Link href="/notizie" className={primary}>{t("home.news.link")} <ArrowRight size={18}/></Link>
         </div>
       </section>
