@@ -39,11 +39,9 @@ export default function Profilo() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   
   // Recupera i dati dell'utente
-  const { data: userData, isLoading: userLoading, error: userError } = useQuery({
+  const { data: userData, isLoading: userLoading, error: userError } = useQuery<{ data: { fullName?: string; email?: string; username?: string; createdAt?: string | number } }>({
     queryKey: ['/api/users/current'],
     retry: 1,
-    // Se riceve 401 (non autorizzato), reindirizza al login
-    on401: "throw",
   });
   
   // Form per il profilo
