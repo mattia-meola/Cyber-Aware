@@ -77,9 +77,16 @@ const pageDescriptions: Record<string, string> = {
 
 function PageContext() {
   const [location] = useLocation();
+  const { t } = useLanguage();
   const path = (location.endsWith("/") ? location.slice(0, -1) : location) || "/";
   const division = path.startsWith("/divisioni/") ? divisionNames[path.split("/")[2]] : undefined;
-  const name = division || pageNames[path] || (path === "/" ? "Home" : "Pagina non trovata");
+  const localizedPageNames: Record<string, string> = {
+    "/progetto": t("nav.project"), "/divisioni": t("nav.divisions"),
+    "/risorse": t("resources"), "/notizie": t("news"), "/contatti": t("nav.contacts"),
+    "/press": t("nav.press"), "/accessibilita": t("footer.accessibility"),
+    "/privacy": t("legal.privacy"), "/cookie": t("legal.cookie"), "/note-legali": t("legal.notes")
+  };
+  const name = division || localizedPageNames[path] || pageNames[path] || (path === "/" ? "Home" : t("404.title"));
   React.useEffect(() => {
     document.title = name === "Home" ? "Cyber Aware — Consapevolezza digitale" : name + " | Cyber Aware";
     const description = pageDescriptions[path] || (division ? "Scheda informativa di un’iniziativa dell’ecosistema CyberAware, con dettagli su destinatari, obiettivi e stato del percorso." : name + " — Informazioni istituzionali CyberAware.");
