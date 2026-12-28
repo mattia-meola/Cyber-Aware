@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, ChevronDown, ArrowUpRight, PanelRightOpen } from "lucide-react";
+import { X, ChevronDown, ArrowUpRight, PanelRightOpen } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
 import LanguageSelector from "./LanguageSelector";
 import BrandMark from "./brand-mark";
