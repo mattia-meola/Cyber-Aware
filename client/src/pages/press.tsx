@@ -8,7 +8,7 @@ const contactTopics = [
 ];
 
 export default function PressCenter() {
-  return <main className="min-h-screen bg-slate-50 text-slate-900">
+  return <div className="min-h-screen bg-slate-50 text-slate-900">
     <section className="relative overflow-hidden bg-gradient-to-br from-[#10243a] via-[#15384a] to-[#194456] px-4 py-16 text-white md:py-24">
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full border border-white/10"/>
       <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-16 h-64 w-64 rounded-full border border-teal-300/20"/>
@@ -76,5 +76,5 @@ export default function PressCenter() {
       </div>
       <p className="mt-6 text-sm text-slate-500">Nota: questa pagina presenta i canali informativi. Non sono pubblicati qui comunicati, loghi scaricabili o dati stampa non ancora disponibili.</p>
     </section>
-  </main>;
+  </div>;
 }
