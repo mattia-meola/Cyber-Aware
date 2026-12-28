@@ -59,7 +59,7 @@ const Navbar = () => {
   const active = (href: string) => location === href || (href === "/divisioni" && location.startsWith("/divisioni/"));
   return <nav ref={root} className="ca-header sticky top-0 z-40" aria-label={t("navigation")}>
     <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 lg:px-8">
-      <Link href="/" onClick={() => setOpen(null)} className="flex items-center gap-2 shrink-0" aria-label="CyberAware Home">
+      <Link href="/" onClick={() => setOpen(null)} className="flex items-center gap-2 shrink-0" aria-label={"CyberAware " + t("nav.home")}>
         <BrandMark/><span className="text-xl font-bold tracking-tight text-[#10243a]">Cyber<span className="text-teal-700">Aware</span></span>
       </Link>
       <div className="hidden items-center gap-1 lg:flex">
