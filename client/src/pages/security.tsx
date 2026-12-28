@@ -14,18 +14,18 @@ export default function Security() {
   ];
 
   return (
-    <div className="min-h-screen bg-transparent font-sans text-foreground">
-      <section className="relative isolate overflow-hidden bg-[#0b2233] py-16 text-white md:py-24">
+    <div className="min-h-screen bg-[#f5f5f7] font-sans text-[#1d1d1f]">
+      <section className="relative isolate overflow-hidden bg-[#0b2233] pb-10 pt-20 text-white md:pb-14 md:pt-28">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-50" style={{backgroundImage:"radial-gradient(circle at 78% 45%, rgba(56,214,192,.2), transparent 34%), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px)",backgroundSize:"auto,40px 40px,40px 40px"}} />
-        <div className="container relative mx-auto grid items-center gap-10 px-4 lg:grid-cols-[1fr_1fr]">
-          <motion.div className="max-w-2xl" initial="hidden" animate="visible" variants={fadeIn}>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-teal-300/30 bg-teal-300/10 px-4 py-2 text-sm font-semibold text-teal-200">
+        <div className="container relative mx-auto flex flex-col items-center gap-8 px-4 text-center">
+          <motion.div className="mx-auto max-w-5xl" initial="hidden" animate="visible" variants={fadeIn}>
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-teal-300/30 bg-teal-300/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-teal-200">
               <ShieldCheck size={17} /> {t("security.title")}
             </div>
-            <h1 className="mb-5 text-4xl font-bold leading-tight md:text-6xl">{t("security.title")}</h1>
-            <p className="max-w-xl text-lg leading-8 text-slate-200 md:text-xl">{t("security.subtitle")}</p>
+            <h1 className="mx-auto mb-6 max-w-5xl text-5xl font-semibold leading-[1.04] tracking-[-0.045em] md:text-7xl">{t("security.title")}</h1>
+            <p className="mx-auto max-w-3xl text-lg leading-8 text-slate-300 md:text-xl">{t("security.subtitle")}</p>
           </motion.div>
-          <motion.div className="relative mx-auto w-full max-w-xl" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.8,ease:"easeOut"}}>
+          <motion.div className="relative mx-auto mt-4 w-full max-w-4xl" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.8,ease:"easeOut"}}>
             <div className="absolute inset-8 rounded-full bg-teal-400/10 blur-3xl" aria-hidden="true" />
             <svg viewBox="0 0 520 360" role="img" aria-label={t("security.title")} className="relative w-full drop-shadow-2xl">
               <defs><radialGradient id="secureGlow"><stop stopColor="#38d6c0" stopOpacity=".3"/><stop offset="1" stopColor="#38d6c0" stopOpacity="0"/></radialGradient><linearGradient id="secureShield" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#6ee7d2"/><stop offset="1" stopColor="#0f766e"/></linearGradient></defs>
@@ -38,27 +38,27 @@ export default function Security() {
         </div>
       </section>
 
-      <section className="border-y border-white/60 bg-white/65 py-10 md:py-12 backdrop-blur-sm">
+      <section className="border-y border-[#d2d2d7] bg-[#f5f5f7] py-14 md:py-16">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-2xl font-bold text-slate-900 mb-3">{t("security.title")}</h2>
-            <p className="text-slate-600 leading-relaxed">{t("security.intro")}</p>
+            <h2 className="mb-4 text-3xl font-semibold tracking-tight text-[#1d1d1f] md:text-4xl">{t("security.title")}</h2>
+            <p className="text-lg leading-8 text-[#515154]">{t("security.intro")}</p>
           </div>
         </div>
       </section>
 
-      <section className="py-12 md:py-16">
+      <section className="bg-white py-14 md:py-20">
         <div className="container mx-auto px-4">
           <motion.div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3" variants={staggerChildren} initial="hidden" animate="visible">
             {items.map((item) => {
               const Icon = item.icon;
               return (
-                <motion.article key={item.key} variants={fadeIn} className="rounded-2xl border border-white/80 bg-white/85 p-6 shadow-sm backdrop-blur-sm transition-transform hover:-translate-y-1 hover:shadow-lg">
-                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                <motion.article key={item.key} variants={fadeIn} className="group rounded-3xl border border-[#d2d2d7] bg-[#f5f5f7] p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl md:p-9">
+                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e6f4f1] text-[#006b68]">
                     <Icon size={24} />
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900 mb-2">{item.title}</h3>
-                  <p className="text-slate-600 leading-relaxed">{item.description}</p>
+                  <h3 className="mb-3 text-xl font-semibold tracking-tight text-[#1d1d1f]">{item.title}</h3>
+                  <p className="text-lg leading-8 text-[#515154]">{item.description}</p>
                 </motion.article>
               );
             })}
