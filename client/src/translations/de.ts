@@ -710,7 +710,9 @@ Object.assign(translations, {
   'footer.learn_more': "Mehr erfahren",
   'nav.divisions': "Bereiche",
   'nav.home': "Startseite",
-  'nav.press': "Pressebereich"
+  'nav.press': "Pressebereich",
+  'breadcrumb': "Brotkrumennavigation",
+  '404.alternatives': "Alternative Wege"
 });
 
 export default translations;
