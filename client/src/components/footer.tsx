@@ -24,26 +24,26 @@ export default function Footer() {
           <p className="mt-4 max-w-sm text-sm leading-6 text-slate-300">{t("footer.description")}</p>
         </div>
 
-        <nav aria-label="Navigazione nel footer">
+        <nav aria-label={t("footer.explore")}>
           <h2 className="text-sm font-bold uppercase tracking-wider text-[#38D6C0]">{t("footer.explore")}</h2>
           <ul className="mt-4 space-y-3 text-sm text-slate-300">
             <li><Link href="/" className="hover:text-white focus-visible:underline">{t("footer.homepage")}</Link></li>
             <li><Link href="/progetto" className="hover:text-white focus-visible:underline">{t("footer.project")}</Link></li>
-            <li><Link href="/contatti" className="hover:text-white focus-visible:underline">Contatti</Link></li>
+            <li><Link href="/contatti" className="hover:text-white focus-visible:underline">{t("nav.contacts")}</Link></li>
           </ul>
         </nav>
 
-        <nav aria-label="Altre pagine">
+        <nav aria-label={t("footer.learn_more")}>
           <h2 className="text-sm font-bold uppercase tracking-wider text-[#38D6C0]">{t("footer.learn_more")}</h2>
           <ul className="mt-4 space-y-3 text-sm text-slate-300">
-            <li><Link href="/risorse" className="hover:text-white focus-visible:underline">Risorse</Link></li>
-            <li><Link href="/notizie" className="hover:text-white focus-visible:underline">Notizie</Link></li>
-            <li><Link href="/press" className="hover:text-white focus-visible:underline">Press Center</Link></li>
+            <li><Link href="/risorse" className="hover:text-white focus-visible:underline">{t("resources")}</Link></li>
+            <li><Link href="/notizie" className="hover:text-white focus-visible:underline">{t("news")}</Link></li>
+            <li><Link href="/press" className="hover:text-white focus-visible:underline">{t("nav.press")}</Link></li>
             <li><Link href="/accessibilita" className="hover:text-white focus-visible:underline">{t("footer.accessibility")}</Link></li>
           </ul>
         </nav>
 
-        <nav aria-label="Divisioni CyberAware">
+        <nav aria-label={t("footer.divisions")}>
           <h2 className="text-sm font-bold uppercase tracking-wider text-[#38D6C0]">{t("footer.divisions")}</h2>
           <ul className="mt-4 space-y-3 text-sm text-slate-300">
             {divisions.map((division) => (
@@ -55,7 +55,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>© {currentYear} CyberAware. {t("footer.copyright")}</p>
-          <nav aria-label="Informazioni legali" className="flex flex-wrap gap-4"><Link href="/privacy" className="hover:text-white underline">{t("footer.privacy_policy")}</Link><Link href="/cookie" className="hover:text-white underline">{t("footer.cookie_policy")}</Link><Link href="/note-legali" className="hover:text-white underline">{t("footer.legal_notes")}</Link><Link href="/accessibilita" className="hover:text-white underline">Accessibilità</Link></nav>
+          <nav aria-label={t("footer.legal_notes")} className="flex flex-wrap gap-4"><Link href="/privacy" className="hover:text-white underline">{t("footer.privacy_policy")}</Link><Link href="/cookie" className="hover:text-white underline">{t("footer.cookie_policy")}</Link><Link href="/note-legali" className="hover:text-white underline">{t("footer.legal_notes")}</Link><Link href="/accessibilita" className="hover:text-white underline">{t("footer.accessibility")}</Link></nav>
         </div>
       </div>
     </footer>
