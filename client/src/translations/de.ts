@@ -528,4 +528,13 @@ const translations: Record<string, string> = {
   "account.logout.success": "Abmeldung erfolgreich",
   "account.logout.success_desc": "Du wurdest erfolgreich abgemeldet.",
 
+  "account.profile.email_unavailable": "E-Mail nicht verfügbar",
+  "account.login.accessing": "Anmeldung läuft...",
+  "account.registering": "Konto wird erstellt...",
+  "account.privacy_consent": "Ich stimme der Verarbeitung meiner personenbezogenen Daten gemäß der Datenschutzerklärung zu.",
+  "account.profile.full_name": "Vollständiger Name",
+  "account.profile.email": "E-Mail",
+  "account.profile.save_preferences": "Einstellungen speichern",
+  "account.forgot_unavailable": "Die Passwortwiederherstellung ist noch nicht verfügbar",
+
 export default translations;
