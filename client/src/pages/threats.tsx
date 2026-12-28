@@ -14,18 +14,18 @@ export default function Threats() {
   ];
 
   return (
-    <div className="min-h-screen bg-transparent font-sans text-foreground">
-      <section className="relative isolate overflow-hidden bg-[#091525] py-16 text-white md:py-24">
+    <div className="min-h-screen bg-[#f5f5f7] font-sans text-[#1d1d1f]">
+      <section className="relative isolate overflow-hidden bg-[#091525] pb-10 pt-20 text-white md:pb-14 md:pt-28">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-50" style={{backgroundImage:"radial-gradient(circle at 78% 45%, rgba(220,65,75,.22), transparent 34%), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px)",backgroundSize:"auto,40px 40px,40px 40px"}} />
-        <div className="container relative mx-auto grid items-center gap-10 px-4 lg:grid-cols-[1fr_1fr]">
-          <motion.div className="max-w-2xl" initial="hidden" animate="visible" variants={fadeIn}>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-rose-300/30 bg-rose-400/10 px-4 py-2 text-sm font-semibold text-rose-200">
+        <div className="container relative mx-auto flex flex-col items-center gap-8 px-4 text-center">
+          <motion.div className="mx-auto max-w-5xl" initial="hidden" animate="visible" variants={fadeIn}>
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-rose-300/30 bg-rose-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-rose-200">
               <span className="h-2 w-2 animate-pulse rounded-full bg-rose-400" aria-hidden="true" /> {t("threats.title")}
             </div>
-            <h1 className="mb-5 text-4xl font-bold leading-tight md:text-6xl">{t("threats.title")}</h1>
-            <p className="max-w-xl text-lg leading-8 text-slate-200 md:text-xl">{t("threats.subtitle")}</p>
+            <h1 className="mx-auto mb-6 max-w-5xl text-5xl font-semibold leading-[1.04] tracking-[-0.045em] md:text-7xl">{t("threats.title")}</h1>
+            <p className="mx-auto max-w-3xl text-lg leading-8 text-slate-300 md:text-xl">{t("threats.subtitle")}</p>
           </motion.div>
-          <motion.div className="relative mx-auto w-full max-w-xl" initial={{opacity:0,scale:.94}} animate={{opacity:1,scale:1}} transition={{duration:.8,ease:"easeOut"}}>
+          <motion.div className="relative mx-auto mt-4 w-full max-w-4xl" initial={{opacity:0,scale:.94}} animate={{opacity:1,scale:1}} transition={{duration:.8,ease:"easeOut"}}>
             <div className="absolute inset-8 rounded-full bg-rose-500/10 blur-3xl" aria-hidden="true" />
             <svg viewBox="0 0 520 360" role="img" aria-label={t("threats.title")} className="relative w-full drop-shadow-2xl">
               <defs>
@@ -50,27 +50,27 @@ export default function Threats() {
         </div>
       </section>
 
-      <section className="border-y border-white/60 bg-white/65 py-10 md:py-12 backdrop-blur-sm">
+      <section className="border-y border-[#d2d2d7] bg-[#f5f5f7] py-14 md:py-16">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-2xl font-bold text-slate-900 mb-3">{t("threats.title")}</h2>
-            <p className="text-slate-600 leading-relaxed">{t("threats.intro")}</p>
+            <h2 className="mb-4 text-3xl font-semibold tracking-tight text-[#1d1d1f] md:text-4xl">{t("threats.title")}</h2>
+            <p className="text-lg leading-8 text-[#515154]">{t("threats.intro")}</p>
           </div>
         </div>
       </section>
 
-      <section className="py-12 md:py-16">
+      <section className="bg-white py-14 md:py-20">
         <div className="container mx-auto px-4">
           <motion.div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3" variants={staggerChildren} initial="hidden" animate="visible">
             {items.map((item) => {
               const Icon = item.icon;
               return (
-                <motion.article key={item.key} variants={fadeIn} className="rounded-2xl border border-white/80 bg-white/85 p-6 shadow-sm backdrop-blur-sm transition-transform hover:-translate-y-1 hover:shadow-lg">
-                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
+                <motion.article key={item.key} variants={fadeIn} className="group rounded-3xl border border-[#d2d2d7] bg-[#f5f5f7] p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl md:p-9">
+                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f1edff] text-[#5b45a8]">
                     <Icon size={24} />
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900 mb-2">{item.title}</h3>
-                  <p className="text-slate-600 leading-relaxed">{item.description}</p>
+                  <h3 className="mb-3 text-xl font-semibold tracking-tight text-[#1d1d1f]">{item.title}</h3>
+                  <p className="text-lg leading-8 text-[#515154]">{item.description}</p>
                 </motion.article>
               );
             })}
