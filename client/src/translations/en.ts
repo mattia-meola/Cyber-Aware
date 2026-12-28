@@ -692,6 +692,11 @@ const translations: Record<string, string> = {
   'nav.divisions': "Divisions",
   'nav.home': "Home",
   'nav.press': "Press Center",
+  'security.backup_desc': "Keep up-to-date copies of important files using storage or services suited to your needs.",
+  'threats.malware_desc': "Malicious software can affect devices or data. Learn about its different categories and potential impact.",
+  'threats.ransomware_desc': "A type of malware that can block access to data and demand payment to restore it.",
+  'threats.social_desc': "Manipulation techniques that exploit trust or urgency to influence people's decisions.",
+  'threats.ddos_desc': "Attempts to make a service unavailable by overwhelming it with a large volume of requests.",
 };
 
 export default translations;
