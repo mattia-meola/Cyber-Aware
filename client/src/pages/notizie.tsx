@@ -18,7 +18,7 @@ export default function Notizie() {
     <section className="bg-gradient-to-br from-[#10243a] to-[#194456] text-white py-16 md:py-24 px-4">
       <div className="max-w-6xl mx-auto">
         <p className="uppercase tracking-widest text-sm font-semibold text-teal-300 mb-3">{t("news.eyebrow")}</p>
-        <h1 className="text-4xl md:text-6xl font-bold mb-4">{t("news.title")}</h1>
+        <h1 className="text-4xl md:text-6xl font-bold mb-4">{t("institutional.news.title")}</h1>
         <p className="text-lg md:text-xl text-slate-200 max-w-3xl">{t("news.body")}</p>
       </div>
     </section>
