@@ -40,24 +40,24 @@ export default function Security() {
       </div>
 
       {/* Intro sezione */}
-      <div className="bg-white py-12">
+      <div className="bg-white/65 backdrop-blur-sm py-12 border-y border-white/60">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-2xl font-bold mb-4 text-gray-800">{t('security.title')}</h2>
             <p className="text-gray-600 mb-6">
-              {t('welcome')}
+              {t('security.intro')}
             </p>
           </div>
         </div>
       </div>
 
       {/* Contenuto principale */}
-      <div className="py-12 bg-gray-50">
+      <div className="py-12 bg-slate-50/45">
         <div className="container mx-auto px-4">
           {isLoading ? (
             // Stato di caricamento
             <div className="flex justify-center items-center py-20">
-              <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+              <div className="flex flex-col items-center gap-3"><div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div><p className="text-sm text-slate-600">{t('security.loading')}</p></div>
             </div>
           ) : error ? (
             // Gestione errori
@@ -73,7 +73,7 @@ export default function Security() {
               initial="hidden"
               animate="visible"
             >
-              {securityResources?.data?.map((resource: Resource) => (
+              {securityResources?.data?.length ? securityResources.data.map((resource: Resource) => (
                 <motion.div 
                   key={resource.id}
                   className="bg-white p-6 rounded-lg shadow-md border border-gray-100"
@@ -92,14 +92,14 @@ export default function Security() {
                     </button>
                   </div>
                 </motion.div>
-              ))}
+              )) : <div className="md:col-span-2 rounded-2xl border border-slate-200 bg-white/80 p-8 text-center text-slate-600">{t('security.empty')}</div>}
             </motion.div>
           )}
         </div>
       </div>
 
       {/* Sezione strumenti consigliati */}
-      <div className="bg-blue-50 py-12">
+      <div className="bg-gradient-to-br from-sky-50/80 to-teal-50/70 py-12 border-y border-white/60">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">
@@ -112,7 +112,7 @@ export default function Security() {
                   {t('security.passwords')}
                 </h3>
                 <p className="text-gray-600 mb-3">
-                  {t('security.subtitle')}
+                  {t('security.updates_desc')}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">Bitwarden</span>
