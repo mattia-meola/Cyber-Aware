@@ -10,7 +10,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import Footer from "@/components/footer";
 import Navbar from "@/components/Navbar";
-import { LanguageProvider } from "./contexts/LanguageContext";
+import { LanguageProvider, useLanguage } from "./contexts/LanguageContext";
 
 // Importo tutti i componenti delle pagine
 import Threats from "@/pages/threats";
