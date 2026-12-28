@@ -1,27 +1,29 @@
 import DivisionArtwork from "@/components/division-artwork";
 import { Link, useRoute } from "wouter";
 import { ArrowRight, ArrowLeft, Layers, FileText, GraduationCap, Sparkles } from "lucide-react";
+import { useLanguage } from "../contexts/LanguageContext";
 
 const divisions = [
-  { slug: "mosaic", audience: "Aziende e organizzazioni", focus: "Intelligence B2B e lettura strutturata delle informazioni.", related: ["academy","civis"], name: "MOSAIC", label: "Intelligence B2B", status: "Piattaforma esistente", color: "#007d78", icon: Layers, description: "La piattaforma B2B dell'ecosistema CyberAware, rivolta alle organizzazioni interessate all'intelligence e alla lettura strutturata delle informazioni." },
-  { slug: "civis", audience: "Cittadini", focus: "Comprensione e organizzazione dei documenti di uso quotidiano.", related: ["mosaic","kids"], name: "CIVIS", label: "Assistenza documentale", status: "Progetto in fase di proposta", color: "#2563eb", icon: FileText, description: "Un progetto di assistenza documentale per aiutare i cittadini a comprendere e organizzare i documenti di uso quotidiano." },
-  { slug: "academy", audience: "Professionisti e organizzazioni", focus: "Percorsi formativi e sviluppo delle competenze professionali.", related: ["mosaic","kids"], name: "CyberAware Academy", label: "Formazione professionale", status: "In sviluppo", color: "#7c3aed", icon: GraduationCap, description: "La divisione dedicata alla formazione e allo sviluppo delle competenze professionali, con percorsi e contenuti da sviluppare." },
-  { slug: "kids", audience: "Bambini e famiglie", focus: "Apprendimento attraverso attività ludiche e creative.", related: ["academy","civis"], name: "CyberAware Kids", label: "Educazione e gioco", status: "In sviluppo", color: "#b45309", icon: Sparkles, description: "Un progetto educativo che promuove apprendimento, curiosità e consapevolezza attraverso attività ludiche e creative." }
+  { slug: "mosaic", audienceKey: "division.organizations", focusKey: "division.mosaic.scope", related: ["academy","civis"], name: "MOSAIC", labelKey: "division.mosaic.label", statusKey: "division.mosaic.status", color: "#007d78", icon: Layers, descriptionKey: "division.mosaic.description" },
+  { slug: "civis", audienceKey: "division.citizens", focusKey: "division.civis.focus", related: ["mosaic","kids"], name: "CIVIS", labelKey: "division.civis.label", statusKey: "division.civis.status", color: "#2563eb", icon: FileText, descriptionKey: "division.civis.description" },
+  { slug: "academy", audienceKey: "division.professionals", focusKey: "division.academy.focus", related: ["mosaic","kids"], name: "CyberAware Academy", labelKey: "division.academy.label", statusKey: "division.academy.status", color: "#7c3aed", icon: GraduationCap, descriptionKey: "division.academy.description" },
+  { slug: "kids", audienceKey: "division.children_families", focusKey: "division.kids.focus", related: ["academy","civis"], name: "CyberAware Kids", labelKey: "division.kids.label", statusKey: "division.kids.status", color: "#b45309", icon: Sparkles, descriptionKey: "division.kids.description" }
 ];
 
 export default function Ecosystem() {
+  const { t } = useLanguage();
   const [matched, params] = useRoute("/divisioni/:slug");
   const current = matched ? divisions.find(d => d.slug === params?.slug) : undefined;
   return (
     <div className="bg-slate-50 text-slate-900 min-h-screen">
       <section className="relative overflow-hidden bg-gradient-to-br from-[#10243a] to-[#194456] text-white py-16 md:py-24 px-4">
         <div className="max-w-6xl mx-auto grid items-center gap-8 md:grid-cols-[1.4fr_1fr]">
-          <div><Link href={current ? "/divisioni" : "/"} className="inline-flex items-center gap-2 text-slate-200 mb-6 hover:underline"><ArrowLeft size={18}/>{current ? "Tutte le divisioni" : "Home"}</Link>
+          <div><Link href={current ? "/divisioni" : "/"} className="inline-flex items-center gap-2 text-slate-200 mb-6 hover:underline"><ArrowLeft size={18}/>{current ? t("division.back_all") : t("division.back_home")}</Link>
           <p className="uppercase tracking-[0.2em] text-xs md:text-sm font-semibold text-teal-300 mb-4">CyberAware · Ecosistema</p>
-          {current && <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-slate-100 mb-4"><span className="h-2 w-2 rounded-full" style={{backgroundColor: current.color}} aria-hidden="true"/>{current.label}</div>}
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-5">{current?.name ?? (matched ? "Divisione non trovata" : "Le divisioni CyberAware")}</h1>
-          <p className="text-lg md:text-xl leading-relaxed max-w-3xl text-slate-200">{current?.description ?? (matched ? "La divisione richiesta non è disponibile." : "Quattro progetti, quattro pubblici, un ecosistema che mette al centro conoscenza, accessibilità e crescita.")}</p>
-          {current && <div className="mt-7 flex flex-wrap gap-2"><span className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-slate-100">Destinatari: {current.audience}</span><span className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-slate-100">Stato: {current.status}</span></div>}</div>
+          {current && <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-slate-100 mb-4"><span className="h-2 w-2 rounded-full" style={{backgroundColor: current.color}} aria-hidden="true"/>{t(current.labelKey)}</div>}
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-5">{current?.name ?? (matched ? t("division.not_found") : t("division.page_title"))}</h1>
+          <p className="text-lg md:text-xl leading-relaxed max-w-3xl text-slate-200">{current?.description ?? (matched ? t("division.not_available") : t("division.overview"))}</p>
+          {current && <div className="mt-7 flex flex-wrap gap-2"><span className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-slate-100">{t("division.audience")}: {t(current.audienceKey)}</span><span className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-slate-100">{t("division.status")}: {t(current.statusKey)}</span></div>}</div>
           {current && <div className="flex justify-center"><DivisionArtwork slug={current.slug as "mosaic" | "civis" | "academy" | "kids"}/></div>}
         </div>
       </section>
@@ -29,14 +31,14 @@ export default function Ecosystem() {
         {current ? (
           <section className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 md:p-10 lg:p-12">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-6">
-              <div className="flex items-center gap-3"><span className="flex h-12 w-12 items-center justify-center rounded-2xl" style={{backgroundColor: current.color + "14"}}><current.icon size={26} color={current.color}/></span><div><p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Scheda divisione</p><p className="font-semibold" style={{color: current.color}}>{current.label}</p></div></div>
-              <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700">{current.status}</span>
+              <div className="flex items-center gap-3"><span className="flex h-12 w-12 items-center justify-center rounded-2xl" style={{backgroundColor: current.color + "14"}}><current.icon size={26} color={current.color}/></span><div><p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{t("division.sheet")}</p><p className="font-semibold" style={{color: current.color}}>{t(current.labelKey)}</p></div></div>
+              <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700">{t(current.statusKey)}</span>
             </div>
-            <h2 className="text-2xl font-bold mt-7 mb-3">Il progetto</h2>
-            <p className="text-slate-700 leading-relaxed max-w-3xl">{current.description}</p>
+            <h2 className="text-2xl font-bold mt-7 mb-3">{t("division.project")}</h2>
+            <p className="text-slate-700 leading-relaxed max-w-3xl">{t(current.descriptionKey)}</p>
             <div className="grid gap-4 md:grid-cols-2 mt-7">
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5"><p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">A chi si rivolge</p><p className="font-semibold text-slate-800">{current.audience}</p></div>
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5"><p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Ambito di attività</p><p className="font-semibold text-slate-800">{current.focus}</p></div>
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5"><p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">{t("division.audience_heading")}</p><p className="font-semibold text-slate-800">{t(current.audienceKey)}</p></div>
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5"><p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">{t("division.focus_heading")}</p><p className="font-semibold text-slate-800">{t(current.focusKey)}</p></div>
             </div>
             {current.slug === "mosaic" && <div className="mt-8 space-y-8">
               <section>
@@ -186,19 +188,19 @@ export default function Ecosystem() {
                 <span className="inline-flex mt-5 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold">Progetto in sviluppo</span>
               </section>
             </div>}
-            <p className="mt-6 font-semibold" style={{color: current.color}}>Stato: {current.status}</p>
-            <h3 className="text-xl font-bold mt-8 mb-3">Esplora anche</h3>
+            <p className="mt-6 font-semibold" style={{color: current.color}}>{t("division.status")}: {t(current.statusKey)}</p>
+            <h3 className="text-xl font-bold mt-8 mb-3">{t("division.explore")}</h3>
             <div className="flex flex-wrap gap-3">
               {divisions.filter(d => current.related.includes(d.slug)).map(d => <Link key={d.slug} href={`/divisioni/${d.slug}`} className="rounded-xl border border-slate-200 px-4 py-2 font-semibold hover:bg-slate-50" style={{color:d.color}}>{d.name} →</Link>)}
             </div>
-            <Link href="/divisioni" className="inline-flex gap-2 items-center text-blue-700 mt-6 hover:underline"><ArrowLeft size={18}/> Torna alle divisioni</Link>
+            <Link href="/divisioni" className="inline-flex gap-2 items-center text-blue-700 mt-6 hover:underline"><ArrowLeft size={18}/> {t("division.back_divisions")}</Link>
           </section>
         ) : !matched ? (
           <>
             <section className="mb-10 rounded-3xl border border-slate-200 bg-white p-7 md:p-9 shadow-sm">
-              <p className="text-sm font-bold uppercase tracking-widest text-teal-700">Un ecosistema, quattro percorsi</p>
-              <h2 className="text-2xl md:text-3xl font-bold mt-2">Soluzioni con identità diverse, unite da una visione comune.</h2>
-              <p className="text-slate-600 mt-3 max-w-3xl">CyberAware riunisce progetti rivolti a organizzazioni, cittadini, professionisti, bambini e famiglie. Ogni divisione ha un proprio ambito e un diverso stato di sviluppo: esplora le schede per conoscerne obiettivi e destinatari.</p>
+              <p className="text-sm font-bold uppercase tracking-widest text-teal-700">{t("division.ecosystem")}</p>
+              <h2 className="text-2xl md:text-3xl font-bold mt-2">{t("division.overview_heading")}</h2>
+              <p className="text-slate-600 mt-3 max-w-3xl">{t("division.overview_body")}</p>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 mt-7">
                 {[
                   {label:"MOSAIC",sub:"Organizzazioni",color:"#007d78"},
@@ -218,11 +220,11 @@ export default function Ecosystem() {
               <h2 className="text-2xl font-bold mt-1">{d.name}</h2>
               <p className="text-slate-600 my-3">{d.description}</p>
               <p className="text-sm text-slate-600">Destinatari: {d.audience}</p>
-              <span className="inline-flex items-center gap-2 mt-4 font-semibold" style={{color:d.color}}>Scopri la divisione <ArrowRight size={18}/></span>
+              <span className="inline-flex items-center gap-2 mt-4 font-semibold" style={{color:d.color}}>{t("division.discover")} <ArrowRight size={18}/></span>
             </Link>)}
             </div>
           </>
-        ) : <Link href="/divisioni" className="text-blue-700 underline">Torna alle divisioni</Link>}
+        ) : <Link href="/divisioni" className="text-blue-700 underline">{t("division.back_divisions")}</Link>}
       </div>
     </div>
   );
