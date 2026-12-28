@@ -3,10 +3,10 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { ArrowRight, Users, Building2, GraduationCap, Compass, FileCheck, BookOpenCheck, Sparkles } from "lucide-react";
 import HeroSection from "@/components/hero-section";
 const divisions = [
-  { icon: Compass, name: "MOSAIC", path: "/divisioni/mosaic", label: "Intelligence", description: "Un progetto dedicato alla conoscenza e all’interpretazione delle informazioni." },
-  { icon: FileCheck, name: "CIVIS", path: "/divisioni/civis", label: "Assistenza documentale", description: "Un punto di riferimento per orientarsi tra informazioni e documentazione." },
-  { icon: BookOpenCheck, name: "CyberAware Academy", path: "/divisioni/academy", label: "Formazione", description: "Un percorso di apprendimento per sviluppare conoscenze e competenze digitali." },
-  { icon: Sparkles, name: "CyberAware Kids", path: "/divisioni/kids", label: "Educazione", description: "Contenuti educativi pensati per i più giovani e per chi li accompagna." },
+  { icon: Compass, name: "MOSAIC", path: "/divisioni/mosaic", index: 1 },
+  { icon: FileCheck, name: "CIVIS", path: "/divisioni/civis", index: 2 },
+  { icon: BookOpenCheck, name: "CyberAware Academy", path: "/divisioni/academy", index: 3 },
+  { icon: Sparkles, name: "CyberAware Kids", path: "/divisioni/kids", index: 4 },
 ];
 const primary = "inline-flex items-center gap-2 rounded-xl bg-[#10243A] px-5 py-3 font-semibold text-white hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600";
 
@@ -43,9 +43,9 @@ export default function Home() {
         <p className="mt-3 max-w-2xl text-slate-600">{t("home.ecosystem.body")}</p>
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           {divisions.map(d => <article key={d.path} className="flex flex-col group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-lg md:p-8">
-            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#267d82] via-[#38D6C0] to-transparent"/><div className="mb-5 flex items-center justify-between"><span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#10243A] text-[#38D6C0]"><d.icon size={26} aria-hidden="true"/></span><span className="text-sm font-semibold uppercase tracking-wider text-teal-700">{d.label}</span></div>
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#267d82] via-[#38D6C0] to-transparent"/><div className="mb-5 flex items-center justify-between"><span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#10243A] text-[#38D6C0]"><d.icon size={26} aria-hidden="true"/></span><span className="text-sm font-semibold uppercase tracking-wider text-teal-700">{t("home.division.label" + d.index)}</span></div>
             <h3 className="mt-2 text-2xl font-bold">{d.name}</h3>
-            <p className="mb-5 mt-3 flex-1 leading-7 text-slate-600">{d.description}</p>
+            <p className="mb-5 mt-3 flex-1 leading-7 text-slate-600">{t("home.division.desc" + d.index)}</p>
             <Link href={d.path} className="inline-flex items-center gap-2 self-start font-semibold text-teal-800 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{t("home.division.explore")} {d.name} <ArrowRight size={18}/></Link>
           </article>)}
         </div>
