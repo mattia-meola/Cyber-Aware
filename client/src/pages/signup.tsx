@@ -224,7 +224,7 @@ export default function Signup() {
                     </div>
                   </div>
                   {errors.confirmPassword && (
-                    <p className="mt-1 text-sm text-red-600">{errors.confirmPassword.message}</p>
+                    <p className="mt-1 text-sm text-red-600">{t("account.password_mismatch")}</p>
                   )}
                 </div>
                 
@@ -246,7 +246,7 @@ export default function Signup() {
                       {t("account.privacy_consent")}
                     </p>
                     {errors.acceptTerms && (
-                      <p className="mt-1 text-sm text-red-600">{errors.acceptTerms.message}</p>
+                      <p className="mt-1 text-sm text-red-600">{t("account.accept_required")}</p>
                     )}
                   </div>
                 </div>
