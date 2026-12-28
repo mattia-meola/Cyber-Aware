@@ -692,6 +692,11 @@ const translations: Record<string, string> = {
   'nav.divisions': "Divisioni",
   'nav.home': "Home",
   'nav.press': "Press Center",
+  'security.backup_desc': "Conserva copie aggiornate dei file importanti utilizzando supporti o servizi adeguati alle tue esigenze.",
+  'threats.malware_desc': "Software dannoso può compromettere dispositivi o dati. Approfondisci le diverse categorie e il loro impatto.",
+  'threats.ransomware_desc': "Una categoria di malware che può bloccare l'accesso ai dati e richiedere un pagamento per ripristinarlo.",
+  'threats.social_desc': "Tecniche di manipolazione che fanno leva sulla fiducia o sull'urgenza per influenzare le decisioni delle persone.",
+  'threats.ddos_desc': "Tentativi di rendere un servizio indisponibile sovraccaricandolo con un volume elevato di richieste.",
 };
 
 export default translations;
