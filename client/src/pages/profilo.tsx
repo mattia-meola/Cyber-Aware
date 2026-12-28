@@ -91,8 +91,8 @@ export default function Profilo() {
     },
     onError: (error: any) => {
       toast({
-        title: "Errore",
-        description: error.message || "Si è verificato un errore durante l'aggiornamento del profilo.",
+        title: t("error"),
+        description: error.message || t("account.profile.update_error"),
         variant: "destructive",
       });
     },
@@ -116,7 +116,7 @@ export default function Profilo() {
     onError: (error: any) => {
       toast({
         title: "Errore",
-        description: error.message || "Si è verificato un errore durante il cambio della password.",
+        description: error.message || t("account.password.update_error"),
         variant: "destructive",
       });
     },
@@ -139,7 +139,7 @@ export default function Profilo() {
     onError: () => {
       toast({
         title: "Errore",
-        description: "Si è verificato un errore durante il logout.",
+        description: t("account.logout.error"),
         variant: "destructive",
       });
     },
@@ -266,7 +266,7 @@ export default function Profilo() {
                               className="block w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                             />
                             {profileForm.formState.errors.fullName && (
-                              <p className="mt-1 text-sm text-red-600">{profileForm.formState.errors.fullName.message}</p>
+                              <p className="mt-1 text-sm text-red-600">{t("form.required")}</p>
                             )}
                           </div>
                           
@@ -281,7 +281,7 @@ export default function Profilo() {
                               className="block w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                             />
                             {profileForm.formState.errors.email && (
-                              <p className="mt-1 text-sm text-red-600">{profileForm.formState.errors.email.message}</p>
+                              <p className="mt-1 text-sm text-red-600">{t("form.email")}</p>
                             )}
                           </div>
                           
@@ -352,7 +352,7 @@ export default function Profilo() {
                               </button>
                             </div>
                             {passwordForm.formState.errors.currentPassword && (
-                              <p className="mt-1 text-sm text-red-600">{passwordForm.formState.errors.currentPassword.message}</p>
+                              <p className="mt-1 text-sm text-red-600">{t("account.password_current_required")}</p>
                             )}
                           </div>
                           
@@ -376,7 +376,7 @@ export default function Profilo() {
                               </button>
                             </div>
                             {passwordForm.formState.errors.newPassword && (
-                              <p className="mt-1 text-sm text-red-600">{passwordForm.formState.errors.newPassword.message}</p>
+                              <p className="mt-1 text-sm text-red-600">{t("account.password_min")}</p>
                             )}
                           </div>
                           
@@ -400,7 +400,7 @@ export default function Profilo() {
                               </button>
                             </div>
                             {passwordForm.formState.errors.confirmPassword && (
-                              <p className="mt-1 text-sm text-red-600">{passwordForm.formState.errors.confirmPassword.message}</p>
+                              <p className="mt-1 text-sm text-red-600">{t("account.password_mismatch")}</p>
                             )}
                           </div>
                           
