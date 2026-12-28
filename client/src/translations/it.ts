@@ -290,7 +290,7 @@ const translations: Record<string, string> = {
   "project.faq.q6": "Dove trovo le informazioni per la stampa?",
   "project.faq.a6": "Il Press Center raccoglie la presentazione istituzionale e le informazioni disponibili per richieste editoriali.",
   "project.faq.q7": "Il sito è disponibile in più lingue?",
-  "project.faq.a7": "Il selettore propone italiano, inglese, francese e tedesco. La copertura delle traduzioni è ancora parziale e alcune pagine possono restare in italiano.",
+  "project.faq.a7": "Il selettore offre italiano, inglese, francese e tedesco. Le principali pagine istituzionali sono tradotte; alcuni contenuti specialistici possono restare nella lingua originale.",
   "project.cta.title": "Partecipa al confronto",
   "project.cta.body": "Per informazioni generali e proposte, consulta i riferimenti disponibili nella pagina Contatti.",
   "project.cta.link": "Vai ai contatti",
