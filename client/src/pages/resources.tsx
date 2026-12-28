@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import { BookOpen, ArrowRight, GraduationCap, Layers, FileText } from "lucide-react";
 
@@ -8,6 +9,10 @@ const resources = [
 ];
 
 export default function Resources() {
+  const [activeType, setActiveType] = useState("Tutte");
+  const types = ["Tutte", ...Array.from(new Set(resources.map((item) => item.type)))];
+  const visibleResources = activeType === "Tutte" ? resources : resources.filter((item) => item.type === activeType);
+
   return <main className="min-h-screen bg-slate-50 text-slate-900">
     <section className="bg-gradient-to-br from-[#10243a] to-[#194456] text-white py-16 md:py-24 px-4">
       <div className="max-w-6xl mx-auto">
@@ -18,8 +23,12 @@ export default function Resources() {
     </section>
     <section className="max-w-6xl mx-auto px-4 py-12 md:py-16">
       <div className="flex items-center gap-3 mb-6"><BookOpen className="text-teal-700"/><h2 className="text-2xl md:text-3xl font-bold">Biblioteca dei progetti</h2></div>
+      <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filtra le risorse per tipologia">
+        {types.map((type) => <button key={type} type="button" aria-pressed={activeType === type} onClick={() => setActiveType(type)} className={activeType === type ? "rounded-full bg-[#10243a] px-4 py-2 text-sm font-semibold text-white" : "rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-teal-700 hover:text-teal-800"}>{type}</button>)}
+      </div>
+      <p className="mb-4 text-sm text-slate-500" aria-live="polite">{visibleResources.length} {visibleResources.length === 1 ? "scheda" : "schede"}</p>
       <div className="grid gap-6 md:grid-cols-3">
-        {resources.map(({title,type,description,href,icon: Icon}) => <article key={title} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col">
+        {visibleResources.map(({title,type,description,href,icon: Icon}) => <article key={title} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col">
           <div className="w-12 h-12 rounded-xl bg-teal-50 text-teal-800 flex items-center justify-center mb-5"><Icon size={24} aria-hidden="true"/></div>
           <p className="text-sm font-semibold text-teal-700 mb-2">{type}</p><h3 className="text-xl font-bold mb-2">{title}</h3><p className="text-slate-600 mb-5 flex-1">{description}</p>
           <Link href={href} className="inline-flex items-center gap-2 font-semibold text-teal-800 hover:underline">Consulta la scheda <ArrowRight size={18}/></Link>
