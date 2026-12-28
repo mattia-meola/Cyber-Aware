@@ -81,7 +81,7 @@ const Navbar = () => {
         </div>
         <nav aria-label={t("navigation")} className="flex flex-col gap-1">
           <Link href="/" className="ca-navlink w-full" aria-current={active("/") ? "page" : undefined} onClick={() => setSidebarOpen(false)}>{t("nav.home")}</Link>
-          {links.slice(0, 2).map(([href, label]) => <Link key={href} href={href} className="ca-navlink w-full" aria-current={active(href) ? "page" : undefined} onClick={() => setSidebarOpen(false)}>{label}</Link>)}
+          {links.slice(0, 1).map(([href, label]) => <Link key={href} href={href} className="ca-navlink w-full" aria-current={active(href) ? "page" : undefined} onClick={() => setSidebarOpen(false)}>{label}</Link>)}
           <div className="my-2 border-t border-slate-200"/>
           <p className="px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-500">{t("nav.divisions")}</p>
           <Link href="/divisioni" className="ca-navlink w-full" onClick={() => setSidebarOpen(false)}>{t("nav.all_divisions")}</Link>
@@ -90,6 +90,7 @@ const Navbar = () => {
           {links.slice(2, 8).map(([href, label]) => <Link key={href} href={href} className="ca-navlink w-full" aria-current={active(href) ? "page" : undefined} onClick={() => setSidebarOpen(false)}>{label}</Link>)}
           <div className="my-3 border-t border-slate-200"/>
           <p className="px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-500">{t("account")}</p>
+          {links.slice(8, 9).map(([href, label]) => <Link key={href} href={href} className="ca-navlink w-full" aria-current={active(href) ? "page" : undefined} onClick={() => setSidebarOpen(false)}>{label}</Link>)}
           <Link href="/login" className="flex w-full items-center justify-center rounded-xl border border-[#10243a] px-4 py-3 font-semibold text-[#10243a] transition hover:bg-slate-50" onClick={() => setSidebarOpen(false)}>{t("login")}</Link>
           <Link href="/signup" className="mt-2 flex w-full items-center justify-center rounded-xl bg-[#10243a] px-4 py-3 font-semibold text-white transition hover:bg-[#183957]" onClick={() => setSidebarOpen(false)}>{t("signup")}</Link>
         </nav>
