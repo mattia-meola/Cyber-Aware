@@ -109,11 +109,17 @@ export default function Progetto() {
         </section>
 
         <section className="border-t border-slate-200 pt-10">
-          <h2 className="text-2xl font-bold">Domande frequenti</h2>
-          <div className="mt-5 divide-y divide-slate-200">
-            
+          <p className="text-sm font-bold uppercase tracking-widest text-teal-700">FAQ</p>
+          <h2 className="mt-2 text-2xl font-bold">Domande frequenti</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600">Informazioni generali per comprendere l’organizzazione del progetto e orientarsi tra le pagine del sito.</p>
+          <div className="mt-5 divide-y divide-slate-200 border-y border-slate-200">
+            <details className="py-4"><summary className="cursor-pointer font-semibold">Che cos’è CyberAware?</summary><p className="mt-3 text-sm leading-6 text-slate-600">CyberAware è un progetto in evoluzione che raccoglie iniziative con identità e destinatari differenti, presentate attraverso una cornice istituzionale comune.</p></details>
             <details className="py-4"><summary className="cursor-pointer font-semibold">Come viene comunicato lo stato dei progetti?</summary><p className="mt-3 text-sm leading-6 text-slate-600">Le pagine informative distinguono le iniziative già presenti da quelle in sviluppo o in fase di proposta. Le descrizioni vengono aggiornate quando cambiano le informazioni disponibili.</p></details>
-            <details className="py-4"><summary className="cursor-pointer font-semibold">Come posso proporre una collaborazione?</summary><p className="mt-3 text-sm leading-6 text-slate-600">Puoi consultare la pagina Contatti per conoscere il percorso informativo previsto. Al momento non è disponibile un modulo di invio operativo.</p></details>
+            <details className="py-4"><summary className="cursor-pointer font-semibold">Dove posso trovare gli aggiornamenti?</summary><p className="mt-3 text-sm leading-6 text-slate-600">La pagina Notizie raccoglie comunicazioni istituzionali e approfondimenti. I contenuti datati sono identificati come aggiornamenti, mentre le schede senza data hanno carattere introduttivo.</p></details>
+            <details className="py-4"><summary className="cursor-pointer font-semibold">Come posso consultare le risorse?</summary><p className="mt-3 text-sm leading-6 text-slate-600">La pagina Risorse organizza le schede introduttive per tipologia. Ogni scheda rimanda alla pagina di approfondimento corrispondente.</p></details>
+            <details className="py-4"><summary className="cursor-pointer font-semibold">Come posso proporre una collaborazione?</summary><p className="mt-3 text-sm leading-6 text-slate-600">Puoi consultare la pagina Contatti per conoscere i riferimenti informativi disponibili. Non è attualmente presente un modulo di invio operativo.</p></details>
+            <details className="py-4"><summary className="cursor-pointer font-semibold">Dove trovo le informazioni per la stampa?</summary><p className="mt-3 text-sm leading-6 text-slate-600">Il Press Center raccoglie la presentazione istituzionale e le informazioni disponibili per richieste editoriali.</p></details>
+            <details className="py-4"><summary className="cursor-pointer font-semibold">Il sito è disponibile in più lingue?</summary><p className="mt-3 text-sm leading-6 text-slate-600">Il selettore propone italiano, inglese, francese e tedesco. La copertura delle traduzioni è ancora parziale e alcune pagine possono restare in italiano.</p></details>
           </div>
         </section>
 
