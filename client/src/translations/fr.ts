@@ -710,7 +710,9 @@ Object.assign(translations, {
   'footer.learn_more': "En savoir plus",
   'nav.divisions': "Divisions",
   'nav.home': "Accueil",
-  'nav.press': "Espace presse"
+  'nav.press': "Espace presse",
+  'breadcrumb': "Fil d’Ariane",
+  '404.alternatives': "Autres parcours"
 });
 
 export default translations;
