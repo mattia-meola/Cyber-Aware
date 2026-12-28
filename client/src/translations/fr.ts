@@ -528,4 +528,13 @@ const translations: Record<string, string> = {
   "account.logout.success": "Déconnexion effectuée",
   "account.logout.success_desc": "Vous avez été déconnecté.",
 
+  "account.profile.email_unavailable": "E-mail indisponible",
+  "account.login.accessing": "Connexion en cours...",
+  "account.registering": "Création du compte...",
+  "account.privacy_consent": "Je consens au traitement de mes données personnelles conformément à la politique de confidentialité.",
+  "account.profile.full_name": "Nom complet",
+  "account.profile.email": "E-mail",
+  "account.profile.save_preferences": "Enregistrer les préférences",
+  "account.forgot_unavailable": "La récupération du mot de passe n’est pas encore disponible",
+
 export default translations;
