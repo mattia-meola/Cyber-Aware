@@ -588,8 +588,7 @@ const translations: Record<string, string> = {
   'division.mosaic.case3_desc': "Individuare temi e domande da approfondire nel lavoro del team.",
   'division.illustrative': "Scenari illustrativi, non un elenco di funzionalità certificate.",
   'division.product_overview': "Panoramica del prodotto",
-  'division.mosaic.scope': "Ambito: intelligence B2B. Destinatari: aziende e organizzazioni. Stato: piattaforma esistente.",
-  'division.civis.heading': "Documenti più comprensibili",
+    'division.civis.heading': "Documenti più comprensibili",
   'division.civis.body': "CIVIS è un progetto pensato per accompagnare i cittadini nella lettura e nell’organizzazione dei documenti quotidiani. L’obiettivo è rendere le informazioni più accessibili, senza sostituire i canali ufficiali o la consulenza professionale.",
   'division.civis.cases': "Scenari di utilizzo",
   'division.civis.case1': "Comunicazioni",
@@ -680,6 +679,11 @@ const translations: Record<string, string> = {
   'division.kids.description': "Un progetto educativo che promuove apprendimento, curiosità e consapevolezza attraverso attività ludiche e creative.",
   'division.kids.focus': "Apprendimento attraverso attività ludiche e creative.",
   'division.mosaic.scope': "Intelligence B2B",
+  'division.eyebrow': "CyberAware · Ecosistema",
+  'division.duration1': "4 moduli · durata indicativa 4 ore",
+  'division.duration2': "6 moduli · durata indicativa 8 ore",
+  'division.duration3': "5 moduli · durata indicativa 6 ore",
+  'division.duration4': "Percorso personalizzabile · esempio",
 };
 
 export default translations;
