@@ -684,6 +684,14 @@ const translations: Record<string, string> = {
   'division.duration2': "6 Module · geschätzte Dauer: 8 Stunden",
   'division.duration3': "5 Module · geschätzte Dauer: 6 Stunden",
   'division.duration4': "Anpassbarer Lernpfad · Beispiel",
+  'footer.accessibility': "Barrierefreiheit",
+  'footer.cookie_policy': "Cookie-Richtlinie",
+  'footer.copyright': "Alle Rechte vorbehalten.",
+  'footer.homepage': "Startseite",
+  'footer.learn_more': "Mehr erfahren",
+  'nav.divisions': "Bereiche",
+  'nav.home': "Startseite",
+  'nav.press': "Pressebereich",
 };
 
 export default translations;
