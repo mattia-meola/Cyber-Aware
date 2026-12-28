@@ -15,7 +15,7 @@ export default function Threats() {
   });
 
   return (
-    <div className="min-h-screen bg-background font-sans text-foreground">
+    <div className="min-h-screen bg-transparent font-sans text-foreground">
       {/* Hero della pagina */}
       <div className="bg-gradient-to-b from-blue-900 to-blue-700 text-white py-16">
         <div className="container mx-auto px-4">
@@ -112,7 +112,7 @@ export default function Threats() {
                   {t('security.updates')}
                 </h3>
                 <p className="text-gray-600">
-                  {t('threats.2fa_desc')}
+                  {t('threats.updates_desc')}
                 </p>
               </div>
               
@@ -121,7 +121,7 @@ export default function Threats() {
                   {t('security.passwords')}
                 </h3>
                 <p className="text-gray-600">
-                  {t('security.subtitle')}
+                  {t('threats.passwords_desc')}
                 </p>
               </div>
               
@@ -130,7 +130,7 @@ export default function Threats() {
                   {t('security.2fa')}
                 </h3>
                 <p className="text-gray-600">
-                  {t('security.subtitle')}
+                  {t('threats.2fa_desc')}
                 </p>
               </div>
               
