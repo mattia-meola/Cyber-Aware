@@ -4,10 +4,10 @@ import { ArrowRight, Compass, HeartHandshake, Lightbulb, Users, Layers3, Graduat
 const values = [1, 2, 3, 4];
 
 const roadmap = [
-  { phase: "Fondamenta", text: "Definizione dell’identità, della struttura editoriale e delle quattro divisioni.", status: "In corso" },
-  { phase: "{t("project.approach.design")}", text: "Chiarimento dei perimetri, dei destinatari e delle priorità di ciascun progetto.", status: "Progressivo" },
-  { phase: "Sviluppo", text: "Realizzazione graduale delle esperienze e dei servizi approvati.", status: "Pianificato" },
-  { phase: "Verifica", text: "Controllo di qualità, accessibilità e chiarezza prima di ogni rilascio.", status: "Continuativo" },
+  { phase: 1, status: 1 },
+  { phase: 2, status: 2 },
+  { phase: 3, status: 3 },
+  { phase: 4, status: 4 },
 ];
 
 const divisions = [
@@ -20,7 +20,7 @@ const divisions = [
 export default function Progetto() {
   const { t } = useLanguage();
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-transparent text-slate-900">
       <section className="relative overflow-hidden bg-gradient-to-br from-[#10243A] via-[#15384a] to-[#194456] px-4 py-16 text-white md:py-24">
         <div className="mx-auto max-w-6xl">
           <Link href="/" className="text-sm text-slate-300 hover:text-white">Home</Link>
