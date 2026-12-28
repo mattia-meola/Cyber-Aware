@@ -663,6 +663,23 @@ const translations: Record<string, string> = {
   'division.kids.family_body': "CyberAware Kids souhaite proposer des idées à partager en famille et dans des contextes éducatifs. Les âges recommandés, les supports et les modalités de participation seront définis pendant le développement.",
   'division.kids.tagline2': "La curiosité est le premier pas.",
   'division.kids.cta': "Nous concevons un environnement éducatif où apprendre peut être une expérience positive, créative et partagée.",
+  'division.mosaic.label': "Intelligence B2B",
+  'division.mosaic.status': "Plateforme existante",
+  'division.mosaic.description': "La plateforme B2B de l’écosystème CyberAware, destinée aux organisations intéressées par l’intelligence et l’analyse structurée de l’information.",
+  'division.mosaic.focus': "Intelligence B2B et analyse structurée de l’information.",
+  'division.civis.label': "Accompagnement documentaire",
+  'division.civis.status': "Projet au stade de proposition",
+  'division.civis.description': "Un projet d’accompagnement documentaire pour aider les citoyens à comprendre et organiser les documents du quotidien.",
+  'division.civis.focus': "Compréhension et organisation des documents du quotidien.",
+  'division.academy.label': "Formation professionnelle",
+  'division.academy.status': "En développement",
+  'division.academy.description': "La division consacrée à la formation et au développement des compétences professionnelles, avec des parcours et contenus en cours de conception.",
+  'division.academy.focus': "Parcours de formation et développement des compétences professionnelles.",
+  'division.kids.label': "Éducation et jeu",
+  'division.kids.status': "En développement",
+  'division.kids.description': "Un projet éducatif qui encourage l’apprentissage, la curiosité et la sensibilisation grâce à des activités ludiques et créatives.",
+  'division.kids.focus': "Apprentissage par des activités ludiques et créatives.",
+  'division.mosaic.scope': "Intelligence B2B",
 };
 
 export default translations;
