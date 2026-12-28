@@ -206,6 +206,13 @@ const translations: Record<string, string> = {
   "contact.channels.warning": "Non inserire o trasmettere dati personali attraverso recapiti di esempio.",
   "contact.cta.kicker": "Continua a esplorare",
   "contact.cta.title": "Conosci meglio CyberAware",
+  "contact.prewrite.context": "Contesto",
+  "contact.prewrite.context.body": "La pagina o il progetto di riferimento.",
+  "contact.prewrite.objective": "Obiettivo",
+  "contact.prewrite.objective.body": "L’informazione o il confronto che si desidera avviare.",
+  "contact.prewrite.timing": "Tempistiche",
+  "contact.prewrite.timing.body": "Eventuali date utili, se pertinenti.",
+  "contact.prewrite.note": "Queste indicazioni sono orientative: al momento non è disponibile un modulo per l’invio delle richieste.",
   "contact.cta.body": "Consulta la presentazione istituzionale e le informazioni generali.",
   // Hero istituzionale
   "hero.eyebrow": "Ecosistema Cyber Aware",
