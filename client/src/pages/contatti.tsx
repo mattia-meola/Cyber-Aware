@@ -74,11 +74,11 @@ export default function Contatti() {
           <h2 className="mt-2 text-2xl font-bold">{t("contact.prewrite.title")}</h2>
           <p className="mt-3 max-w-3xl leading-7 text-slate-600">{t("contact.prewrite.body")}</p>
           <ul className="mt-5 grid gap-3 text-sm leading-6 text-slate-700 sm:grid-cols-3">
-            <li className="rounded-xl bg-white p-4"><strong className="block">Contesto</strong>La pagina o il progetto di riferimento.</li>
-            <li className="rounded-xl bg-white p-4"><strong className="block">Obiettivo</strong>L’informazione o il confronto che si desidera avviare.</li>
-            <li className="rounded-xl bg-white p-4"><strong className="block">Tempistiche</strong>Eventuali date utili, se pertinenti.</li>
+            <li className="rounded-xl bg-white p-4"><strong className="block">{t("contact.prewrite.context")}</strong>{t("contact.prewrite.context.body")}</li>
+            <li className="rounded-xl bg-white p-4"><strong className="block">{t("contact.prewrite.objective")}</strong>{t("contact.prewrite.objective.body")}</li>
+            <li className="rounded-xl bg-white p-4"><strong className="block">{t("contact.prewrite.timing")}</strong>{t("contact.prewrite.timing.body")}</li>
           </ul>
-          <p className="mt-4 text-sm text-slate-500">Queste indicazioni sono orientative: al momento non è disponibile un modulo per l’invio delle richieste.</p>
+          <p className="mt-4 text-sm text-slate-500">{t("contact.prewrite.note")}</p>
         </section>
 
         <section className="mt-14 grid gap-8 border-t border-slate-200 pt-12 md:grid-cols-[1fr_0.85fr] md:pt-16">
@@ -100,7 +100,7 @@ export default function Contatti() {
             <h2 className="mt-3 text-2xl font-bold md:text-3xl">{t("contact.cta.title")}</h2>
             <p className="mt-3 max-w-xl leading-7 text-slate-300">{t("contact.cta.body")}</p>
           </div>
-          <Link href="/progetto" className="mt-6 inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#38D6C0] px-5 py-3 font-semibold text-[#10243A] transition hover:bg-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:mt-0">Il progetto <ArrowRight size={18}/></Link>
+          <Link href="/progetto" className="mt-6 inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#38D6C0] px-5 py-3 font-semibold text-[#10243A] transition hover:bg-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:mt-0">{t("nav.project")} <ArrowRight size={18}/></Link>
         </section>
       </div>
     </div>
