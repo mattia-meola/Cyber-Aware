@@ -27,7 +27,7 @@ export default function Accessibilita() {
         <p className="mb-6 leading-7">{t("access.status.body")}</p>
         <h2 className="mb-3 text-xl font-bold">{t("access.feedback")}</h2>
         <p className="mb-6 leading-7">{t("access.feedback.body")}</p>
-        <nav aria-label="Collegamenti istituzionali" className="flex flex-wrap gap-4 text-teal-800 underline">
+        <nav aria-label={t("footer.explore")} className="flex flex-wrap gap-4 text-teal-800 underline">
           <Link href="/">{t("access.home")}</Link><Link href="/note-legali">{t("access.legal")}</Link>
         </nav>
       </article>
