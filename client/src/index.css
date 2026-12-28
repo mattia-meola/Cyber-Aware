@@ -663,3 +663,20 @@ footer a { color:#b9d1e6!important; }
   main.ca-page { background:#f4f6f8!important; }
   .ca-apple-hero { padding-top:2.75rem!important; padding-bottom:1.5rem!important; }
 }
+
+
+/* Contrast guardrails for the dark homepage hero and audience feature. */
+main.ca-page .ca-apple-hero { background:#142334!important; color:#f5f7fa!important; }
+main.ca-page .ca-apple-hero :where(h1,h2,h3,p) { color:#f5f7fa!important; }
+main.ca-page .ca-apple-hero p:first-child { color:#a9c7e2!important; }
+main.ca-page .ca-apple-hero a:not([class*="bg-"]) { color:#c5d6e8!important; }
+main.ca-page .ca-apple-hero a:not([class*="bg-"]):hover { color:#fff!important; }
+main.ca-page .ca-audience-section { background:#172a3d!important; color:#f5f7fa!important; }
+main.ca-page .ca-audience-section :where(h2,h3) { color:#fff!important; }
+main.ca-page .ca-audience-section p { color:#c6d0da!important; }
+main.ca-page .ca-audience-section>div>p:first-child { color:#a9c7e2!important; }
+main.ca-page .ca-audience-section .ca-audience-card { background:#20384e!important; border:1px solid rgba(190,211,232,.18)!important; }
+main.ca-page .ca-audience-section .ca-audience-card :where(h3,p) { color:#f5f7fa!important; }
+main.ca-page .ca-audience-section .ca-audience-card p { color:#c6d0da!important; }
+main.ca-page .ca-audience-section .ca-audience-card span,
+main.ca-page .ca-audience-section .ca-audience-card svg { color:#a9c7e2!important; }
