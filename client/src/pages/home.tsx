@@ -8,11 +8,6 @@ const divisions = [
   { icon: BookOpenCheck, name: "CyberAware Academy", path: "/divisioni/academy", label: "Formazione", description: "Un percorso di apprendimento per sviluppare conoscenze e competenze digitali." },
   { icon: Sparkles, name: "CyberAware Kids", path: "/divisioni/kids", label: "Educazione", description: "Contenuti educativi pensati per i più giovani e per chi li accompagna." },
 ];
-const audiences = [
-  { icon: Users, title: t("home.audience.citizens"), description: t("home.audience.citizens.body") },
-  { icon: Building2, title: "Organizzazioni", description: "{t("home.updates")} e progetti rivolti alle esigenze organizzative." },
-  { icon: GraduationCap, title: t("home.audience.youth"), description: t("home.audience.youth.body") },
-];
 const primary = "inline-flex items-center gap-2 rounded-xl bg-[#10243A] px-5 py-3 font-semibold text-white hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600";
 
 function NetworkAccent() {
@@ -28,6 +23,11 @@ function NetworkAccent() {
 
 export default function Home() {
   const { t } = useLanguage();
+  const audiences = [
+    { icon: Users, title: t("home.audience.citizens"), description: t("home.audience.citizens.body") },
+    { icon: Building2, title: t("home.audience.organizations"), description: t("home.audience.organizations.body") },
+    { icon: GraduationCap, title: t("home.audience.youth"), description: t("home.audience.youth.body") },
+  ];
   return (
     <div className="bg-white font-sans text-slate-900">
       <HeroSection />
@@ -66,9 +66,9 @@ export default function Home() {
           <h2 className="mt-3 text-3xl font-bold md:text-4xl">{t("home.resources.title")}</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {[
-              {href:"/risorse", title:"{t("home.resources.library")}", description:"{t("home.resources.library.body")}"},
-              {href:"/progetto", title:"{t("home.resources.identity")}", description:"{t("home.resources.identity.body")}"},
-              {href:"/press", title:"{t("home.resources.press")}", description:"{t("home.resources.press.body")}"}
+              {href:"/risorse", title:t("home.resources.library"), description:t("home.resources.library.body")},
+              {href:"/progetto", title:t("home.resources.identity"), description:t("home.resources.identity.body")},
+              {href:"/press", title:t("home.resources.press"), description:t("home.resources.press.body")}
             ].map(item => <Link key={item.href} href={item.href} className="ca-panel group flex items-center justify-between gap-4 bg-white p-6 transition-shadow hover:shadow-lg">
               <div><h3 className="text-xl font-bold">{item.title}</h3><p className="mt-2 text-slate-600">{item.description}</p></div>
               <ArrowRight className="shrink-0 text-teal-700" aria-hidden="true"/>
