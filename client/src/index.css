@@ -747,3 +747,46 @@ main.ca-page .ca-audience-section .ca-audience-card svg { color:#a9c7e2!importan
 @media(prefers-reduced-motion:reduce) {
   .ca-home-page * { transition:none!important; }
 }
+
+
+/* Final homepage contrast pass: keep text/background pairs explicit. */
+main.ca-page-home .ca-home-page { color:#1d1d1f!important; background:#fff!important; }
+main.ca-page-home .ca-home-page .ca-home-hero,
+main.ca-page-home .ca-home-page .ca-home-audience {
+  background:#000!important;
+  color:#f5f5f7!important;
+}
+main.ca-page-home .ca-home-page .ca-home-intro,
+main.ca-page-home .ca-home-page .ca-home-resources {
+  background:#f5f5f7!important;
+  color:#1d1d1f!important;
+}
+main.ca-page-home .ca-home-page .ca-home-divisions,
+main.ca-page-home .ca-home-page .ca-home-updates {
+  background:#fff!important;
+  color:#1d1d1f!important;
+}
+main.ca-page-home .ca-home-page .ca-home-hero :where(h1,h2,h3,p) { color:#f5f5f7!important; }
+main.ca-page-home .ca-home-page .ca-home-hero .ca-home-eyebrow { color:#a1a1a6!important; }
+main.ca-page-home .ca-home-page .ca-home-hero .ca-home-lead { color:#c6c6cc!important; }
+main.ca-page-home .ca-home-page :where(.ca-home-intro,.ca-home-divisions,.ca-home-resources,.ca-home-updates) :where(h1,h2,h3,strong) { color:#1d1d1f!important; }
+main.ca-page-home .ca-home-page :where(.ca-home-intro,.ca-home-divisions,.ca-home-resources,.ca-home-updates) :where(p,small) { color:#6e6e73!important; }
+main.ca-page-home .ca-home-page .ca-home-kicker { color:#6e6e73!important; }
+main.ca-page-home .ca-home-page .ca-home-link,
+main.ca-page-home .ca-home-page .ca-home-outline { color:#0066cc!important; }
+main.ca-page-home .ca-home-page .ca-home-division { background:#f5f5f7!important; color:#1d1d1f!important; }
+main.ca-page-home .ca-home-page .ca-home-division:hover { background:#fff!important; }
+main.ca-page-home .ca-home-page .ca-home-division :where(h3,strong) { color:#1d1d1f!important; }
+main.ca-page-home .ca-home-page .ca-home-division p,
+main.ca-page-home .ca-home-page .ca-home-division-index { color:#6e6e73!important; }
+main.ca-page-home .ca-home-page .ca-home-audience :where(h2,h3) { color:#f5f5f7!important; }
+main.ca-page-home .ca-home-page .ca-home-audience .ca-home-kicker,
+main.ca-page-home .ca-home-page .ca-home-audience .ca-home-audience-number { color:#a1a1a6!important; }
+main.ca-page-home .ca-home-page .ca-home-audience .ca-home-audience-item p { color:#c6c6cc!important; }
+main.ca-page-home .ca-home-page .ca-home-audience .ca-home-audience-item>svg { color:#2997ff!important; }
+main.ca-page-home .ca-home-page .ca-home-resource { color:#1d1d1f!important; }
+main.ca-page-home .ca-home-page .ca-home-resource strong { color:#1d1d1f!important; }
+main.ca-page-home .ca-home-page .ca-home-resource small { color:#6e6e73!important; }
+main.ca-page-home .ca-home-page .ca-home-resource>svg { color:#0066cc!important; }
+main.ca-page-home .ca-home-page .ca-home-primary { background:#0071e3!important; color:#fff!important; }
+main.ca-page-home .ca-home-page .ca-home-secondary { color:#f5f5f7!important; }
