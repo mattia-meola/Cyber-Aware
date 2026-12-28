@@ -34,7 +34,7 @@ export default function Progetto() {
         </div>
       </section>
 
-      <main className="mx-auto max-w-6xl space-y-16 px-4 py-14 md:py-20">
+      <div className="mx-auto max-w-6xl space-y-16 px-4 py-14 md:py-20">
         <section className="grid gap-8 md:grid-cols-2">
           <div>
             <Compass className="text-teal-700" size={30}/>
@@ -127,7 +127,7 @@ export default function Progetto() {
           <div><h2 className="text-2xl font-bold">Partecipa al confronto</h2><p className="mt-2 text-slate-300">Per informazioni generali e proposte, consulta i riferimenti disponibili nella pagina Contatti.</p></div>
           <Link href="/contatti" className="mt-5 inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#38D6C0] px-5 py-3 font-semibold text-[#10243A] hover:bg-teal-200 md:mt-0">Vai ai contatti <ArrowRight size={18}/></Link>
         </section>
-      </main>
+      </div>
     </div>
   );
 }
