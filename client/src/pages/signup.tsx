@@ -221,6 +221,8 @@ export default function Signup() {
                     <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
                       <button
                         type="button"
+                        aria-label={showConfirmPassword ? t("account.hide_password") : t("account.show_password")}
+                        aria-pressed={showConfirmPassword}
                         onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                         className="text-[#86868b] hover:text-[#1d1d1f] focus:outline-none"
                       >
