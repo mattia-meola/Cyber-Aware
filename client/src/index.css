@@ -26,7 +26,7 @@
 html { scroll-behavior: smooth; }
 body { color: var(--ca-ink); }
 h1,h2,h3 { letter-spacing: -.025em; }
-.ca-header { background: rgba(255,255,255,.96); border-bottom: 1px solid var(--ca-line); backdrop-filter: blur(14px); }
+.ca-header { background: rgba(255,255,255,.96); border-bottom: 1px solid var(--ca-line); }
 .ca-navlink { display:inline-flex; align-items:center; gap:.4rem; padding:.7rem .85rem; border-radius:.65rem; font-size:.9rem; font-weight:600; color:var(--ca-ink); transition:background .18s var(--ca-ease), color .18s var(--ca-ease); }
 .ca-navlink:hover,.ca-navlink[aria-current="page"] { background:var(--ca-surface); color:var(--ca-deep); }
 .ca-panel { border:1px solid var(--ca-line); border-radius:var(--ca-radius); box-shadow:var(--ca-shadow); }
