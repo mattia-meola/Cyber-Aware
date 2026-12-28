@@ -81,15 +81,21 @@ function PageContext() {
   const path = (location.endsWith("/") ? location.slice(0, -1) : location) || "/";
   const division = path.startsWith("/divisioni/") ? divisionNames[path.split("/")[2]] : undefined;
   const localizedPageNames: Record<string, string> = {
-    "/progetto": t("nav.project"), "/divisioni": t("nav.divisions"),
-    "/risorse": t("resources"), "/notizie": t("news"), "/contatti": t("nav.contacts"),
-    "/press": t("nav.press"), "/accessibilita": t("footer.accessibility"),
-    "/privacy": t("legal.privacy"), "/cookie": t("legal.cookie"), "/note-legali": t("legal.notes")
+    "/": t("nav.home"), "/progetto": t("nav.project"), "/divisioni": t("nav.divisions"),
+    "/minacce": t("threats"), "/sicurezza": t("security"), "/risorse": t("resources"),
+    "/notizie": t("news"), "/contatti": t("nav.contacts"), "/press": t("nav.press"),
+    "/accessibilita": t("footer.accessibility"), "/privacy": t("legal.privacy"),
+    "/cookie": t("legal.cookie"), "/note-legali": t("legal.notes"),
+    "/login": t("login"), "/signup": t("signup"), "/profilo": t("profile")
   };
   const name = division || localizedPageNames[path] || pageNames[path] || (path === "/" ? "Home" : t("404.title"));
   React.useEffect(() => {
     document.title = name === "Home" ? "Cyber Aware — Consapevolezza digitale" : name + " | Cyber Aware";
-    const description = pageDescriptions[path] || (division ? "Scheda informativa di un’iniziativa dell’ecosistema CyberAware, con dettagli su destinatari, obiettivi e stato del percorso." : name + " — Informazioni istituzionali CyberAware.");
+    const description = path === "/"
+      ? t("search.page.home.body") + " — CyberAware"
+      : division
+        ? name + " — " + t("search.page.divisions.body")
+        : name + " — " + t("search.note");
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute("content", description);
     const ogTitle = document.querySelector('meta[property="og:title"]');
@@ -98,12 +104,12 @@ function PageContext() {
     if (ogDescription) ogDescription.setAttribute("content", description);
     const twitterDescription = document.querySelector('meta[name="twitter:description"]');
     if (twitterDescription) twitterDescription.setAttribute("content", description);
-  }, [name]);
+  }, [name, path, division, t]);
   if (path === "/" || path === "/login" || path === "/signup") return null;
-  return <nav aria-label="Percorso di navigazione" className="border-b border-slate-200 bg-white">
+  return <nav aria-label={t("breadcrumb.label")} className="border-b border-slate-200 bg-white">
     <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-3 text-sm text-slate-600">
       <Link href="/" className="hover:underline">{t("nav.home")}</Link><span aria-hidden="true">/</span>
-      {division && <><Link href="/divisioni" className="hover:underline">Divisioni</Link><span aria-hidden="true">/</span></>}
+      {division && <><Link href="/divisioni" className="hover:underline">{t("nav.divisions")}</Link><span aria-hidden="true">/</span></>}
       <span aria-current="page" className="font-semibold text-[#10243a]">{name}</span>
     </div>
   </nav>;
