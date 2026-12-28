@@ -408,6 +408,23 @@ const translations: Record<string, string> = {
   "home.division.desc3": "Ein Lernangebot zur Entwicklung digitaler Kenntnisse und Kompetenzen.",
   "home.division.label4": "Pädagogik",
   "home.division.desc4": "Bildungsinhalte für junge Menschen und diejenigen, die sie begleiten.",
+  // Risultati ricerca istituzionale
+  "search.page.home": "Startseite",
+  "search.page.home.body": "Überblick über CyberAware",
+  "search.page.project": "Das Projekt",
+  "search.page.project.body": "Identität, Auftrag, Vision und Organisation",
+  "search.page.divisions": "Bereiche",
+  "search.page.divisions.body": "Überblick über Projekte und Initiativen",
+  "search.page.news": "Neuigkeiten",
+  "search.page.news.body": "Institutionelle Mitteilungen und Aktualisierungen",
+  "search.page.resources": "Ressourcen",
+  "search.page.resources.body": "Bibliothek und einführende Materialien",
+  "search.page.press": "Pressebereich",
+  "search.page.press.body": "Informationen für die Presse",
+  "search.page.contacts": "Kontakt",
+  "search.page.contacts.body": "Informationen und Kontaktmöglichkeiten",
+  "search.page.access": "Barrierefreiheit",
+  "search.page.access.body": "Informationen zur Barrierefreiheit der Website",
 };
 
 export default translations;
