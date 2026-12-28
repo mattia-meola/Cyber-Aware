@@ -321,6 +321,28 @@ const translations: Record<string, string> = {
   "news.item.identity.body": "Die redaktionellen und organisatorischen Grundsätze, die die Darstellung des Projekts prägen.",
   "news.item.education": "Projekte und Bildungswege",
   "news.item.education.body": "Eine Vorstellung des Angebots zur Bildung und Entwicklung beruflicher Kompetenzen.",
+  // Pagina Risorse
+  "resources.eyebrow": "CyberAware · Bibliothek",
+  "resources.title": "Ressourcen und Hintergrundinformationen",
+  "resources.body": "Einführende Materialien und Angebote, um die Projekte des CyberAware-Ökosystems kennenzulernen.",
+  "resources.library": "Projektbibliothek",
+  "resources.filter": "Ressourcen nach Typ filtern",
+  "resources.all": "Alle",
+  "resources.count.one": "Eintrag",
+  "resources.count.many": "Einträge",
+  "resources.type1": "Bildung",
+  "resources.desc1": "Vorstellung des Projekts zur Entwicklung beruflicher Kompetenzen.",
+  "resources.type2": "Projekt",
+  "resources.desc2": "Vorstellung der Dokumentenunterstützung für Bürgerinnen und Bürger.",
+  "resources.type3": "Plattform",
+  "resources.desc3": "Überblick über den B2B-Bereich und seine Zielgruppe.",
+  "resources.open": "Eintrag ansehen",
+  "resources.note": "Die Bibliothek enthält einführende Einträge; Kurse und Downloads sind noch nicht verfügbar.",
+  "resources.guide.title": "So nutzen Sie diese Sammlung",
+  "resources.guide.body": "Die Einträge bieten einführende Informationen und verweisen auf weiterführende Seiten. Prüfen Sie vor einer Bezugnahme stets die Beschreibung und den angegebenen Status auf der jeweiligen Seite: Eine Vorstellung bedeutet nicht automatisch, dass ein Angebot bereits verfügbar ist.",
+  "resources.guide.links": "Institutionelle Mitteilungen finden Sie auch unter",
+  "resources.news": "Neuigkeiten",
+  "resources.press": "Pressebereich",
 };
 
 export default translations;
