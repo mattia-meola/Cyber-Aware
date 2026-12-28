@@ -542,6 +542,7 @@ const translations: Record<string, string> = {
   "account.profile.full_name": "Vollständiger Name",
   "account.profile.email": "E-Mail",
   "account.profile.save_preferences": "Einstellungen speichern",
+  "account.unavailable": "Der Kontobereich ist eine Demo: Anmeldung und Registrierung sind auf dieser statischen Website nicht verfügbar.",
   "account.forgot_unavailable": "Die Passwortwiederherstellung ist noch nicht verfügbar",
 
   "account.accept_required": "Du musst die Nutzungsbedingungen akzeptieren",
