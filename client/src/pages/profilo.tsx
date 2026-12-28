@@ -9,6 +9,7 @@ import { apiRequest } from '@/lib/queryClient';
 import { useToast } from '@/hooks/use-toast';
 import { fadeIn } from '@/lib/animations';
 import { useLocation } from 'wouter';
+import { useLanguage } from '../contexts/LanguageContext';
 // Schema per l'aggiornamento del profilo
 const profileSchema = z.object({
   fullName: z.string().min(1, "Il nome completo è obbligatorio"),
@@ -32,6 +33,7 @@ export default function Profilo() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState('profile');
+  const { t, language } = useLanguage();
   const [showCurrentPassword, setShowCurrentPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -83,8 +85,8 @@ export default function Profilo() {
     },
     onSuccess: () => {
       toast({
-        title: "Profilo aggiornato",
-        description: "Le tue informazioni sono state aggiornate con successo.",
+        title: t("account.profile.updated"),
+        description: t("account.profile.updated_desc"),
       });
     },
     onError: (error: any) => {
@@ -106,8 +108,8 @@ export default function Profilo() {
     },
     onSuccess: () => {
       toast({
-        title: "Password aggiornata",
-        description: "La tua password è stata cambiata con successo.",
+        title: t("account.password.updated"),
+        description: t("account.password.updated_desc"),
       });
       passwordForm.reset();
     },
@@ -129,8 +131,8 @@ export default function Profilo() {
     },
     onSuccess: () => {
       toast({
-        title: "Logout effettuato",
-        description: "Hai effettuato il logout con successo.",
+        title: t("account.logout.success"),
+        description: t("account.logout.success_desc"),
       });
       setLocation('/login');
     },
@@ -178,10 +180,10 @@ export default function Profilo() {
               </div>
               <div>
                 <h1 className="text-3xl font-bold mb-2 text-center md:text-left">
-                  {userLoading ? 'Caricamento...' : userData?.data?.fullName || userData?.data?.username || 'Utente'}
+                  {userLoading ? t('loading') : userData?.data?.fullName || userData?.data?.username || t('account.profile.title')}
                 </h1>
                 <p className="text-blue-200 text-center md:text-left">
-                  {userLoading ? 'Caricamento...' : userData?.data?.email || 'Email non disponibile'}
+                  {userLoading ? t('loading') : userData?.data?.email || t('account.profile.email_unavailable')}
                 </p>
               </div>
             </motion.div>
@@ -197,7 +199,7 @@ export default function Profilo() {
               {/* Sidebar */}
               <div className="md:w-64 bg-gray-50 md:border-r border-gray-200">
                 <div className="p-4 border-b border-gray-200 md:border-b-0">
-                  <h2 className="text-lg font-semibold text-gray-800">Impostazioni</h2>
+                  <h2 className="text-lg font-semibold text-gray-800">{t("account.profile.settings")}</h2>
                 </div>
                 <div className="p-0">
                   <button
@@ -205,7 +207,7 @@ export default function Profilo() {
                     className={`w-full text-left px-4 py-3 flex items-center space-x-3 ${activeTab === 'profile' ? 'bg-blue-50 text-blue-700 border-l-4 border-blue-500' : 'text-gray-700 hover:bg-gray-100'}`}
                   >
                     <User size={18} />
-                    <span>Profilo</span>
+                    <span>{t("account.profile.tab")}</span>
                   </button>
                   
                   <button
@@ -213,7 +215,7 @@ export default function Profilo() {
                     className={`w-full text-left px-4 py-3 flex items-center space-x-3 ${activeTab === 'security' ? 'bg-blue-50 text-blue-700 border-l-4 border-blue-500' : 'text-gray-700 hover:bg-gray-100'}`}
                   >
                     <Shield size={18} />
-                    <span>Sicurezza</span>
+                    <span>{t("account.security.tab")}</span>
                   </button>
                   
                   <button
@@ -221,7 +223,7 @@ export default function Profilo() {
                     className={`w-full text-left px-4 py-3 flex items-center space-x-3 ${activeTab === 'notifications' ? 'bg-blue-50 text-blue-700 border-l-4 border-blue-500' : 'text-gray-700 hover:bg-gray-100'}`}
                   >
                     <Bell size={18} />
-                    <span>Notifiche</span>
+                    <span>{t("account.notifications.tab")}</span>
                   </button>
                   
                   <button
@@ -229,7 +231,7 @@ export default function Profilo() {
                     className="w-full text-left px-4 py-3 flex items-center space-x-3 text-red-600 hover:bg-red-50"
                   >
                     <LogOut size={18} />
-                    <span>Logout</span>
+                    <span>{t("account.logout")}</span>
                   </button>
                 </div>
               </div>
@@ -243,14 +245,14 @@ export default function Profilo() {
                 ) : userError ? (
                   <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-md flex items-center">
                     <AlertTriangle className="mr-2" size={20} />
-                    <span>Errore nel caricamento dei dati dell'utente. Riprova più tardi.</span>
+                    <span>{t('account.profile.load_error')}</span>
                   </div>
                 ) : (
                   <>
                     {/* Tab Profilo */}
                     {activeTab === 'profile' && (
                       <div>
-                        <h3 className="text-xl font-semibold mb-6">Informazioni profilo</h3>
+                        <h3 className="text-xl font-semibold mb-6">{t("account.profile.info")}</h3>
                         
                         <form onSubmit={profileForm.handleSubmit(onProfileSubmit)} className="space-y-6">
                           <div>
@@ -289,10 +291,10 @@ export default function Profilo() {
                                 <CheckCircle className="h-5 w-5 text-green-500" />
                               </div>
                               <div className="ml-3">
-                                <h3 className="text-sm font-medium text-gray-800">Informazioni aggiuntive</h3>
+                                <h3 className="text-sm font-medium text-gray-800">{t("account.additional")}</h3>
                                 <div className="mt-2 text-sm text-gray-600">
-                                  <p>Username: <span className="font-medium">{userData?.data?.username}</span></p>
-                                  <p>Membro dal: <span className="font-medium">{userData?.data?.createdAt ? new Date(userData.data.createdAt).toLocaleDateString('it-IT') : 'N/A'}</span></p>
+                                  <p>{t("account.username.label")} <span className="font-medium">{userData?.data?.username}</span></p>
+                                  <p>{t("account.member_since")} <span className="font-medium">{userData?.data?.createdAt ? new Date(userData.data.createdAt).toLocaleDateString(language === 'it' ? 'it-IT' : language === 'fr' ? 'fr-FR' : language === 'de' ? 'de-DE' : 'en-GB') : '—'}</span></p>
                                 </div>
                               </div>
                             </div>
@@ -310,7 +312,7 @@ export default function Profilo() {
                                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                   </svg>
-                                  Salvataggio...
+                                  {t("account.saving")}
                                 </>
                               ) : (
                                 <>
@@ -327,7 +329,7 @@ export default function Profilo() {
                     {/* Tab Sicurezza */}
                     {activeTab === 'security' && (
                       <div>
-                        <h3 className="text-xl font-semibold mb-6">Modifica password</h3>
+                        <h3 className="text-xl font-semibold mb-6">{t("account.change_password")}</h3>
                         
                         <form onSubmit={passwordForm.handleSubmit(onPasswordSubmit)} className="space-y-6">
                           <div>
@@ -417,7 +419,7 @@ export default function Profilo() {
                                   Cambio in corso...
                                 </>
                               ) : (
-                                'Cambia password'
+                                t('account.change_password')
                               )}
                             </button>
                           </div>
@@ -428,7 +430,7 @@ export default function Profilo() {
                     {/* Tab Notifiche */}
                     {activeTab === 'notifications' && (
                       <div>
-                        <h3 className="text-xl font-semibold mb-6">Preferenze di notifica</h3>
+                        <h3 className="text-xl font-semibold mb-6">{t("account.notifications.preferences")}</h3>
                         
                         <div className="space-y-6">
                           <div className="flex items-start">
@@ -442,8 +444,8 @@ export default function Profilo() {
                               />
                             </div>
                             <div className="ml-3">
-                              <label htmlFor="email_notifications" className="font-medium text-gray-700">Notifiche email</label>
-                              <p className="text-gray-500 text-sm">Ricevi aggiornamenti importanti sulla sicurezza via email.</p>
+                              <label htmlFor="email_notifications" className="font-medium text-gray-700">{t("account.notifications.email")}</label>
+                              <p className="text-gray-500 text-sm">{t("account.notifications.email_desc")}</p>
                             </div>
                           </div>
                           
@@ -458,8 +460,8 @@ export default function Profilo() {
                               />
                             </div>
                             <div className="ml-3">
-                              <label htmlFor="security_alerts" className="font-medium text-gray-700">Alert di sicurezza</label>
-                              <p className="text-gray-500 text-sm">Ricevi notifiche immediate sugli incidenti di sicurezza.</p>
+                              <label htmlFor="security_alerts" className="font-medium text-gray-700">{t("account.notifications.alerts")}</label>
+                              <p className="text-gray-500 text-sm">{t("account.notifications.alerts_desc")}</p>
                             </div>
                           </div>
                           
@@ -474,8 +476,8 @@ export default function Profilo() {
                               />
                             </div>
                             <div className="ml-3">
-                              <label htmlFor="newsletter" className="font-medium text-gray-700">Newsletter</label>
-                              <p className="text-gray-500 text-sm">Ricevi la nostra newsletter settimanale con consigli sulla sicurezza.</p>
+                              <label htmlFor="newsletter" className="font-medium text-gray-700">{t("account.notifications.newsletter")}</label>
+                              <p className="text-gray-500 text-sm">{t("account.notifications.newsletter_desc")}</p>
                             </div>
                           </div>
                           
@@ -489,8 +491,8 @@ export default function Profilo() {
                               />
                             </div>
                             <div className="ml-3">
-                              <label htmlFor="product_updates" className="font-medium text-gray-700">Aggiornamenti prodotto</label>
-                              <p className="text-gray-500 text-sm">Ricevi informazioni su nuovi prodotti e funzionalità.</p>
+                              <label htmlFor="product_updates" className="font-medium text-gray-700">{t("account.notifications.product")}</label>
+                              <p className="text-gray-500 text-sm">{t("account.notifications.product_desc")}</p>
                             </div>
                           </div>
                           
