@@ -169,6 +169,11 @@ export default function Profilo() {
   
   return (
     <div className="min-h-screen bg-gray-50 font-sans">
+      <div className="container mx-auto px-4 pt-6">
+        <p className="mx-auto max-w-6xl rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">
+          {t("account.unavailable")}
+        </p>
+      </div>
       <div className="bg-gradient-to-b from-blue-900 to-blue-700 text-white py-10">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
