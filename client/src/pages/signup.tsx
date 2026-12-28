@@ -15,12 +15,12 @@ import { useLanguage } from '../contexts/LanguageContext';
 
 // Estendi lo schema per la validazione del form
 const formSchema = insertUserSchema.extend({
-  confirmPassword: z.string().min(1, "La conferma della password è obbligatoria"),
+  confirmPassword: z.string().min(1, "required"),
   acceptTerms: z.boolean().refine(val => val === true, {
-    message: "Devi accettare i termini e le condizioni",
+    message: "required",
   }),
 }).refine((data) => data.password === data.confirmPassword, {
-  message: "Le password non corrispondono",
+  message: "mismatch",
   path: ["confirmPassword"],
 });
 
@@ -118,14 +118,14 @@ export default function Signup() {
                     />
                   </div>
                   {errors.fullName && (
-                    <p className="mt-1 text-sm text-red-600">{errors.fullName.message}</p>
+                    <p className="mt-1 text-sm text-red-600">{t("form.required")}</p>
                   )}
                 </div>
                 
                 {/* Username */}
                 <div>
                   <label htmlFor="username" className="block text-sm font-medium text-gray-700 mb-1">
-                    Username <span className="text-red-500">*</span>
+                    {t("account.username")} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative rounded-md shadow-sm">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -140,14 +140,14 @@ export default function Signup() {
                     />
                   </div>
                   {errors.username && (
-                    <p className="mt-1 text-sm text-red-600">{errors.username.message}</p>
+                    <p className="mt-1 text-sm text-red-600">{t("form.required")}</p>
                   )}
                 </div>
                 
                 {/* Email */}
                 <div>
                   <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-                    Email <span className="text-red-500">*</span>
+                    {t("account.profile.email")} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative rounded-md shadow-sm">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -162,14 +162,14 @@ export default function Signup() {
                     />
                   </div>
                   {errors.email && (
-                    <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>
+                    <p className="mt-1 text-sm text-red-600">{t("form.email")}</p>
                   )}
                 </div>
                 
                 {/* Password */}
                 <div>
                   <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
-                    Password <span className="text-red-500">*</span>
+                    {t("account.new_password")} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative rounded-md shadow-sm">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -193,7 +193,7 @@ export default function Signup() {
                     </div>
                   </div>
                   {errors.password && (
-                    <p className="mt-1 text-sm text-red-600">{errors.password.message}</p>
+                    <p className="mt-1 text-sm text-red-600">{t("account.password_min")}</p>
                   )}
                 </div>
                 
@@ -224,7 +224,7 @@ export default function Signup() {
                     </div>
                   </div>
                   {errors.confirmPassword && (
-                    <p className="mt-1 text-sm text-red-600">{t("account.password_mismatch")}</p>
+                    <p className="mt-1 text-sm text-red-600">{errors.confirmPassword.type === "too_small" ? t("form.required") : t("account.password_mismatch")}</p>
                   )}
                 </div>
                 
