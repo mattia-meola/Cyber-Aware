@@ -477,3 +477,39 @@ main.ca-page [class~="text-slate-400"],
 main.ca-page [class~="text-slate-500"],
 main.ca-page [class~="text-slate-600"],
 main.ca-page [class~="text-slate-700"] { color: #bdcdd5 !important; }
+
+
+/* Navigation refinements: restrained, translucent and product-like. */
+.ca-header {
+  background: rgba(245,245,247,.82);
+  border-bottom: 1px solid rgba(29,29,31,.10);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+.ca-header > div {
+  min-height: 3.75rem;
+}
+.ca-navlink {
+  color: #1d1d1f;
+  border-radius: 999px;
+  font-size: .82rem;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  padding: .58rem .82rem;
+}
+.ca-navlink:hover,
+.ca-navlink[aria-current="page"] {
+  background: rgba(0,0,0,.055);
+  color: #006b68;
+}
+.ca-header a:focus-visible,
+.ca-header button:focus-visible {
+  outline-color: #0066cc;
+}
+#site-sidebar {
+  border-color: rgba(29,29,31,.12);
+  background: rgba(250,250,252,.98);
+}
+@media (max-width: 640px) {
+  .ca-header > div { min-height: 3.4rem; }
+}
