@@ -30,7 +30,7 @@ export default function Notizie() {
       </div>
       <p className="mb-4 text-sm text-slate-500" aria-live="polite">{visibleUpdates.length} {visibleUpdates.length === 1 ? t("news.count.one") : t("news.count.many")}</p>
       <div className="grid gap-6 md:grid-cols-2">
-        {visibleUpdates.map(({titleKey, categoryKey, descriptionKey, href, icon: Icon}) => <article key={title} className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        {visibleUpdates.map(({titleKey, categoryKey, descriptionKey, href, icon: Icon}) => <article key={titleKey} className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
           <div className="bg-[#e6f2f1] p-8 text-teal-800"><Icon size={40} aria-hidden="true"/></div>
           <div className="p-6 md:p-8"><p className="text-sm font-semibold text-teal-700 mb-2">{t("news.category." + categoryKey)}</p><h3 className="text-2xl font-bold mb-3">{t(titleKey)}</h3><p className="text-slate-600 mb-5">{t(descriptionKey)}</p>
           <Link href={href} className="inline-flex items-center gap-2 font-semibold text-teal-800 hover:underline">{t("news.read")} <ArrowRight size={18}/></Link></div>
