@@ -684,6 +684,14 @@ const translations: Record<string, string> = {
   'division.duration2': "6 modules · durée indicative : 8 heures",
   'division.duration3': "5 modules · durée indicative : 6 heures",
   'division.duration4': "Parcours personnalisable · exemple",
+  'footer.accessibility': "Accessibilité",
+  'footer.cookie_policy': "Politique relative aux cookies",
+  'footer.copyright': "Tous droits réservés.",
+  'footer.homepage': "Page d’accueil",
+  'footer.learn_more': "En savoir plus",
+  'nav.divisions': "Divisions",
+  'nav.home': "Accueil",
+  'nav.press': "Espace presse",
 };
 
 export default translations;
