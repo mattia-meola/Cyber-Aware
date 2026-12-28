@@ -207,6 +207,12 @@ const translations: Record<string, string> = {
   "contact.cta.kicker": "Continua a esplorare",
   "contact.cta.title": "Conosci meglio CyberAware",
   "contact.cta.body": "Consulta la presentazione istituzionale e le informazioni generali.",
+  // Hero istituzionale
+  "hero.eyebrow": "Ecosistema Cyber Aware",
+  "hero.title": "Conoscenza e consapevolezza digitale.",
+  "hero.body": "Cyber Aware collega intelligence, assistenza documentale e formazione in un ecosistema di progetti rivolto a cittadini, organizzazioni e giovani.",
+  "hero.divisions": "Esplora le divisioni",
+  "hero.project": "Il progetto",
 };
 
 export default translations;
