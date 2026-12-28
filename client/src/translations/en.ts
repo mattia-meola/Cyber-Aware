@@ -209,7 +209,7 @@ const translations: Record<string, string> = {
   "contact.cta.body": "Read the institutional overview and general information.",
   // Hero istituzionale
   "hero.eyebrow": "Cyber Aware ecosystem",
-  "hero.title": "Digital knowledge and awareness.",
+  "institutional.hero.title": "Digital knowledge and awareness.",
   "hero.body": "Cyber Aware brings together intelligence, document assistance and education in an ecosystem of projects for citizens, organizations and young people.",
   "hero.divisions": "Explore the divisions",
   "hero.project": "The project",
@@ -296,7 +296,7 @@ const translations: Record<string, string> = {
   "project.cta.link": "Go to contacts",
   // Pagina Notizie
   "news.eyebrow": "CyberAware · Editorial",
-  "news.title": "News and updates",
+  "institutional.news.title": "News and updates",
   "news.body": "A space for institutional communications and insights. Updates with a publication date will be clearly identified.",
   "news.featured": "Featured",
   "news.intro": "Institutional insights. Dated news will be published when available.",
@@ -323,7 +323,7 @@ const translations: Record<string, string> = {
   "news.item.education.body": "An introduction to the pathway focused on education and professional skills development.",
   // Pagina Risorse
   "resources.eyebrow": "CyberAware · Library",
-  "resources.title": "Resources and insights",
+  "institutional.resources.title": "Resources and insights",
   "resources.body": "Introductory materials and pathways to learn about projects in the CyberAware ecosystem.",
   "resources.library": "Project library",
   "resources.filter": "Filter resources by type",
