@@ -408,6 +408,23 @@ const translations: Record<string, string> = {
   "home.division.desc3": "A learning pathway to develop digital knowledge and skills.",
   "home.division.label4": "Learning",
   "home.division.desc4": "Educational content designed for young people and those who support them.",
+  // Risultati ricerca istituzionale
+  "search.page.home": "Home",
+  "search.page.home.body": "CyberAware overview",
+  "search.page.project": "The project",
+  "search.page.project.body": "Identity, mission, vision and organization",
+  "search.page.divisions": "Divisions",
+  "search.page.divisions.body": "Overview of projects and initiatives",
+  "search.page.news": "News",
+  "search.page.news.body": "Institutional communications and updates",
+  "search.page.resources": "Resources",
+  "search.page.resources.body": "Library and introductory materials",
+  "search.page.press": "Press Center",
+  "search.page.press.body": "Information for the press",
+  "search.page.contacts": "Contact",
+  "search.page.contacts.body": "Information and contact options",
+  "search.page.access": "Accessibility",
+  "search.page.access.body": "Information about website accessibility",
 };
 
 export default translations;
