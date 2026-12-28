@@ -19,7 +19,7 @@ export default function Resources() {
     <section className="bg-gradient-to-br from-[#10243a] to-[#194456] text-white py-16 md:py-24 px-4">
       <div className="max-w-6xl mx-auto">
         <p className="uppercase tracking-widest text-sm font-semibold text-teal-300 mb-3">{t("resources.eyebrow")}</p>
-        <h1 className="text-4xl md:text-6xl font-bold mb-4">{t("resources.title")}</h1>
+        <h1 className="text-4xl md:text-6xl font-bold mb-4">{t("institutional.resources.title")}</h1>
         <p className="text-lg md:text-xl text-slate-200 max-w-3xl">{t("resources.body")}</p>
       </div>
     </section>
