@@ -11,6 +11,7 @@ import { apiRequest } from '@/lib/queryClient';
 import { useToast } from '@/hooks/use-toast';
 import { fadeIn } from '@/lib/animations';
 import Footer from '@/components/footer';
+import { useLanguage } from '../contexts/LanguageContext';
 
 // Estendi lo schema per la validazione del form
 const formSchema = loginUserSchema.extend({
@@ -21,6 +22,7 @@ type FormValues = z.infer<typeof formSchema>;
 
 export default function Login() {
   const [, setLocation] = useLocation();
+  const { t } = useLanguage();
   const { toast } = useToast();
   const [showPassword, setShowPassword] = useState(false);
   
@@ -43,16 +45,16 @@ export default function Login() {
     },
     onSuccess: () => {
       toast({
-        title: "Login effettuato",
-        description: "Benvenuto su Cyber Aware!",
+        title: t("account.login.success"),
+        description: t("account.welcome"),
       });
       // Reindirizza alla home page dopo il login
       setLocation('/');
     },
     onError: (error: any) => {
       toast({
-        title: "Errore di login",
-        description: error.message || "Credenziali non valide. Riprova.",
+        title: t("account.login.error"),
+        description: error.message || t("account.login.invalid"),
         variant: "destructive",
       });
     },
@@ -73,9 +75,9 @@ export default function Login() {
         >
           <div className="p-6 sm:p-8">
             <div className="text-center mb-8">
-              <h1 className="text-2xl font-bold text-gray-900">Accedi al tuo account</h1>
+              <h1 className="text-2xl font-bold text-gray-900">{t("account.login.heading")}</h1>
               <p className="mt-2 text-sm text-gray-600">
-                Accedi per gestire il tuo profilo e accedere a risorse esclusive
+                {t("account.login.intro")}
               </p>
             </div>
             
@@ -95,7 +97,7 @@ export default function Login() {
                       type="text"
                       {...register('username')}
                       className={`block w-full pl-10 pr-3 py-2 sm:text-sm border ${errors.username ? 'border-red-500' : 'border-gray-300'} rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500`}
-                      placeholder="Inserisci username o email"
+                      placeholder={t("account.username_placeholder")}
                     />
                   </div>
                   {errors.username && (
@@ -117,7 +119,7 @@ export default function Login() {
                       type={showPassword ? 'text' : 'password'}
                       {...register('password')}
                       className={`block w-full pl-10 pr-10 py-2 sm:text-sm border ${errors.password ? 'border-red-500' : 'border-gray-300'} rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500`}
-                      placeholder="Inserisci password"
+                      placeholder={t("account.password_placeholder")}
                     />
                     <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
                       <button
@@ -171,7 +173,7 @@ export default function Login() {
                         Accesso in corso...
                       </div>
                     ) : (
-                      'Accedi'
+                      t('account.login.submit')
                     )}
                   </button>
                 </div>
@@ -180,7 +182,7 @@ export default function Login() {
             
             <div className="mt-6 text-center">
               <p className="text-sm text-gray-600">
-                Non hai un account?{' '}
+                {t("account.login.no_account")}{' '}
                 <Link href="/signup">
                   <span className="font-medium text-blue-600 hover:text-blue-500 cursor-pointer">
                     Registrati
