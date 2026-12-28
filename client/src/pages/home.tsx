@@ -29,7 +29,7 @@ export default function Home() {
     { icon: GraduationCap, title: t("home.audience.youth"), description: t("home.audience.youth.body") },
   ];
   return (
-    <div className="bg-white font-sans text-slate-900">
+    <div className="min-h-full bg-transparent font-sans text-slate-100">
       <HeroSection />
       <section className="relative overflow-hidden bg-gradient-to-br from-white via-white to-teal-50"><div className="hidden text-teal-700 md:block"><NetworkAccent /></div><div className="relative mx-auto max-w-6xl px-4 py-16 md:py-24">
         <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-teal-700">{t("home.about")}</p>
