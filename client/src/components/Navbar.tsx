@@ -11,6 +11,8 @@ const Navbar = () => {
   const [open, setOpen] = useState<"divisions" | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const root = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const sidebarRef = useRef<HTMLElement>(null);
   useEffect(() => { setOpen(null); setSidebarOpen(false); }, [location]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -32,6 +34,42 @@ const Navbar = () => {
       document.removeEventListener("pointerdown", outside);
     };
   }, []);
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const panel = sidebarRef.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const getFocusable = () => panel?.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    ) ?? [];
+    getFocusable()[0]?.focus();
+
+    const trapFocus = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const items = getFocusable();
+      if (!items.length) {
+        event.preventDefault();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", trapFocus);
+    return () => {
+      document.removeEventListener("keydown", trapFocus);
+      document.body.style.overflow = previousOverflow;
+      menuButtonRef.current?.focus();
+    };
+  }, [sidebarOpen]);
   const divisions = [
     ["/divisioni/mosaic", "MOSAIC"], ["/divisioni/civis", "CIVIS"],
     ["/divisioni/academy", "CyberAware Academy"], ["/divisioni/kids", "CyberAware Kids"]
@@ -60,6 +98,7 @@ const Navbar = () => {
       </div>
       <div className="flex items-center gap-3">
         <button
+          ref={menuButtonRef}
           type="button"
           className="ca-navlink inline-flex items-center gap-2"
           aria-label={t("menu")}
@@ -74,7 +113,7 @@ const Navbar = () => {
     </div>
     {sidebarOpen && <>
       <button type="button" aria-label={t("close")} className="fixed inset-0 z-[60] cursor-default bg-slate-950/45 backdrop-blur-[2px]" onClick={() => setSidebarOpen(false)} />
-      <aside id="site-sidebar" role="dialog" aria-modal="true" aria-label={t("navigation")} className="fixed inset-y-0 right-0 z-[70] flex h-[100dvh] max-h-[100dvh] w-[min(92vw,26rem)] flex-col overflow-x-hidden overflow-y-auto overscroll-contain border-l border-slate-200 bg-white p-6 text-slate-900 shadow-2xl">
+      <aside ref={sidebarRef} id="site-sidebar" role="dialog" aria-modal="true" aria-label={t("navigation")} className="fixed inset-y-0 right-0 z-[70] flex h-[100dvh] max-h-[100dvh] w-[min(92vw,26rem)] flex-col overflow-x-hidden overflow-y-auto overscroll-contain border-l border-slate-200 bg-white p-6 text-slate-900 shadow-2xl">
         <div className="mb-6 flex items-center justify-between border-b border-slate-200 pb-5">
           <div className="flex items-center gap-2"><BrandMark/><span className="text-lg font-bold text-[#10243a]">Cyber<span className="text-teal-700">Aware</span></span></div>
           <button type="button" className="rounded-lg p-2 text-slate-600 hover:bg-slate-100" aria-label={t("close")} onClick={() => setSidebarOpen(false)}><X size={21}/></button>
