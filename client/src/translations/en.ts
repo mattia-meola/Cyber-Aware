@@ -321,6 +321,28 @@ const translations: Record<string, string> = {
   "news.item.identity.body": "The editorial and organizational principles that shape how the project is presented.",
   "news.item.education": "Projects and learning pathways",
   "news.item.education.body": "An introduction to the pathway focused on education and professional skills development.",
+  // Pagina Risorse
+  "resources.eyebrow": "CyberAware · Library",
+  "resources.title": "Resources and insights",
+  "resources.body": "Introductory materials and pathways to learn about projects in the CyberAware ecosystem.",
+  "resources.library": "Project library",
+  "resources.filter": "Filter resources by type",
+  "resources.all": "All",
+  "resources.count.one": "entry",
+  "resources.count.many": "entries",
+  "resources.type1": "Education",
+  "resources.desc1": "An introduction to the project focused on professional skills development.",
+  "resources.type2": "Project",
+  "resources.desc2": "An introduction to document assistance for citizens.",
+  "resources.type3": "Platform",
+  "resources.desc3": "An overview of the B2B division and its target audience.",
+  "resources.open": "View entry",
+  "resources.note": "The library contains introductory entries; courses and downloads are not yet available.",
+  "resources.guide.title": "How to use this collection",
+  "resources.guide.body": "Entries provide introductory material and link to further information. Before referring to an initiative, check its description and stated status on the relevant page: an introduction does not necessarily mean a service is already available.",
+  "resources.guide.links": "For institutional communications, also visit",
+  "resources.news": "News",
+  "resources.press": "Press Center",
 };
 
 export default translations;
