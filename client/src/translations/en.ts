@@ -663,6 +663,23 @@ const translations: Record<string, string> = {
   'division.kids.family_body': "CyberAware Kids aims to offer ideas that can be shared at home and in educational settings. Recommended ages, materials and participation methods will be defined during development.",
   'division.kids.tagline2': "Curiosity is the first step.",
   'division.kids.cta': "We are designing an educational environment where learning can be positive, creative and shared.",
+  'division.mosaic.label': "B2B intelligence",
+  'division.mosaic.status': "Existing platform",
+  'division.mosaic.description': "The B2B platform within the CyberAware ecosystem, for organizations interested in intelligence and structured information analysis.",
+  'division.mosaic.focus': "B2B intelligence and structured information analysis.",
+  'division.civis.label': "Document assistance",
+  'division.civis.status': "Proposal-stage project",
+  'division.civis.description': "A document assistance project to help citizens understand and organize everyday documents.",
+  'division.civis.focus': "Understanding and organizing everyday documents.",
+  'division.academy.label': "Professional learning",
+  'division.academy.status': "In development",
+  'division.academy.description': "The division dedicated to professional learning and skills development, with learning paths and content under development.",
+  'division.academy.focus': "Learning paths and professional skills development.",
+  'division.kids.label': "Learning through play",
+  'division.kids.status': "In development",
+  'division.kids.description': "An educational project that encourages learning, curiosity and awareness through playful and creative activities.",
+  'division.kids.focus': "Learning through playful and creative activities.",
+  'division.mosaic.scope': "B2B intelligence",
 };
 
 export default translations;
