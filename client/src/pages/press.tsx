@@ -12,7 +12,7 @@ export default function PressCenter() {
       <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-16 h-64 w-64 rounded-full border border-teal-300/20"/>
       <div className="relative mx-auto max-w-6xl">
         <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-teal-300">{t("press.eyebrow")}</p>
-        <h1 className="mb-5 max-w-4xl text-4xl font-bold tracking-tight md:text-6xl">Press Center</h1>
+        <h1 className="mb-5 max-w-4xl text-4xl font-bold tracking-tight md:text-6xl">{t("press.title")}</h1>
         <p className="max-w-3xl text-lg leading-relaxed text-slate-200 md:text-xl">{t("press.body")}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/contatti" className="inline-flex items-center gap-2 rounded-xl bg-teal-300 px-5 py-3 font-semibold text-[#10243a] transition hover:bg-teal-200">{t("press.contact")} <ArrowRight size={18}/></Link>
