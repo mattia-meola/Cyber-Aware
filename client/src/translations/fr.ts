@@ -399,6 +399,15 @@ const translations: Record<string, string> = {
   "access.feedback.body": "Le canal officiel de signalement sera indiqué lorsque les coordonnées effectives du projet seront disponibles.",
   "access.home": "Accueil",
   "access.legal": "Mentions légales",
+  // Schede sintetiche della homepage
+  "home.division.label1": "Analyse",
+  "home.division.desc1": "Un projet consacré à la connaissance et à l’interprétation des informations.",
+  "home.division.label2": "Assistance documentaire",
+  "home.division.desc2": "Un point de référence pour s’orienter parmi les informations et les documents.",
+  "home.division.label3": "Formation",
+  "home.division.desc3": "Un parcours d’apprentissage pour développer les connaissances et les compétences numériques.",
+  "home.division.label4": "Éducation",
+  "home.division.desc4": "Des contenus éducatifs destinés aux jeunes et aux personnes qui les accompagnent.",
 };
 
 export default translations;
