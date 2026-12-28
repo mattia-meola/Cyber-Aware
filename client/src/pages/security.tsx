@@ -15,7 +15,7 @@ export default function Security() {
   });
 
   return (
-    <div className="min-h-screen bg-background font-sans text-foreground">
+    <div className="min-h-screen bg-transparent font-sans text-foreground">
       {/* Hero della pagina */}
       <div className="bg-gradient-to-b from-blue-800 to-blue-600 text-white py-16">
         <div className="container mx-auto px-4">
@@ -32,7 +32,7 @@ export default function Security() {
               </div>
               <h1 className="text-4xl font-bold mb-4">{t('security.title')}</h1>
               <p className="text-xl opacity-90 mb-8">
-                {t('security.subtitle')}
+                {t('security.passwords_desc')}
               </p>
             </motion.div>
           </div>
@@ -126,7 +126,7 @@ export default function Security() {
                   {t('security.2fa')}
                 </h3>
                 <p className="text-gray-600 mb-3">
-                  {t('security.subtitle')}
+                  {t('security.2fa_desc')}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">Google Authenticator</span>
@@ -140,7 +140,7 @@ export default function Security() {
                   {t('security.vpn')}
                 </h3>
                 <p className="text-gray-600 mb-3">
-                  {t('security.subtitle')}
+                  {t('security.vpn_desc')}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">NordVPN</span>
@@ -154,7 +154,7 @@ export default function Security() {
                   {t('security.updates')}
                 </h3>
                 <p className="text-gray-600 mb-3">
-                  {t('security.subtitle')}
+                  {t('security.updates_desc')}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">Bitdefender</span>
