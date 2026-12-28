@@ -352,6 +352,8 @@ export default function Profilo() {
                               />
                               <button
                                 type="button"
+                                aria-label={showCurrentPassword ? t("account.hide_password") : t("account.show_password")}
+                                aria-pressed={showCurrentPassword}
                                 onClick={() => setShowCurrentPassword(!showCurrentPassword)}
                                 className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-500"
                               >
