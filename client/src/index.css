@@ -531,3 +531,45 @@ footer nav[aria-label] {
   background: transparent !important;
   border-color: transparent !important;
 }
+
+/* Palette unificata: grafite, bianco morbido e un solo accento blu. */
+:root{color-scheme:light;--ca-ink:#1d1d1f;--ca-muted:#62666b;--ca-surface:#fff;--ca-line:#d9dce1;--ca-accent:#0071e3;--ca-shadow:0 14px 36px rgba(20,30,42,.07)}
+body{background:#f5f5f7!important;color:#1d1d1f!important}
+.ca-header{background:rgba(250,250,252,.9)!important;color:#1d1d1f!important;border-bottom:1px solid rgba(29,29,31,.1)!important;-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px)}
+.ca-header a>span.text-xl{color:#1d1d1f!important}
+.ca-navlink,.ca-header .ca-navlink{color:#34383d!important}
+.ca-navlink:hover,.ca-navlink[aria-current=page]{background:rgba(0,113,227,.08)!important;color:#0066cc!important}
+#site-sidebar,.ca-header #site-sidebar{background:#fafafc!important;color:#1d1d1f!important;border-color:#d9dce1!important}
+.ca-header #site-sidebar :where(a,button,span,p){color:#34383d}
+.ca-header #site-sidebar a:hover{color:#0066cc!important}
+.ca-header #site-sidebar [class~="bg-[#10243a]"]{background:#0071e3!important;color:#fff!important}
+main.ca-page{color:#1d1d1f!important;background:#f5f5f7!important;background-image:none!important}
+main.ca-page>div{background:transparent!important}
+main.ca-page section:not(.ca-apple-hero):not(.ca-audience-section){color:#1d1d1f!important;background:#f5f5f7!important;border-color:#e1e3e7!important}
+main.ca-page section:not(.ca-apple-hero):not(.ca-audience-section):nth-of-type(even){background:#fff!important}
+main.ca-page :where(h1,h2,h3,h4,strong,summary){color:#1d1d1f!important}
+main.ca-page :where(p,label,li){color:#62666b!important}
+main.ca-page :where(a:not([class*="bg-"])){color:#0066cc!important}
+main.ca-page :where(a:not([class*="bg-"])):hover{color:#004f9e!important}
+main.ca-page article:not(.ca-audience-card),main.ca-page aside,main.ca-page .ca-panel,main.ca-page [class*="rounded-2xl"][class*="bg-white"],main.ca-page [class*="rounded-3xl"][class*="bg-white"]{color:#1d1d1f!important;background:#fff!important;border:1px solid #e1e3e7!important;box-shadow:0 8px 24px rgba(20,30,42,.045)!important}
+main.ca-page article p,main.ca-page aside p,main.ca-page .ca-panel p{color:#62666b!important}
+main.ca-page article:hover,main.ca-page .ca-panel:hover{border-color:#c4d7ed!important;box-shadow:0 14px 30px rgba(20,30,42,.08)!important}
+main.ca-page :where(.text-teal-300,.text-teal-400,.text-teal-500,.text-teal-600,.text-teal-700,.text-teal-800,.text-sky-300,.text-sky-400,.text-sky-500,.text-blue-300,.text-blue-400,.text-blue-500,.text-blue-600,.text-violet-300,.text-violet-400,.text-violet-500){color:#0066cc!important}
+main.ca-page :where(.bg-teal-50,.bg-teal-100,.bg-blue-50,.bg-sky-50,.bg-violet-50){background:#edf4fc!important}
+main.ca-page :where(input:not([type=checkbox]):not([type=radio]),textarea,select){color:#1d1d1f!important;background:#fff!important;border-color:#cfd3d9!important}
+main.ca-page :where(input,textarea)::placeholder{color:#858b93!important}
+main.ca-page .ca-audience-section{background:#172635!important;color:#fff!important}
+main.ca-page .ca-audience-section :where(h2,h3){color:#fff!important}
+main.ca-page .ca-audience-section p{color:#c3ced8!important}
+main.ca-page .ca-audience-section .ca-audience-card{background:#203548!important;border-color:rgba(190,211,232,.2)!important;box-shadow:none!important}
+main.ca-page .ca-audience-section .ca-audience-card h3{color:#fff!important}
+main.ca-page .ca-audience-section .ca-audience-card p{color:#c3ced8!important}
+main.ca-page .ca-audience-section .ca-audience-card span,main.ca-page .ca-audience-section .ca-audience-card svg{color:#9fc5e8!important}
+.ca-breadcrumb{color:#62666b!important;background:#fff!important;border-color:#e1e3e7!important}
+.ca-breadcrumb a{color:#0066cc!important}
+.ca-breadcrumb [aria-current=page]{color:#1d1d1f!important}
+footer{color:#c8d0d8!important;background:#111d29!important;border-color:#263746!important}
+footer :where(h2,h3,strong){color:#fff!important}
+footer a{color:#b7d7f4!important}
+:where(a,button,input,select,textarea):focus-visible{outline-color:#0071e3!important}
+@media(max-width:640px){main.ca-page{background:#f5f5f7!important}}
