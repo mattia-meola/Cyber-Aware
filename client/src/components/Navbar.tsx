@@ -74,7 +74,7 @@ const Navbar = () => {
     </div>
     {sidebarOpen && <>
       <button type="button" aria-label={t("close")} className="fixed inset-0 z-[60] cursor-default bg-slate-950/45 backdrop-blur-[2px]" onClick={() => setSidebarOpen(false)} />
-      <aside id="site-sidebar" role="dialog" aria-modal="true" aria-label={t("navigation")} className="fixed inset-y-0 right-0 z-[70] flex w-[min(88vw,24rem)] flex-col overflow-y-auto border-l border-slate-200 bg-white p-6 text-slate-900 shadow-2xl">
+      <aside id="site-sidebar" role="dialog" aria-modal="true" aria-label={t("navigation")} className="fixed inset-y-0 right-0 z-[70] flex h-[100dvh] max-h-[100dvh] w-[min(92vw,26rem)] flex-col overflow-x-hidden overflow-y-auto overscroll-contain border-l border-slate-200 bg-white p-6 text-slate-900 shadow-2xl">
         <div className="mb-6 flex items-center justify-between border-b border-slate-200 pb-5">
           <div className="flex items-center gap-2"><BrandMark/><span className="text-lg font-bold text-[#10243a]">Cyber<span className="text-teal-700">Aware</span></span></div>
           <button type="button" className="rounded-lg p-2 text-slate-600 hover:bg-slate-100" aria-label={t("close")} onClick={() => setSidebarOpen(false)}><X size={21}/></button>
