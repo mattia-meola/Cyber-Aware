@@ -1,8 +1,7 @@
 import type { Express, Request, Response } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertResourceSchema, insertContactSchema } from "@shared/schema";
-import { fromZodError } from "zod-validation-error";
+import { insertResourceSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Middleware per gestire gli errori
@@ -82,31 +81,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/auth/register", accountUnavailable);
   app.post("/api/auth/login", accountUnavailable);
 
-  // API Contatti
-  app.post("/api/contacts", async (req, res) => {
-    try {
-      // Validazione dati di contatto
-      const result = insertContactSchema.safeParse(req.body);
-      if (!result.success) {
-        const validationError = fromZodError(result.error);
-        return res.status(400).json({ 
-          success: false,
-          message: validationError.message,
-          errors: validationError.details 
-        });
-      }
-      
-      // Salva il messaggio di contatto
-      const contact = await storage.createContact(result.data);
-      
-      return res.status(201).json({
-        success: true,
-        message: "Messaggio inviato con successo",
-        data: contact
-      });
-    } catch (error) {
-      return handleError(error, res);
-    }
+  // L'endpoint contatti resta disattivato: lo storage corrente è volatile
+  // e non offre persistenza né protezioni antiabuso adeguate.
+  app.post("/api/contacts", (_req, res) => {
+    return res.status(503).json({
+      success: false,
+      message: "Invio contatti temporaneamente non disponibile.",
+    });
   });
 
   // Le API amministrative sono disabilitate finché non esiste
