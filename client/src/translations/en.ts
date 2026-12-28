@@ -684,6 +684,14 @@ const translations: Record<string, string> = {
   'division.duration2': "6 modules · estimated duration: 8 hours",
   'division.duration3': "5 modules · estimated duration: 6 hours",
   'division.duration4': "Customizable path · example",
+  'footer.accessibility': "Accessibility",
+  'footer.cookie_policy': "Cookie policy",
+  'footer.copyright': "All rights reserved.",
+  'footer.homepage': "Home page",
+  'footer.learn_more': "Learn more",
+  'nav.divisions': "Divisions",
+  'nav.home': "Home",
+  'nav.press': "Press Center",
 };
 
 export default translations;
