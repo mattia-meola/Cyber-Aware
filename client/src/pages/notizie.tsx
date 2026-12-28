@@ -14,7 +14,7 @@ export default function Notizie() {
   const categories = ["all", ...Array.from(new Set(updates.map((item) => item.categoryKey)))];
   const visibleUpdates = activeCategory === "all" ? updates : updates.filter((item) => item.categoryKey === activeCategory);
 
-  return <div className="min-h-screen bg-slate-50 text-slate-900">
+  return <div className="min-h-screen bg-transparent text-slate-900">
     <section className="bg-gradient-to-br from-[#10243a] to-[#194456] text-white py-16 md:py-24 px-4">
       <div className="max-w-6xl mx-auto">
         <p className="uppercase tracking-widest text-sm font-semibold text-teal-300 mb-3">{t("news.eyebrow")}</p>
@@ -25,7 +25,7 @@ export default function Notizie() {
     <section className="max-w-6xl mx-auto px-4 py-12 md:py-16">
       <div className="flex items-center gap-3 mb-6"><Newspaper className="text-teal-700"/><h2 className="text-2xl md:text-3xl font-bold">{t("news.featured")}</h2></div>
       <p className="text-slate-600 mb-5">{t("news.intro")}</p>
-      <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="{t("news.filter")}">
+      <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label={t("news.filter")}>
         {categories.map((category) => <button key={category} type="button" aria-pressed={activeCategory === category} onClick={() => setActiveCategory(category)} className={activeCategory === category ? "rounded-full bg-[#10243a] px-4 py-2 text-sm font-semibold text-white" : "rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-teal-700 hover:text-teal-800"}>{category === "all" ? t("news.all") : t("news.category." + category)}</button>)}
       </div>
       <p className="mb-4 text-sm text-slate-500" aria-live="polite">{visibleUpdates.length} {visibleUpdates.length === 1 ? t("news.count.one") : t("news.count.many")}</p>
