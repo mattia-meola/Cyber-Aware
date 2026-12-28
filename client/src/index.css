@@ -513,3 +513,21 @@ main.ca-page [class~="text-slate-700"] { color: #bdcdd5 !important; }
 @media (max-width: 640px) {
   .ca-header > div { min-height: 3.4rem; }
 }
+
+
+/* Keep breadcrumb styling isolated: nested navigation and footer groups stay transparent. */
+nav[aria-label]:not(.ca-header):not(.ca-breadcrumb) {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+.ca-breadcrumb {
+  color: #bdcdd5 !important;
+  background: #102b3b !important;
+  border-color: rgba(133,190,197,.2) !important;
+}
+.ca-breadcrumb a { color: #70dfd0 !important; }
+.ca-breadcrumb [aria-current="page"] { color: #f3f8fa !important; }
+footer nav[aria-label] {
+  background: transparent !important;
+  border-color: transparent !important;
+}
