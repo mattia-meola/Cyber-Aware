@@ -15,11 +15,11 @@ export default function Ecosystem() {
   const [matched, params] = useRoute("/divisioni/:slug");
   const current = matched ? divisions.find(d => d.slug === params?.slug) : undefined;
   return (
-    <div className="bg-slate-50 text-slate-900 min-h-screen">
+    <div className="bg-transparent text-slate-900 min-h-screen">
       <section className="relative overflow-hidden bg-gradient-to-br from-[#10243a] to-[#194456] text-white py-16 md:py-24 px-4">
         <div className="max-w-6xl mx-auto grid items-center gap-8 md:grid-cols-[1.4fr_1fr]">
           <div><Link href={current ? "/divisioni" : "/"} className="inline-flex items-center gap-2 text-slate-200 mb-6 hover:underline"><ArrowLeft size={18}/>{current ? t("division.back_all") : t("division.back_home")}</Link>
-          <p className="uppercase tracking-[0.2em] text-xs md:text-sm font-semibold text-teal-300 mb-4">CyberAware · Ecosistema</p>
+          <p className="uppercase tracking-[0.2em] text-xs md:text-sm font-semibold text-teal-300 mb-4">{t("division.eyebrow")}</p>
           {current && <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-slate-100 mb-4"><span className="h-2 w-2 rounded-full" style={{backgroundColor: current.color}} aria-hidden="true"/>{t(current.labelKey)}</div>}
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-5">{current?.name ?? (matched ? t("division.not_found") : t("division.page_title"))}</h1>
           <p className="text-lg md:text-xl leading-relaxed max-w-3xl text-slate-200">{current ? t(current.descriptionKey) : (matched ? t("division.not_available") : t("division.overview"))}</p>
@@ -107,15 +107,15 @@ export default function Ecosystem() {
                 </div>
                 <div className="grid gap-4 md:grid-cols-2">
                   {[
-                    {name:"Digital Foundations",levelKey:"division.level_basic",duration:"4 moduli · durata indicativa 4 ore",descKey:"division.course1_desc"},
-                    {name:"Professional Growth",levelKey:"division.level_intermediate",duration:"6 moduli · durata indicativa 8 ore",descKey:"division.course2_desc"},
-                    {name:"Leadership & Innovation",levelKey:"division.level_advanced",duration:"5 moduli · durata indicativa 6 ore",descKey:"division.course3_desc"},
-                    {name:"Digital Skills for Teams",levelKey:"division.level_business",duration:"Percorso personalizzabile · esempio",descKey:"division.course4_desc"}
+                    {name:"Digital Foundations",levelKey:"division.level_basic",durationKey:"division.duration1",descKey:"division.course1_desc"},
+                    {name:"Professional Growth",levelKey:"division.level_intermediate",durationKey:"division.duration2",descKey:"division.course2_desc"},
+                    {name:"Leadership & Innovation",levelKey:"division.level_advanced",durationKey:"division.duration3",descKey:"division.course3_desc"},
+                    {name:"Digital Skills for Teams",levelKey:"division.level_business",durationKey:"division.duration4",descKey:"division.course4_desc"}
                   ].map(course => <article key={course.name} className="rounded-2xl border border-slate-200 bg-white p-5">
                     <div className="flex items-center justify-between gap-2"><span className="text-xs font-semibold uppercase tracking-wide text-violet-700">{t(course.levelKey)}</span><GraduationCap size={20} className="text-violet-600"/></div>
                     <h4 className="font-bold text-lg mt-3">{course.name}</h4>
                     <p className="text-slate-600 mt-2">{t(course.descKey)}</p>
-                    <p className="text-sm text-slate-500 mt-4">{course.duration}</p>
+                    <p className="text-sm text-slate-500 mt-4">{t(course.durationKey)}</p>
                   </article>)}
                 </div>
                 <p className="text-sm text-slate-500 mt-3">{t('division.course_disclaimer')}</p>
