@@ -290,7 +290,7 @@ const translations: Record<string, string> = {
   "project.faq.q6": "Wo finde ich Informationen für die Presse?",
   "project.faq.a6": "Der Pressebereich bündelt die institutionelle Vorstellung und verfügbare Informationen für redaktionelle Anfragen.",
   "project.faq.q7": "Ist die Website mehrsprachig verfügbar?",
-  "project.faq.a7": "Die Sprachauswahl bietet Italienisch, Englisch, Französisch und Deutsch. Die Übersetzungen sind noch nicht vollständig; einige Seiten können weiterhin auf Italienisch erscheinen.",
+  "project.faq.a7": "Die Sprachauswahl bietet Italienisch, Englisch, Französisch und Deutsch. Die wichtigsten institutionellen Seiten sind übersetzt; einige Fachinhalte können in ihrer Originalsprache verbleiben.",
   "project.cta.title": "Am Austausch teilnehmen",
   "project.cta.body": "Allgemeine Informationen und Vorschläge finden Sie auf der Kontaktseite.",
   "project.cta.link": "Zu den Kontakten",
