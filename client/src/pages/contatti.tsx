@@ -11,7 +11,7 @@ export default function Contatti() {
     { icon: Newspaper, number: "03", title: t("contact.topic.press"), text: t("contact.topic.press.body"), href: "/press", action: t("contact.topic.press.action") },
   ];
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-[#17394a] text-slate-100">
       <section className="relative overflow-hidden bg-gradient-to-br from-[#10243A] via-[#15384a] to-[#194456] px-4 py-16 text-white md:py-24">
         <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full border border-white/10 md:h-[30rem] md:w-[30rem]"/>
         <div aria-hidden="true" className="pointer-events-none absolute -right-5 -top-10 h-56 w-56 rounded-full border border-teal-300/20 md:h-80 md:w-80"/>
@@ -21,7 +21,7 @@ export default function Contatti() {
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200">{t("contact.hero.body")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#canali" className="inline-flex items-center gap-2 rounded-xl bg-[#38D6C0] px-5 py-3 font-semibold text-[#10243A] transition hover:bg-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{t("contact.hero.choose")} <ArrowRight size={18} aria-hidden="true"/></a>
-            <Link href="/press" className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 font-semibold text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{t("nav.press")}</Link>
+            <Link href="/press" className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 font-semibold text-white transition hover:bg-[#17394a]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{t("nav.press")}</Link>
           </div>
         </div>
       </section>
@@ -29,19 +29,19 @@ export default function Contatti() {
       <div className="mx-auto max-w-6xl px-4 py-14 md:py-20">
         <section id="canali" className="scroll-mt-24">
           <div className="max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-700">{t("contact.audience.eyebrow")}</p>
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-300">{t("contact.audience.eyebrow")}</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">{t("contact.audience.title")}</h2>
-            <p className="mt-4 leading-7 text-slate-600">{t("contact.audience.body")}</p>
+            <p className="mt-4 leading-7 text-slate-300">{t("contact.audience.body")}</p>
           </div>
           <div className="mt-9 grid gap-5 md:grid-cols-3">
-            {topics.map(({icon: Icon,number,title,text,href,action}) => <article key={number} className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg md:p-7">
+            {topics.map(({icon: Icon,number,title,text,href,action}) => <article key={number} className="group flex flex-col rounded-2xl border border-teal-100/15 bg-[#17394a] p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg md:p-7">
               <div className="flex items-center justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-teal-800"><Icon size={24} aria-hidden="true"/></div>
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-300/10 text-teal-300"><Icon size={24} aria-hidden="true"/></div>
                 <span className="text-sm font-semibold tracking-widest text-slate-400">{number}</span>
               </div>
               <h3 className="mt-6 text-xl font-bold">{title}</h3>
-              <p className="mt-3 flex-1 leading-7 text-slate-600">{text}</p>
-              <Link href={href} className="mt-6 inline-flex items-center gap-2 font-semibold text-teal-800 hover:underline focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">{action} <ArrowRight size={17} aria-hidden="true"/></Link>
+              <p className="mt-3 flex-1 leading-7 text-slate-300">{text}</p>
+              <Link href={href} className="mt-6 inline-flex items-center gap-2 font-semibold text-teal-300 hover:underline focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">{action} <ArrowRight size={17} aria-hidden="true"/></Link>
             </article>)}
           </div>
         </section>
@@ -57,35 +57,35 @@ export default function Contatti() {
               <p className="mt-3 text-sm leading-6 text-red-900">{t("contact.emergency.disclaimer")}</p>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 md:min-w-[22rem] md:grid-cols-1">
-              <div className="rounded-xl border border-red-200 bg-white px-4 py-3">
+              <div className="rounded-xl border border-red-200 bg-[#17394a] px-4 py-3">
                 <span className="block text-xs font-bold uppercase tracking-wider text-red-700">{t("contact.emergency.email")}</span>
-                <span className="mt-1 block break-all font-semibold text-slate-900">emergenze@example.com</span>
+                <span className="mt-1 block break-all font-semibold text-slate-100">emergenze@example.com</span>
               </div>
-              <div className="rounded-xl border border-red-200 bg-white px-4 py-3">
+              <div className="rounded-xl border border-red-200 bg-[#17394a] px-4 py-3">
                 <span className="block text-xs font-bold uppercase tracking-wider text-red-700">{t("contact.emergency.phone")}</span>
-                <span className="mt-1 block font-semibold text-slate-900">+39 000 000 0000</span>
+                <span className="mt-1 block font-semibold text-slate-100">+39 000 000 0000</span>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="mt-14 rounded-3xl bg-slate-50 p-7 md:p-9">
-          <p className="text-sm font-bold uppercase tracking-widest text-teal-700">{t("contact.prewrite.kicker")}</p>
+        <section className="mt-14 rounded-3xl bg-[#143447] p-7 md:p-9">
+          <p className="text-sm font-bold uppercase tracking-widest text-teal-300">{t("contact.prewrite.kicker")}</p>
           <h2 className="mt-2 text-2xl font-bold">{t("contact.prewrite.title")}</h2>
-          <p className="mt-3 max-w-3xl leading-7 text-slate-600">{t("contact.prewrite.body")}</p>
-          <ul className="mt-5 grid gap-3 text-sm leading-6 text-slate-700 sm:grid-cols-3">
-            <li className="rounded-xl bg-white p-4"><strong className="block">{t("contact.prewrite.context")}</strong>{t("contact.prewrite.context.body")}</li>
-            <li className="rounded-xl bg-white p-4"><strong className="block">{t("contact.prewrite.objective")}</strong>{t("contact.prewrite.objective.body")}</li>
-            <li className="rounded-xl bg-white p-4"><strong className="block">{t("contact.prewrite.timing")}</strong>{t("contact.prewrite.timing.body")}</li>
+          <p className="mt-3 max-w-3xl leading-7 text-slate-300">{t("contact.prewrite.body")}</p>
+          <ul className="mt-5 grid gap-3 text-sm leading-6 text-slate-200 sm:grid-cols-3">
+            <li className="rounded-xl bg-[#17394a] p-4"><strong className="block">{t("contact.prewrite.context")}</strong>{t("contact.prewrite.context.body")}</li>
+            <li className="rounded-xl bg-[#17394a] p-4"><strong className="block">{t("contact.prewrite.objective")}</strong>{t("contact.prewrite.objective.body")}</li>
+            <li className="rounded-xl bg-[#17394a] p-4"><strong className="block">{t("contact.prewrite.timing")}</strong>{t("contact.prewrite.timing.body")}</li>
           </ul>
-          <p className="mt-4 text-sm text-slate-500">{t("contact.prewrite.note")}</p>
+          <p className="mt-4 text-sm text-slate-400">{t("contact.prewrite.note")}</p>
         </section>
 
-        <section className="mt-14 grid gap-8 border-t border-slate-200 pt-12 md:grid-cols-[1fr_0.85fr] md:pt-16">
+        <section className="mt-14 grid gap-8 border-t border-teal-100/15 pt-12 md:grid-cols-[1fr_0.85fr] md:pt-16">
           <div>
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#10243A] text-[#38D6C0]"><MessageCircle size={24} aria-hidden="true"/></div>
             <h2 className="mt-5 text-2xl font-bold">{t("contact.channels.title")}</h2>
-            <p className="mt-3 max-w-xl leading-7 text-slate-600">{t("contact.channels.body")}</p>
+            <p className="mt-3 max-w-xl leading-7 text-slate-300">{t("contact.channels.body")}</p>
           </div>
           <aside className="rounded-2xl border border-amber-200 bg-amber-50 p-6 md:p-7">
             <div className="flex items-center gap-2 font-bold text-amber-950"><Mail size={19}/> {t("contact.channels.status")}</div>
