@@ -61,6 +61,20 @@ const divisionNames: Record<string, string> = {
   mosaic: "MOSAIC", civis: "CIVIS", academy: "CyberAware Academy", kids: "CyberAware Kids"
 };
 
+const pageDescriptions: Record<string, string> = {
+  "/": "Scopri CyberAware, il progetto, le sue iniziative e le informazioni istituzionali.",
+  "/progetto": "Conosci identità, missione, visione, valori e percorso di sviluppo di CyberAware.",
+  "/divisioni": "Consulta la panoramica delle iniziative CyberAware e le informazioni sui rispettivi percorsi.",
+  "/notizie": "Leggi le comunicazioni istituzionali e gli approfondimenti pubblicati da CyberAware.",
+  "/risorse": "Consulta la biblioteca di schede introduttive e materiali informativi di CyberAware.",
+  "/press": "Informazioni istituzionali e riferimenti per giornalisti, redazioni e interlocutori.",
+  "/contatti": "Consulta i percorsi informativi e i riferimenti disponibili per contattare CyberAware.",
+  "/accessibilita": "Informazioni sull'organizzazione dei contenuti e sugli obiettivi di accessibilità del sito.",
+  "/privacy": "Informazioni sulla privacy e sul trattamento dei dati presentate nella pagina dimostrativa.",
+  "/cookie": "Informazioni sui cookie presentate nella pagina dimostrativa di CyberAware.",
+  "/note-legali": "Note legali e informazioni generali sul carattere dimostrativo del sito."
+};
+
 function PageContext() {
   const [location] = useLocation();
   const path = (location.endsWith("/") ? location.slice(0, -1) : location) || "/";
@@ -68,8 +82,15 @@ function PageContext() {
   const name = division || pageNames[path] || (path === "/" ? "Home" : "Pagina non trovata");
   React.useEffect(() => {
     document.title = name === "Home" ? "Cyber Aware — Consapevolezza digitale" : name + " | Cyber Aware";
+    const description = pageDescriptions[path] || (division ? "Scheda informativa di un’iniziativa dell’ecosistema CyberAware, con dettagli su destinatari, obiettivi e stato del percorso." : name + " — Informazioni istituzionali CyberAware.");
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", name === "Home" ? "Cyber Aware: progetti, formazione e consapevolezza digitale." : name + " — Cyber Aware.");
+    if (meta) meta.setAttribute("content", description);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute("content", name + " | CyberAware");
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if (ogDescription) ogDescription.setAttribute("content", description);
+    const twitterDescription = document.querySelector('meta[name="twitter:description"]');
+    if (twitterDescription) twitterDescription.setAttribute("content", description);
   }, [name]);
   if (path === "/" || path === "/login" || path === "/signup") return null;
   return <nav aria-label="Percorso di navigazione" className="border-b border-slate-200 bg-white">
