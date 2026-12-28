@@ -77,26 +77,26 @@ export default function Signup() {
   };
   
   return (
-    <div className="min-h-screen bg-gray-50 font-sans">
-      <div className="container mx-auto px-4 py-12">
+    <div className="min-h-screen bg-[#f5f5f7] font-sans text-[#1d1d1f]">
+      <div className="container mx-auto px-4 py-14 md:py-20">
         <motion.div 
-          className="max-w-lg mx-auto bg-white rounded-lg shadow-md overflow-hidden"
+          className="max-w-xl mx-auto overflow-hidden rounded-[2rem] border border-[#d2d2d7] bg-white shadow-[0_24px_80px_rgba(0,0,0,.08)]"
           initial="hidden"
           animate="visible"
           variants={fadeIn}
         >
-          <div className="p-6 sm:p-8">
+          <div className="p-7 sm:p-10">
             <div className="text-center mb-8">
               <div className="flex justify-center mb-4">
-                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e6f4f1] text-[#006b68]">
                   <UserPlus size={24} />
                 </div>
               </div>
-              <h1 className="text-2xl font-bold text-gray-900">{t("account.signup.heading")}</h1>
-              <p className="mt-2 text-sm text-gray-600">
+              <h1 className="text-3xl font-semibold tracking-tight text-[#1d1d1f]">{t("account.signup.heading")}</h1>
+              <p className="mt-3 text-base leading-7 text-[#515154]">
                 {t("account.signup.intro")}
               </p>
-              <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-left text-sm text-amber-900" role="status">
+              <p className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-left text-sm leading-6 text-amber-950" role="status">
                 {t("account.unavailable")}
               </p>
             </div>
@@ -105,7 +105,7 @@ export default function Signup() {
               <div className="space-y-5">
                 {/* Nome completo */}
                 <div>
-                  <label htmlFor="fullName" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label htmlFor="fullName" className="mb-2 block text-sm font-semibold text-[#333336]">
                     {t("account.full_name")}
                   </label>
                   <div className="relative rounded-md shadow-sm">
@@ -116,7 +116,7 @@ export default function Signup() {
                       id="fullName"
                       type="text"
                       {...register('fullName')}
-                      className={`block w-full pl-10 pr-3 py-2 sm:text-sm border ${errors.fullName ? 'border-red-500' : 'border-gray-300'} rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500`}
+                      className={`block w-full pl-10 pr-3 py-2 sm:text-sm border ${errors.fullName ? 'border-red-500' : 'border-[#d2d2d7]'} rounded-md focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600`}
                       placeholder={t("account.example_name")}
                     />
                   </div>
@@ -127,7 +127,7 @@ export default function Signup() {
                 
                 {/* Username */}
                 <div>
-                  <label htmlFor="username" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label htmlFor="username" className="mb-2 block text-sm font-semibold text-[#333336]">
                     {t("account.username")} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative rounded-md shadow-sm">
@@ -138,7 +138,7 @@ export default function Signup() {
                       id="username"
                       type="text"
                       {...register('username')}
-                      className={`block w-full pl-10 pr-3 py-2 sm:text-sm border ${errors.username ? 'border-red-500' : 'border-gray-300'} rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500`}
+                      className={`block w-full pl-10 pr-3 py-2 sm:text-sm border ${errors.username ? 'border-red-500' : 'border-[#d2d2d7]'} rounded-md focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600`}
                       placeholder={t("account.example_username")}
                     />
                   </div>
@@ -149,7 +149,7 @@ export default function Signup() {
                 
                 {/* Email */}
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label htmlFor="email" className="mb-2 block text-sm font-semibold text-[#333336]">
                     {t("account.profile.email")} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative rounded-md shadow-sm">
@@ -160,7 +160,7 @@ export default function Signup() {
                       id="email"
                       type="email"
                       {...register('email')}
-                      className={`block w-full pl-10 pr-3 py-2 sm:text-sm border ${errors.email ? 'border-red-500' : 'border-gray-300'} rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500`}
+                      className={`block w-full pl-10 pr-3 py-2 sm:text-sm border ${errors.email ? 'border-red-500' : 'border-[#d2d2d7]'} rounded-md focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600`}
                       placeholder={t("account.example_email")}
                     />
                   </div>
@@ -171,7 +171,7 @@ export default function Signup() {
                 
                 {/* Password */}
                 <div>
-                  <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label htmlFor="password" className="mb-2 block text-sm font-semibold text-[#333336]">
                     {t("account.password_label")} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative rounded-md shadow-sm">
@@ -182,14 +182,14 @@ export default function Signup() {
                       id="password"
                       type={showPassword ? 'text' : 'password'}
                       {...register('password')}
-                      className={`block w-full pl-10 pr-10 py-2 sm:text-sm border ${errors.password ? 'border-red-500' : 'border-gray-300'} rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500`}
+                      className={`block w-full pl-10 pr-10 py-2 sm:text-sm border ${errors.password ? 'border-red-500' : 'border-[#d2d2d7]'} rounded-md focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600`}
                       placeholder={t("account.password_min")}
                     />
                     <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="text-gray-400 hover:text-gray-500 focus:outline-none"
+                        className="text-[#86868b] hover:text-[#1d1d1f] focus:outline-none"
                       >
                         {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                       </button>
@@ -202,7 +202,7 @@ export default function Signup() {
                 
                 {/* Conferma Password */}
                 <div>
-                  <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label htmlFor="confirmPassword" className="mb-2 block text-sm font-semibold text-[#333336]">
                     {t("account.confirm_password")} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative rounded-md shadow-sm">
@@ -213,14 +213,14 @@ export default function Signup() {
                       id="confirmPassword"
                       type={showConfirmPassword ? 'text' : 'password'}
                       {...register('confirmPassword')}
-                      className={`block w-full pl-10 pr-10 py-2 sm:text-sm border ${errors.confirmPassword ? 'border-red-500' : 'border-gray-300'} rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500`}
+                      className={`block w-full pl-10 pr-10 py-2 sm:text-sm border ${errors.confirmPassword ? 'border-red-500' : 'border-[#d2d2d7]'} rounded-md focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600`}
                       placeholder={t("account.repeat_password")}
                     />
                     <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
                       <button
                         type="button"
                         onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                        className="text-gray-400 hover:text-gray-500 focus:outline-none"
+                        className="text-[#86868b] hover:text-[#1d1d1f] focus:outline-none"
                       >
                         {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                       </button>
@@ -238,7 +238,7 @@ export default function Signup() {
                       id="acceptTerms"
                       type="checkbox"
                       {...register('acceptTerms')}
-                      className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                      className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-[#d2d2d7] rounded"
                     />
                   </div>
                   <div className="ml-3 text-sm">
@@ -259,7 +259,7 @@ export default function Signup() {
                   <button
                     type="submit"
                     disabled
-                    className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50"
+                    className="w-full flex justify-center rounded-full border border-transparent bg-[#007f78] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#006b65] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50"
                   >
                     {isSubmitting || signupMutation.isPending ? (
                       <div className="flex items-center">
