@@ -526,6 +526,7 @@ const translations: Record<string, string> = {
   "account.notifications.newsletter_desc": "Erhalte unseren wöchentlichen Newsletter mit Sicherheitstipps.",
   "account.notifications.product": "Produktupdates",
   "account.notifications.product_desc": "Erhalte Informationen zu neuen Produkten und Funktionen.",
+  "account.notifications.unavailable": "Die Benachrichtigungseinstellungen sind noch nicht mit einem Speicherdienst verbunden und werden nicht übernommen.",
   "account.notifications.save": "Einstellungen speichern",
   "account.profile.updated": "Profil aktualisiert",
   "account.profile.updated_desc": "Deine Informationen wurden erfolgreich aktualisiert.",
