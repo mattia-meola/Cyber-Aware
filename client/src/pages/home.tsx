@@ -31,26 +31,26 @@ export default function Home() {
   return (
     <div className="min-h-full bg-transparent font-sans text-slate-100">
       <HeroSection />
-      <section className="relative overflow-hidden bg-gradient-to-br from-white via-white to-teal-50"><div className="hidden text-teal-700 md:block"><NetworkAccent /></div><div className="relative mx-auto max-w-6xl px-4 py-16 md:py-24">
-        <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-teal-700">{t("home.about")}</p>
-        <h2 className="max-w-3xl text-3xl font-bold md:text-5xl">{t("home.about.title")}</h2>
-        <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">{t("home.about.body")}</p>
-        <Link href="/progetto" className="mt-5 inline-flex items-center gap-2 font-semibold text-teal-800 underline">{t("home.project.link")} <ArrowRight size={18}/></Link>
+      <section className="relative isolate overflow-hidden border-y border-teal-200/10 bg-gradient-to-br from-[#132f41] via-[#102b3b] to-[#0d2433] text-slate-100"><div className="hidden text-teal-300 md:block"><NetworkAccent /></div><div className="relative mx-auto max-w-6xl px-4 py-16 md:py-24">
+        <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-teal-300">{t("home.about")}</p>
+        <h2 className="max-w-3xl text-3xl font-bold leading-tight tracking-tight text-white md:text-5xl">{t("home.about.title")}</h2>
+        <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">{t("home.about.body")}</p>
+        <Link href="/progetto" className="mt-5 inline-flex items-center gap-2 font-semibold text-[#72dfd1] underline underline-offset-4">{t("home.project.link")} <ArrowRight size={18}/></Link>
       </div></section>
-            <section className="bg-white"><div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
-        <p className="text-sm font-semibold uppercase tracking-widest text-teal-700">{t("home.ecosystem")}</p>
-        <h2 className="mt-3 text-3xl font-bold md:text-4xl">{t("home.ecosystem.title")}</h2>
-        <p className="mt-3 max-w-2xl text-slate-600">{t("home.ecosystem.body")}</p>
+            <section className="border-b border-teal-200/10 bg-[#0e2636]"><div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
+        <p className="text-sm font-semibold uppercase tracking-widest text-teal-300">{t("home.ecosystem")}</p>
+        <h2 className="mt-3 text-3xl font-bold tracking-tight text-white md:text-4xl">{t("home.ecosystem.title")}</h2>
+        <p className="mt-3 max-w-2xl text-slate-300">{t("home.ecosystem.body")}</p>
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
-          {divisions.map(d => <article key={d.path} className="flex flex-col group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-lg md:p-8">
-            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#267d82] via-[#38D6C0] to-transparent"/><div className="mb-5 flex items-center justify-between"><span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#10243A] text-[#38D6C0]"><d.icon size={26} aria-hidden="true"/></span><span className="text-sm font-semibold uppercase tracking-wider text-teal-700">{t("home.division.label" + d.index)}</span></div>
-            <h3 className="mt-2 text-2xl font-bold">{d.name}</h3>
-            <p className="mb-5 mt-3 flex-1 leading-7 text-slate-600">{t("home.division.desc" + d.index)}</p>
-            <Link href={d.path} className="inline-flex items-center gap-2 self-start font-semibold text-teal-800 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{t("home.division.explore")} {d.name} <ArrowRight size={18}/></Link>
+          {divisions.map(d => <article key={d.path} className="flex flex-col group relative overflow-hidden rounded-2xl border border-teal-100/15 bg-gradient-to-br from-[#1b4051] to-[#122f41] p-6 shadow-[0_18px_42px_rgba(0,0,0,.2)] transition-shadow hover:shadow-lg md:p-8">
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#267d82] via-[#38D6C0] to-transparent"/><div className="mb-5 flex items-center justify-between"><span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#0b2635] text-[#72dfd1]"><d.icon size={26} aria-hidden="true"/></span><span className="text-sm font-semibold uppercase tracking-wider text-teal-300">{t("home.division.label" + d.index)}</span></div>
+            <h3 className="mt-2 text-2xl font-bold text-white">{d.name}</h3>
+            <p className="mb-5 mt-3 flex-1 leading-7 text-slate-300">{t("home.division.desc" + d.index)}</p>
+            <Link href={d.path} className="inline-flex items-center gap-2 self-start font-semibold text-[#72dfd1] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{t("home.division.explore")} {d.name} <ArrowRight size={18}/></Link>
           </article>)}
         </div>
         <div className="mt-8 flex justify-center">
-          <Link href="/divisioni" className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-5 py-3 font-semibold text-slate-800 transition-colors hover:border-teal-700 hover:bg-teal-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">{t("home.divisions.all")} <ArrowRight size={18}/></Link>
+          <Link href="/divisioni" className="inline-flex items-center gap-2 rounded-xl border border-teal-100/25 px-5 py-3 font-semibold text-slate-100 transition-colors hover:border-teal-300 hover:bg-teal-300/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">{t("home.divisions.all")} <ArrowRight size={18}/></Link>
         </div>
       </div></section>
       <section className="ca-audience-section relative isolate overflow-hidden text-white">
@@ -70,25 +70,25 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="bg-[#f0f6f7] px-4 py-16 md:py-20">
+      <section className="border-y border-teal-100/10 bg-gradient-to-br from-[#15384a] to-[#102b3b] px-4 py-16 md:py-20">
         <div className="mx-auto max-w-6xl">
-          <p className="text-sm font-semibold uppercase tracking-widest text-teal-700">{t("home.resources")}</p>
-          <h2 className="mt-3 text-3xl font-bold md:text-4xl">{t("home.resources.title")}</h2>
+          <p className="text-sm font-semibold uppercase tracking-widest text-teal-300">{t("home.resources")}</p>
+          <h2 className="mt-3 text-3xl font-bold text-white md:text-4xl">{t("home.resources.title")}</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {[
               {href:"/risorse", title:t("home.resources.library"), description:t("home.resources.library.body")},
               {href:"/progetto", title:t("home.resources.identity"), description:t("home.resources.identity.body")},
               {href:"/press", title:t("home.resources.press"), description:t("home.resources.press.body")}
-            ].map(item => <Link key={item.href} href={item.href} className="ca-panel group flex items-center justify-between gap-4 bg-white p-6 transition-shadow hover:shadow-lg">
-              <div><h3 className="text-xl font-bold">{item.title}</h3><p className="mt-2 text-slate-600">{item.description}</p></div>
+            ].map(item => <Link key={item.href} href={item.href} className="ca-panel group flex items-center justify-between gap-4 border border-teal-100/15 bg-[#17394a] p-6 transition-shadow hover:shadow-lg">
+              <div><h3 className="text-xl font-bold text-white">{item.title}</h3><p className="mt-2 text-slate-300">{item.description}</p></div>
               <ArrowRight className="shrink-0 text-teal-700" aria-hidden="true"/>
             </Link>)}
           </div>
         </div>
       </section>
-      <section className="bg-white px-4 py-14">
+      <section className="border-t border-teal-100/10 bg-[#0b1f2d] px-4 py-14">
         <div className="mx-auto flex max-w-6xl flex-col gap-5 md:flex-row md:items-center md:justify-between">
-          <div><p className="text-sm font-semibold uppercase tracking-widest text-teal-700">{t("home.updates")}</p><h2 className="mt-2 text-2xl font-bold">{t("home.updates.title")}</h2><p className="mt-2 text-slate-600">{t("home.updates.body")}</p></div>
+          <div><p className="text-sm font-semibold uppercase tracking-widest text-teal-300">{t("home.updates")}</p><h2 className="mt-2 text-2xl font-bold text-white">{t("home.updates.title")}</h2><p className="mt-2 text-slate-300">{t("home.updates.body")}</p></div>
           <Link href="/notizie" className={primary}>{t("home.news.link")} <ArrowRight size={18}/></Link>
         </div>
       </section>
