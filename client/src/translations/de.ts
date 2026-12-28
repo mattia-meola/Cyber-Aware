@@ -663,6 +663,23 @@ const translations: Record<string, string> = {
   'division.kids.family_body': "CyberAware Kids möchte Anregungen bieten, die Familien und Bildungseinrichtungen gemeinsam nutzen können. Empfohlenes Alter, Materialien und Teilnahmebedingungen werden während der Entwicklung festgelegt.",
   'division.kids.tagline2': "Neugier ist der erste Schritt.",
   'division.kids.cta': "Wir gestalten eine Lernumgebung, in der Lernen positiv, kreativ und gemeinschaftlich sein kann.",
+  'division.mosaic.label': "B2B-Intelligence",
+  'division.mosaic.status': "Bestehende Plattform",
+  'division.mosaic.description': "Die B2B-Plattform des CyberAware-Ökosystems für Organisationen, die sich für Intelligence und strukturierte Informationsanalyse interessieren.",
+  'division.mosaic.focus': "B2B-Intelligence und strukturierte Informationsanalyse.",
+  'division.civis.label': "Dokumentenassistenz",
+  'division.civis.status': "Projekt in der Konzeptphase",
+  'division.civis.description': "Ein Projekt zur Dokumentenassistenz, das Bürgerinnen und Bürger beim Verstehen und Ordnen alltäglicher Dokumente unterstützt.",
+  'division.civis.focus': "Alltägliche Dokumente verstehen und organisieren.",
+  'division.academy.label': "Berufliche Weiterbildung",
+  'division.academy.status': "In Entwicklung",
+  'division.academy.description': "Der Bereich für berufliche Weiterbildung und Kompetenzentwicklung mit Lernpfaden und Inhalten in Entwicklung.",
+  'division.academy.focus': "Lernpfade und Entwicklung beruflicher Kompetenzen.",
+  'division.kids.label': "Lernen und Spielen",
+  'division.kids.status': "In Entwicklung",
+  'division.kids.description': "Ein Bildungsprojekt, das Lernen, Neugier und Bewusstsein durch spielerische und kreative Aktivitäten fördert.",
+  'division.kids.focus': "Lernen durch spielerische und kreative Aktivitäten.",
+  'division.mosaic.scope': "B2B-Intelligence",
 };
 
 export default translations;
