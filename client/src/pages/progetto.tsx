@@ -23,7 +23,7 @@ export default function Progetto() {
     <div className="min-h-screen bg-transparent text-slate-900">
       <section className="relative overflow-hidden bg-gradient-to-br from-[#10243A] via-[#15384a] to-[#194456] px-4 py-16 text-white md:py-24">
         <div className="mx-auto max-w-6xl">
-          <Link href="/" className="text-sm text-slate-300 hover:text-white">Home</Link>
+          <Link href="/" className="text-sm text-slate-300 hover:text-white">{t("nav.home")}</Link>
           <p className="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-[#38D6C0]">{t("project.hero.eyebrow")}</p>
           <h1 className="mt-3 max-w-4xl text-4xl font-bold leading-tight tracking-tight md:text-6xl">{t("project.hero.title")}</h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-200">{t("project.hero.body")}</p>
