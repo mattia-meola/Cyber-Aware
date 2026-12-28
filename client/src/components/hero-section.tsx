@@ -14,7 +14,7 @@ const connections = [
 
 function NetworkGraphic() {
   return (
-    <div aria-hidden="true" className="relative w-full overflow-hidden rounded-2xl border border-white/10 bg-[#111820]">
+    <div aria-hidden="true" className="relative w-full overflow-hidden rounded-xl border border-white/10 bg-[#101d2a]">
       <style>{`
         @keyframes network-pulse { 0%, 100% { opacity: .18; } 50% { opacity: .55; } }
         @keyframes network-flow { to { stroke-dashoffset: -120; } }
@@ -25,7 +25,7 @@ function NetworkGraphic() {
           .network-flow { display: none; }
         }
       `}</style>
-      <svg viewBox="0 0 480 340" className="block h-[170px] w-full sm:h-[210px] md:h-[250px]" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 480 340" className="block h-[105px] w-full sm:h-[125px] md:h-[145px]" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern id="network-grid" width="32" height="32" patternUnits="userSpaceOnUse">
             <path d="M32 0 H0 V32" fill="none" stroke="#9db4ca" strokeOpacity=".09" />
@@ -58,19 +58,19 @@ function NetworkGraphic() {
 export default function HeroSection() {
   const { t } = useLanguage();
   return (
-    <section className="ca-apple-hero relative overflow-hidden bg-[#101820] px-4 pb-8 pt-16 text-white md:pb-10 md:pt-20">
+    <section className="ca-apple-hero relative overflow-hidden bg-[#142334] px-4 pb-7 pt-14 text-white md:pb-8 md:pt-16">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-30" style={{backgroundImage: "radial-gradient(circle at 80% 45%, #267d82 0%, transparent 42%), linear-gradient(90deg, #ffffff0a 1px, transparent 1px), linear-gradient(#ffffff0a 1px, transparent 1px)", backgroundSize: "auto, 48px 48px, 48px 48px"}} />
       <div className="relative mx-auto flex max-w-7xl flex-col items-center text-center">
-        <div className="max-w-5xl">
+        <div className="max-w-4xl">
           <p className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-[#9fc5e8]">{t("hero.eyebrow")}</p>
-          <h1 className="mb-6 text-4xl font-semibold leading-[1.04] tracking-[-0.045em] sm:text-5xl md:text-6xl lg:text-7xl">{t("institutional.hero.title")}</h1>
+          <h1 className="mb-6 text-4xl font-semibold leading-[1.06] tracking-[-0.04em] sm:text-5xl md:text-6xl lg:text-6xl">{t("institutional.hero.title")}</h1>
           <p className="mx-auto mb-8 max-w-3xl text-lg leading-8 text-slate-300 md:text-xl">{t("hero.body")}</p>
           <div className="flex flex-wrap items-center justify-center gap-7">
-            <Link href="/divisioni" className="inline-flex items-center gap-2 rounded-full bg-[#0071e3] px-6 py-3 font-semibold text-white hover:bg-[#147ce5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{t("hero.divisions")} <ArrowRight size={20}/></Link>
-            <Link href="/progetto" className="inline-flex items-center gap-1 font-semibold text-[#b7d7f4] transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{t("hero.project")}</Link>
+            <Link href="/divisioni" className="inline-flex items-center gap-2 rounded-full bg-[#1769aa] px-6 py-3 font-semibold text-white hover:bg-[#0f5a96] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{t("hero.divisions")} <ArrowRight size={20}/></Link>
+            <Link href="/progetto" className="inline-flex items-center gap-1 font-semibold text-[#c5d6e8] transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{t("hero.project")}</Link>
           </div>
         </div>
-        <div className="mt-8 w-full max-w-4xl md:mt-10"><NetworkGraphic /></div>
+        <div className="mt-7 w-full max-w-2xl md:mt-8"><NetworkGraphic /></div>
       </div>
     </section>
   );
