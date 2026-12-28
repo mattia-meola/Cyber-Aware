@@ -442,6 +442,7 @@ export default function Profilo() {
                                 id="email_notifications"
                                 name="email_notifications"
                                 type="checkbox"
+                                disabled
                                 className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
                                 defaultChecked
                               />
@@ -458,6 +459,7 @@ export default function Profilo() {
                                 id="security_alerts"
                                 name="security_alerts"
                                 type="checkbox"
+                                disabled
                                 className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
                                 defaultChecked
                               />
@@ -474,6 +476,7 @@ export default function Profilo() {
                                 id="newsletter"
                                 name="newsletter"
                                 type="checkbox"
+                                disabled
                                 className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
                                 defaultChecked
                               />
@@ -490,6 +493,7 @@ export default function Profilo() {
                                 id="product_updates"
                                 name="product_updates"
                                 type="checkbox"
+                                disabled
                                 className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
                               />
                             </div>
@@ -499,15 +503,9 @@ export default function Profilo() {
                             </div>
                           </div>
                           
-                          <div>
-                            <button
-                              type="button"
-                              className="inline-flex justify-center items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-                            >
-                              <Save className="h-5 w-5 mr-2" />
-                              {t("account.profile.save_preferences")}
-                            </button>
-                          </div>
+                          <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">
+                            {t("account.notifications.unavailable")}
+                          </p>
                         </div>
                       </div>
                     )}
