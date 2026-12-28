@@ -6,14 +6,14 @@ import LanguageSelector from "./LanguageSelector";
 import BrandMark from "./brand-mark";
 
 const searchPages = [
-  { href: "/", title: "Home", description: "Presentazione generale di CyberAware" },
-  { href: "/progetto", title: "Il progetto", description: "Identità, missione, visione e organizzazione" },
-  { href: "/divisioni", title: "Divisioni", description: "Panoramica dei progetti e delle iniziative" },
-  { href: "/notizie", title: "Notizie", description: "Comunicazioni e aggiornamenti istituzionali" },
-  { href: "/risorse", title: "Risorse", description: "Biblioteca e materiali introduttivi" },
-  { href: "/press", title: "Press Center", description: "Informazioni per la stampa" },
-  { href: "/contatti", title: "Contatti", description: "Informazioni e modalità di contatto" },
-  { href: "/accessibilita", title: "Accessibilità", description: "Informazioni sull’accessibilità del sito" },
+  { href: "/", titleKey: "search.page.home", descriptionKey: "search.page.home.body" },
+  { href: "/progetto", titleKey: "search.page.project", descriptionKey: "search.page.project.body" },
+  { href: "/divisioni", titleKey: "search.page.divisions", descriptionKey: "search.page.divisions.body" },
+  { href: "/notizie", titleKey: "search.page.news", descriptionKey: "search.page.news.body" },
+  { href: "/risorse", titleKey: "search.page.resources", descriptionKey: "search.page.resources.body" },
+  { href: "/press", titleKey: "search.page.press", descriptionKey: "search.page.press.body" },
+  { href: "/contatti", titleKey: "search.page.contacts", descriptionKey: "search.page.contacts.body" },
+  { href: "/accessibilita", titleKey: "search.page.access", descriptionKey: "search.page.access.body" },
 ];
 
 const Navbar = () => {
@@ -23,7 +23,7 @@ const Navbar = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const filteredPages = searchPages.filter((page) =>
-    (page.title + " " + page.description).toLocaleLowerCase().includes(searchQuery.trim().toLocaleLowerCase())
+    (t(page.titleKey) + " " + t(page.descriptionKey)).toLocaleLowerCase().includes(searchQuery.trim().toLocaleLowerCase())
   );
   const root = useRef<HTMLElement>(null);
   useEffect(() => { setOpen(null); setSearchOpen(false); setSearchQuery(""); }, [location]);
@@ -93,8 +93,8 @@ const Navbar = () => {
       <div className="mt-3 max-h-72 overflow-y-auto" aria-live="polite">
         {filteredPages.length > 0 ? filteredPages.map((page) => (
           <Link key={page.href} href={page.href} onClick={() => setSearchOpen(false)} className="block rounded-xl px-3 py-3 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-700">
-            <span className="block font-semibold text-[#10243a]">{page.title}</span>
-            <span className="mt-1 block text-sm text-slate-600">{page.description}</span>
+            <span className="block font-semibold text-[#10243a]">{t(page.titleKey)}</span>
+            <span className="mt-1 block text-sm text-slate-600">{t(page.descriptionKey)}</span>
           </Link>
         )) : <p className="px-3 py-4 text-sm text-slate-600">{t("search.empty")}</p>}
       </div>
