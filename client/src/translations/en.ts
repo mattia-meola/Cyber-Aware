@@ -399,6 +399,15 @@ const translations: Record<string, string> = {
   "access.feedback.body": "The official feedback channel will be listed once the project's actual contact details are available.",
   "access.home": "Homepage",
   "access.legal": "Legal notices",
+  // Schede sintetiche della homepage
+  "home.division.label1": "Intelligence",
+  "home.division.desc1": "A project focused on understanding and interpreting information.",
+  "home.division.label2": "Document assistance",
+  "home.division.desc2": "A point of reference for navigating information and documentation.",
+  "home.division.label3": "Education",
+  "home.division.desc3": "A learning pathway to develop digital knowledge and skills.",
+  "home.division.label4": "Learning",
+  "home.division.desc4": "Educational content designed for young people and those who support them.",
 };
 
 export default translations;
