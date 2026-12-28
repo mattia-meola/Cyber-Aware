@@ -461,7 +461,7 @@ const translations: Record<string, string> = {
   "404.contacts": "Contact",
   "404.home": "Return to homepage",
   "404.resources": "Browse resources",
-: "Sign in to your account",
+  "account.login.heading": "Sign in to your account",
   "account.login.intro": "Sign in to manage your profile and access exclusive resources",
   "account.username_email": "Username or email",
   "account.username_placeholder": "Enter username or email",
