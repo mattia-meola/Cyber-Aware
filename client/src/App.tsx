@@ -114,7 +114,7 @@ function App() {
           </header>
           
           <PageContext />
-          <main className={`flex-grow ca-page ${["/progetto", "/contatti", "/notizie", "/risorse", "/press", "/accessibilita", "/privacy", "/cookie", "/note-legali"].includes(location.replace(/\/$/, "") || "/") ? "ca-page-institutional" : ""}`} key={location}>
+          <main className={`flex-grow ca-page ${(["/progetto", "/contatti", "/notizie", "/risorse", "/press", "/accessibilita", "/privacy", "/cookie", "/note-legali"].includes(location.replace(/\/$/, "") || "/") || (!pageNames[location.replace(/\/$/, "") || "/"] && !location.startsWith("/divisioni/"))) ? "ca-page-institutional" : ""}`} key={location}>
             <Router />
           </main>
           
