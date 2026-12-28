@@ -15,14 +15,25 @@ export default function Security() {
 
   return (
     <div className="min-h-screen bg-transparent font-sans text-foreground">
-      <section className="relative overflow-hidden bg-gradient-to-br from-blue-950 via-blue-800 to-teal-700 text-white py-16 md:py-20">
-        <div className="container mx-auto px-4">
-          <motion.div className="max-w-3xl mx-auto text-center" initial="hidden" animate="visible" variants={fadeIn}>
-            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/20 bg-white/10">
-              <ShieldCheck size={34} />
+      <section className="relative isolate overflow-hidden bg-[#0b2233] py-16 text-white md:py-24">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-50" style={{backgroundImage:"radial-gradient(circle at 78% 45%, rgba(56,214,192,.2), transparent 34%), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px)",backgroundSize:"auto,40px 40px,40px 40px"}} />
+        <div className="container relative mx-auto grid items-center gap-10 px-4 lg:grid-cols-[1fr_1fr]">
+          <motion.div className="max-w-2xl" initial="hidden" animate="visible" variants={fadeIn}>
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-teal-300/30 bg-teal-300/10 px-4 py-2 text-sm font-semibold text-teal-200">
+              <ShieldCheck size={17} /> {t("security.title")}
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">{t("security.title")}</h1>
-            <p className="text-lg md:text-xl text-blue-50">{t("security.subtitle")}</p>
+            <h1 className="mb-5 text-4xl font-bold leading-tight md:text-6xl">{t("security.title")}</h1>
+            <p className="max-w-xl text-lg leading-8 text-slate-200 md:text-xl">{t("security.subtitle")}</p>
+          </motion.div>
+          <motion.div className="relative mx-auto w-full max-w-xl" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.8,ease:"easeOut"}}>
+            <div className="absolute inset-8 rounded-full bg-teal-400/10 blur-3xl" aria-hidden="true" />
+            <svg viewBox="0 0 520 360" role="img" aria-label={t("security.title")} className="relative w-full drop-shadow-2xl">
+              <defs><radialGradient id="secureGlow"><stop stopColor="#38d6c0" stopOpacity=".3"/><stop offset="1" stopColor="#38d6c0" stopOpacity="0"/></radialGradient><linearGradient id="secureShield" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#6ee7d2"/><stop offset="1" stopColor="#0f766e"/></linearGradient></defs>
+              <circle cx="260" cy="180" r="155" fill="url(#secureGlow)"/>
+              <g fill="none" stroke="#5eead4" strokeOpacity=".35"><circle cx="260" cy="180" r="142" strokeDasharray="4 10" className="ca-secure-orbit"/><circle cx="260" cy="180" r="108" strokeDasharray="2 8"/><path d="M40 180H480M260 18V342M105 65L415 295M415 65L105 295"/></g>
+              <g transform="translate(260 180)"><path d="M0 -100L82 -66V5C82 65 39 100 0 120C-39 100 -82 65 -82 5V-66Z" fill="#102f42" stroke="url(#secureShield)" strokeWidth="6"/><path d="M-39 1L-10 30L43 -29" fill="none" stroke="#a7f3d0" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"/><circle r="112" fill="none" stroke="#38d6c0" strokeOpacity=".25" strokeWidth="2" className="ca-secure-pulse"/></g>
+              {[[92,105],[420,92],[430,265],[90,260],[260,35]].map(([x,y],i)=><g key={i} className="ca-secure-point" style={{animationDelay:`${i*.4}s`}}><circle cx={x} cy={y} r="14" fill="#38d6c0" fillOpacity=".14"/><circle cx={x} cy={y} r="5" fill="#99f6e4"/><path d={`M${x} ${y}L260 180`} stroke="#5eead4" strokeOpacity=".35" strokeDasharray="3 7"/></g>)}
+            </svg>
           </motion.div>
         </div>
       </section>
